@@ -23,12 +23,13 @@
   <div class="eggrid">
     <article class="earticle">
       <div id="intro" class="md"></div>
+      <div id="article-lead" class="md"></div>
       <div id="sec-structure" hidden>
         <h2 data-t="structure"></h2>
         <a class="render" id="renderlink" target="_blank"><img id="render" alt=""></a>
       </div>
-      <div id="sec-mech" hidden><h2 data-t="mechanics"></h2><div class="mc-tooltip" id="tooltip"></div></div>
       <div id="article" class="md"></div>
+      <div id="sec-mech" hidden><h2 data-t="mechanics"></h2><div class="mc-tooltip" id="tooltip"></div></div>
       <div id="recipes"></div>
     </article>
     <aside class="infobox">
@@ -89,7 +90,10 @@ function draw() {
   // Intro: the tooltip's first lines (machine type and purpose) unless an article exists.
   const art = e.article?.[l] || e.article?.en;
   document.getElementById('intro').innerHTML = art ? '' : tt.slice(0, 2).map((x) => `<p>${x}</p>`).join('');
-  document.getElementById('article').innerHTML = art ? md(art) : '';
+  // The article's lead (before its first heading) sits above the structure; the rest follows it.
+  const cut = art ? art.search(/^## /m) : -1;
+  document.getElementById('article-lead').innerHTML = art ? md(cut > 0 ? art.slice(0, cut) : art) : '';
+  document.getElementById('article').innerHTML = art && cut > 0 ? md(art.slice(cut)) : '';
   document.getElementById('sec-mech').hidden = !tt.length;
   document.getElementById('tooltip').innerHTML = `<div class="tname">${esc(name)}</div>` + tt.map((x) => `<div>${x || '&nbsp;'}</div>`).join('');
   if (e.render) {
