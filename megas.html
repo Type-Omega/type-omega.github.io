@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Megastructures — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="">TYPE OMEGA</a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas" class="on">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="band">
+  <h2 data-i18n="megas.title">Megastructures</h2>
+  <p style="color:var(--dim);max-width:70ch" data-i18n="megas.lead">Built block by block, phase by phase. Each one turns, glows and works in game; open one to orbit it in 3D.</p>
+  <div class="eras" id="eras"></div>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Megastructure shapes after
+  Gigastructural Engineering &amp; More and Sparble's Stellar Hyperconstructs (Stellaris mods), used with credit.</footer>
+<script type="module">
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const ERA = {
+  en: { 'I': 'Type I · Planetary', 'II': 'Type II · Stellar', 'III': 'Type III · Galactic', 'Ω': 'Type Ω' },
+  pt: { 'I': 'Tipo I · Planetária', 'II': 'Tipo II · Estelar', 'III': 'Tipo III · Galáctica', 'Ω': 'Tipo Ω' },
+  zh: { 'I': 'I 型 · 行星', 'II': 'II 型 · 恒星', 'III': 'III 型 · 星系', 'Ω': 'Ω 型' } };
+const BLOCKS = { en: 'blocks', pt: 'blocos', zh: '个方块' };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const list = await (await fetch('data/megas/index.json')).json();
+const draw = () => {
+  const l = lang();
+  document.getElementById('eras').innerHTML = ['I', 'II', 'III', 'Ω'].map((e) => {
+    const items = list.filter((m) => m.era === e);
+    if (!items.length) return '';
+    return `<h3 class="era era-${e === 'Ω' ? 'o' : e}">${esc(ERA[l][e])}</h3><div class="grid">` + items.map((m) =>
+      `<a class="card" href="mega.html?id=${encodeURIComponent(m.id)}"><div class="pic"><img loading="lazy" src="data/megas/thumbs/${esc(m.id)}.webp" alt=""></div>
+       <div class="meta"><b>${esc(m.name[l] || m.name.en)}</b><span>${esc(m.code)} · ${m.blocks.toLocaleString()} ${BLOCKS[l]}</span></div></a>`).join('') + '</div>';
+  }).join('');
+};
+draw();
+onLang(draw);
+</script>
+</body>
+</html>

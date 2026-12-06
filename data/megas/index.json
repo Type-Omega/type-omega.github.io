@@ -1,0 +1,354 @@
+[
+ {
+  "id": "assembly_yard",
+  "code": "OC-II-ASY",
+  "era": "II",
+  "name": {
+   "en": "Hyperstructural Assembly Yard",
+   "pt": "Estaleiro Hiperestrutural",
+   "zh": "超结构装配船坞"
+  },
+  "guide": {
+   "en": "# Hyperstructural Assembly Yard\n\nThe **Hyperstructural Assembly Yard** is a massive shipyard ring around its system's star with lasers fed by starlight, running **Assembly Line** and **Assembler** recipes.\n\n\n\n## Slipways & Parallels\n\n- **18** slipways per phase (**90** slipways at Phase 5).\n- Each open slipway adds **16** parallels.\n- Closed slipways cost nothing.\n- **Controller Discount**: Megastructure controller recipes cost **50 %** of the EU here.\n\n## Build Rate & Rush Shifts\n\n$$\\text{Build Rate} = 1 + \\log_{10}\\!\\left(\\frac{L}{L_\\odot}\\right)$$\n\nThe build rate scales from **0.5×** around a dim star to **4×** around a blue giant. Enabling **Rush Shifts** doubles the build rate (**2×**) at **2.5×** EU cost.",
+   "pt": "# Estaleiro Hiperestrutural\n\nO **Estaleiro Hiperestrutural** é um anel de estaleiro massivo ao redor da estrela de seu sistema com lasers alimentados por luz estelar, executando receitas de **Linha de Montagem** e **Montadora**.\n\n\n\n## Carreiras e Paralelos\n\n- **18** carreiras por fase (**90** carreiras na Fase 5).\n- Cada carreira aberta adiciona **16** paralelos.\n- Carreiras fechadas não consomem nada.\n- **Desconto de Controladores**: Receitas de controladores de megaestruturas custam **50 %** do EU aqui.\n\n## Taxa de Construção e Turnos de Urgência\n\n$$\\text{Taxa de Construção} = 1 + \\log_{10}\\!\\left(\\frac{L}{L_\\odot}\\right)$$\n\nA taxa de construção escala de **0,5×** ao redor de uma estrela fraca até **4×** ao redor de uma gigante azul. Ativar **Turnos de Urgência** dobra a taxa (**2×**) ao custo de **2,5×** EU.",
+   "zh": "# 超结构装配船坞\n\n**超结构装配船坞**是环绕所在星系恒星的大型船坞圆环，激光由星光供能，运行**装配线**与**组装机**配方。\n\n\n\n## 船台与并行\n\n- 每阶段开放 **18** 座船台（阶段 5 共 **90** 座）。\n- 每座开放的船台增加 **16** 并行。\n- 关闭的船台不消耗任何资源。\n- **控制器折扣**：巨构控制器配方在此处仅消耗 **50 %** 的 EU。\n\n## 建造速率与赶工班次\n\n$$\\text{Build Rate} = 1 + \\log_{10}\\!\\left(\\frac{L}{L_\\odot}\\right)$$\n\n建造速率从暗淡恒星旁的 **0.5×** 最高提升至蓝巨星旁的 **4×**。开启**赶工班次**可将建造速率翻倍（**2×**），但 EU 消耗变为 **2.5×**。"
+  },
+  "blocks": 19361
+ },
+ {
+  "id": "basement_gateway",
+  "code": "OC-Ω-BUG",
+  "era": "Ω",
+  "name": {
+   "en": "Basement Gateway",
+   "pt": "Portal do Universo-Porão",
+   "zh": "地下宇宙传送门"
+  },
+  "guide": {
+   "en": "# Basement-Universe Gateway\n\nThe **Basement-Universe Gateway** stabilizes a basement-universe wormhole to condense primordial gases and r-process dusts. It requires any star system and acts as the destination for a **Solar System Disintegrator** in the same system—only running while one is dismantling.\n\n\n\n## Phases & Mounting\n\n- **Five Phases**: Frame -> coils -> shield shell -> polar gamma lens -> quantum entangler.\n- **Mount**: The controller sits on an equatorial 7×5 service deck attached to the Phase 1 frame.\n\n## Aperture, Outputs & Power\n\n- **Aperture**: Adjustable from **10 %** to **100 %** in **10 %** steps.\n- **Fluids (per phase at full aperture)**: Condenses **4,000 mB/s** Hydrogen and **1,000 mB/s** Helium.\n- **Dusts (per phase at full aperture)**: Extracts **6** r-process dusts/s (Platinum, Osmium, Iridium).\n- **Power**: Draws 2³⁴ EU/t per phase at full aperture directly from the Nexus network; requires item and fluid export hatches.",
+   "pt": "# Portal do Universo-Porão\n\nO **Portal do Universo-Porão** estabiliza um buraco de minhoca de universo-porão para condensar gases primordiais e pós do processo r. Requer qualquer sistema estelar e atua como destino para um **Desintegrador de Sistemas Solares** no mesmo sistema—funcionando apenas enquanto um estiver desmontando.\n\n\n\n## Fases e Montagem\n\n- **Cinco Fases**: Estrutura -> bobinas -> casca de escudo -> lente gama polar -> emaranhador quântico.\n- **Montagem**: O controlador fica em um convés de serviço equatorial 7×5 acoplado à estrutura da Fase 1.\n\n## Abertura, Saídas e Energia\n\n- **Abertura**: Ajustável de **10 %** a **100 %** em passos de **10 %**.\n- **Fluidos (por fase em abertura total)**: Condensa **4.000 mB/s** de Hidrogênio e **1.000 mB/s** de Hélio.\n- **Pós (por fase em abertura total)**: Extrai **6** pós do processo r/s (Platina, Ósmio, Irídio).\n- **Energia**: Consome 2³⁴ EU/t por fase em abertura total diretamente da rede Nexus; requer escotilhas de exportação de itens e fluidos.",
+   "zh": "# 地下宇宙传送门\n\n**地下宇宙传送门**稳定一座地下宇宙虫洞以凝结原初气体与 r-过程粉末。它需要位于任意星系中，并作为同星系内**星系解体器**的接收端——仅在解体器拆解时运行。\n\n\n\n## 阶段与安装\n\n- **五个阶段**：框架 -> 线圈 -> 护盾壳层 -> 极区伽马透镜 -> 量子纠缠器。\n- **安装位置**：控制器位于连接在阶段 1 框架上的 7×5 赤道服务平台。\n\n## 孔径、产出与能耗\n\n- **孔径**：可在 **10 %** 至 **100 %** 之间以 **10 %** 为步长调节。\n- **流体（满孔径下每阶段）**：每秒凝结 **4,000 mB** 氢与 **1,000 mB** 氦。\n- **粉末（满孔径下每阶段）**：每秒提取 **6** 份 r-过程粉末（铂、锇、铱）。\n- **能耗**：满孔径下每阶段直接从 Nexus 网络消耗 2³⁴ EU/t；需要物品与流体输出仓。"
+  },
+  "blocks": 42151
+ },
+ {
+  "id": "birch_world",
+  "code": "OC-Ω-BRW",
+  "era": "Ω",
+  "name": {
+   "en": "Birch World",
+   "pt": "Mundo Birch",
+   "zh": "伯奇世界"
+  },
+  "guide": {
+   "en": "# Birch World\n\nThe **Birch World** builds concentric habitat shells around a black hole, housing inhabitants and district modules on causal credit—advancing the **Causal Era**.\n\n\n\n## Habitat & District Modules\n\n- **Habitat**: 10¹² inhabitants per layer (**40** layers per phase).\n- **Modules**: Multiblock controllers placed in its input buses run in district space with **256** parallels per module, **2** modules per layer (**40** layers per phase).\n- **Speed**: Recipes run **64×** as fast; their EU is not drawn immediately, but owed as **causal debt**.\n\n## Causal Debt, Credit & Paradox\n\n- **Interest**: Loop tension makes the debt grow by **0.05 %** per second.\n- **Repayment**: Repay from the Nexus network using the repayment dial (**0** to **16**).\n- **Credit Limit**:\n\n$$\\text{Credit} = 2^{44}\\;\\text{EU} \\cdot \\text{layers} \\cdot \\frac{M}{M_\\odot}$$\n\nFeed the black hole via the **HRAE-MC** to raise its mass and credit limit.\n- **Paradox**: Exceeding the credit limit triggers a paradox that erases the debt and everything in the output buses, closing the loops.\n\n## Causal Era\n\nAdvancing debt repaid unlocks the Causal Era:\n- **Type I**: 2⁵⁰ EU\n- **Type II**: 2⁵⁵ EU\n- **Type III**: 2⁶⁰ EU",
+   "pt": "# Mundo Birch\n\nO **Mundo Birch** constrói cascas concêntricas de habitat ao redor de um buraco negro, abrigando habitantes e módulos distritais sob crédito causal—avançando a **Era Causal**.\n\n\n\n## Habitat e Módulos Distritais\n\n- **Habitat**: 10¹² habitantes por camada (**40** camadas por fase).\n- **Módulos**: Controladores de multiblocos colocados nos barramentos de entrada rodam no espaço distrital com **256** paralelos por módulo, **2** módulos por camada (**40** camadas por fase).\n- **Velocidade**: Receitas rodam **64×** mais rápido; seu EU não é consumido na hora, mas acumulado como **dívida causal**.\n\n## Dívida Causal, Crédito e Paradoxo\n\n- **Juros**: A tensão do laço faz a dívida crescer **0,05 %** por segundo.\n- **Pagamento**: Pague a partir da rede Nexus usando o seletor de pagamento (**0** a **16**).\n- **Limite de Crédito**:\n\n$$\\text{Crédito} = 2^{44}\\;\\text{EU} \\cdot \\text{camadas} \\cdot \\frac{M}{M_\\odot}$$\n\nAlimente o buraco negro via **HRAE-MC** para aumentar sua massa e o limite de crédito.\n- **Paradoxo**: Ultrapassar o limite de crédito gera um paradoxo que apaga a dívida e tudo nos barramentos de saída, fechando os laços.\n\n## Era Causal\n\nO avanço da dívida paga desbloqueia a Era Causal:\n- **Tipo I**: 2⁵⁰ EU\n- **Tipo II**: 2⁵⁵ EU\n- **Tipo III**: 2⁶⁰ EU",
+   "zh": "# 伯奇世界\n\n**伯奇世界**围绕黑洞建造同心居住壳层，以因果信贷容纳居民与区划模块——推进**因果纪元**。\n\n\n\n## 居住层与区划模块\n\n- **居住层**：每层容纳 10¹² 名居民（每阶段 **40** 层）。\n- **模块**：放入输入总线的多方块控制器将在区划空间中运行，每个模块提供 **256** 并行，每层 **2** 个模块（每阶段 **40** 层）。\n- **速度**：配方以 **64×** 速度运行；其 EU 不立即扣除，而是记为**因果债务**。\n\n## 因果债务、信贷与悖论\n\n- **利息**：因果环张力使债务每秒增长 **0.05 %**。\n- **偿还**：通过偿还旋钮（**0** 至 **16**）从 Nexus 网络偿还债务。\n- **信贷上限**：\n\n$$\\text{Credit} = 2^{44}\\;\\text{EU} \\cdot \\text{layers} \\cdot \\frac{M}{M_\\odot}$$\n\n通过 **HRAE-MC** 喂养黑洞以提升其质量与信贷上限。\n- **悖论**：超过信贷上限会触发悖论，清除债务及输出总线中的所有物品，并关闭因果环。\n\n## 因果纪元\n\n累计偿还债务可推进因果纪元：\n- **I 型**：2⁵⁰ EU\n- **II 型**：2⁵⁵ EU\n- **III 型**：2⁶⁰ EU"
+  },
+  "blocks": 77143
+ },
+ {
+  "id": "disintegrator",
+  "code": "OC-III-DSN",
+  "era": "III",
+  "name": {
+   "en": "Solar System Disintegrator",
+   "pt": "Desintegrador de Sistemas Solares",
+   "zh": "星系解体器"
+  },
+  "guide": {
+   "en": "# Solar System Disintegrator\n\nThe **Solar System Disintegrator** dismantles a created star system layer by layer by paying its gravitational binding energy.\n\n\n\n## Binding Energy\n\n$$U = 2^{52}\\;\\text{EU} \\cdot \\left(\\frac{M}{M_\\odot}\\right)^2$$\n\nPaid from the Nexus network at 2³⁶ EU/t per phase. Taking a share f of the mass costs:\n\n$$e = 1 - (1 - f)^{5/3}$$\n\nof U.\n\n## Layers & Yields\n\n- **Crust (to 25 %)**, **Mantle (to 60 %)**, **Core (to 90 %)**: Each element yields 4,096 × % taken × (M/M☉) × Z dust.\n- **Star (last 10 %)**: Yields **1,000,000 mB** of gas per % per M☉ (three parts hydrogen to one part helium).\n\n## Stopping & System Wipe\n\nYou can choose where to stop: stopping before the star keeps the system intact. Taking the star erases the system, and its terrain is wiped at the next server start.",
+   "pt": "# Desintegrador de Sistemas Solares\n\nO **Desintegrador de Sistemas Solares** desmonta um sistema estelar criado, camada por camada, pagando sua energia de ligação gravitacional.\n\n\n\n## Energia de Ligação\n\n$$U = 2^{52}\\;\\text{EU} \\cdot \\left(\\frac{M}{M_\\odot}\\right)^2$$\n\nPaga pela rede Nexus a 2³⁶ EU/t por fase. Extrair uma fração f da massa custa:\n\n$$e = 1 - (1 - f)^{5/3}$$\n\nde U.\n\n## Camadas e Rendimentos\n\n- **Crosta (até 25 %)**, **Manto (até 60 %)**, **Núcleo (até 90 %)**: Cada elemento gera 4.096 × % extraído × (M/M☉) × Z de pó.\n- **Estrela (últimos 10 %)**: Gera **1.000.000 mB** de gás por % por M☉ (três partes de hidrogênio para uma de hélio).\n\n## Parada e Limpeza do Sistema\n\nVocê pode escolher onde parar: parar antes da estrela mantém o sistema intacto. Extrair a estrela apaga o sistema, e seu terreno é limpo na próxima reinicialização do servidor.",
+   "zh": "# 星系解体器\n\n**星系解体器**通过支付引力结合能，逐层拆解你所创造的恒星系。\n\n\n\n## 结合能\n\n$$U = 2^{52}\\;\\text{EU} \\cdot \\left(\\frac{M}{M_\\odot}\\right)^2$$\n\n由 Nexus 网络按每阶段 2³⁶ EU/t 支付。剥离质量份额 f 需消耗 U 的：\n\n$$e = 1 - (1 - f)^{5/3}$$\n\n## 层级与产出\n\n- **地壳（至 25 %）**、**地幔（至 60 %）**、**地核（至 90 %）**：每种元素产出 4,096 × % taken × (M/M☉) × Z 份粉末。\n- **恒星（最后 10 %）**：每 M☉ 每 % 产出 **1,000,000 mB** 气体（氢与氦比例为 3:1）。\n\n## 停止与星系清除\n\n你可以选择停止的位置：在恒星之前停止会保留该星系。拆解恒星会抹除该星系，其地形将在下次服务器重启时清除。"
+  },
+  "blocks": 25744
+ },
+ {
+  "id": "equatorial_shipyard",
+  "code": "OC-I-EQS",
+  "era": "I",
+  "name": {
+   "en": "Equatorial Shipyard",
+   "pt": "Estaleiro Equatorial",
+   "zh": "赤道船坞"
+  },
+  "guide": {
+   "en": "# Equatorial Shipyard\n\nThe **Equatorial Shipyard** is a compact twin-ring shipyard around the star: the inner ring harvests, and the outer ring assembles **Assembly Line** and **Assembler** recipes.\n\n\n\n## Slipways & Phases\n\n- **Phase 2 (Inner Harvesting Ring)**: Opens **6** slipways and cuts EU cost to **80 %**.\n- **Phase 3 (Outer Ring & 6 Gantries)**: Opens **24** slipways with **8** parallels each (**192** parallels at full build).\n- **Closed Slipways**: Cost nothing when closed.\n- **Controller Discount**: Megastructure controller recipes cost **50 %** of the EU here.\n\n## Build Rate & Rush Shifts\n\n$$\\text{Build Rate} = 1 + 0.5 \\cdot \\log_{10}\\!\\left(\\frac{L}{L_\\odot}\\right)$$\n\nThe build rate ranges from **0.5×** to **2.5×** depending on starlight. Enabling **Rush Shifts** multiplies the build rate by **1.5×** at **2×** EU cost.",
+   "pt": "# Estaleiro Equatorial\n\nO **Estaleiro Equatorial** é um estaleiro compacto de anéis gêmeos ao redor da estrela: o anel interno coleta energia e o externo executa receitas de **Linha de Montagem** e **Montadora**.\n\n\n\n## Carreiras e Fases\n\n- **Fase 2 (Anel Interno de Coleta)**: Abre **6** carreiras e reduz o custo de EU para **80 %**.\n- **Fase 3 (Anel Externo e 6 Pórticos)**: Abre **24** carreiras com **8** paralelos cada (**192** paralelos no máximo).\n- **Carreiras Fechadas**: Não consomem nada quando fechadas.\n- **Desconto de Controladores**: Receitas de controladores de megaestruturas custam **50 %** do EU aqui.\n\n## Taxa de Construção e Turnos de Urgência\n\n$$\\text{Taxa de Construção} = 1 + 0{,}5 \\cdot \\log_{10}\\!\\left(\\frac{L}{L_\\odot}\\right)$$\n\nA taxa de construção varia de **0,5×** a **2,5×** conforme a luz estelar. Ativar **Turnos de Urgência** multiplica a taxa por **1,5×** ao custo de **2×** EU.",
+   "zh": "# 赤道船坞\n\n**赤道船坞**是环绕恒星的紧凑型双环船坞：内环采集能量，外环运行**装配线**与**组装机**配方。\n\n\n\n## 船台与阶段\n\n- **阶段 2（内采集环）**：开放 **6** 座船台，并将 EU 消耗降至 **80 %**。\n- **阶段 3（外环与 6 座龙门吊）**：开放 **24** 座船台，每座提供 **8** 并行（满建最高 **192** 并行）。\n- **关闭的船台**：关闭时不消耗任何资源。\n- **控制器折扣**：巨构控制器配方在此处仅消耗 **50 %** 的 EU。\n\n## 建造速率与赶工班次\n\n$$\\text{Build Rate} = 1 + 0.5 \\cdot \\log_{10}\\!\\left(\\frac{L}{L_\\odot}\\right)$$\n\n建造速率随星光在 **0.5×** 至 **2.5×** 之间变化。开启**赶工班次**可将建造速率提升至 **1.5×**，但 EU 消耗变为 **2×**。"
+  },
+  "blocks": 8101
+ },
+ {
+  "id": "fusion_suppressor",
+  "code": "OC-II-FSP",
+  "era": "II",
+  "name": {
+   "en": "Fusion Suppressor",
+   "pt": "Supressor de Fusão",
+   "zh": "聚变抑制器"
+  },
+  "guide": {
+   "en": "# Fusion Suppressor\n\nThe **Fusion Suppressor** damps the fusion of its system's star and reads its neutrinos for astrophysics research.\n\n\n\n## Suppression, Field & Research\n\n- **Suppression (S)**: Adjustable from **0 %** to **100 %** in steps of **10 %**.\n- **Research (Phase 2+)**:\n\n$$\\text{Research/s} = 4 \\cdot S \\cdot \\sqrt{\\frac{L}{L_\\odot}}$$\n\n- **Field Power & Cooling**: The suppression field draws up to 2³⁶ EU/t · S · √(L/L☉), cooling the star's surface to:\n\n$$T_{\\text{surface}} = T \\cdot (1 - 0.3\\,S)$$\n\n## Core Pressure Deficit & Collapse\n\n- **Deficit**: Builds at +(S - 50%)/2 per mille per second above **50 %** suppression, and recovers at **-5** per mille per second below **50 %**.\n- **Full Deficit (1,000‰)**: Once the probes (Phase 4) are built, a star of **8 M☉** or more is ready to collapse:\n  - **Supernova**: Produces 64 · M · Z dust of each r-process element (a tenth without Phase 5), leaves a **1.4 M☉** neutron star, and grants **2,000** research.\n  - **Black Hole**: **60 %** of the star remains as a black hole, granting **5,000** research.\n- **Helium Flash**: A lighter star only flares, costing the suppressor rings **250** integrity (out of **1,000**) and half the deficit. Repair with suppressor ring blocks.\n\n> [!WARNING]\n> A collapsed star does not come back: perform this only in a disposable system.",
+   "pt": "# Supressor de Fusão\n\nO **Supressor de Fusão** amortece a fusão da estrela de seu sistema e lê seus neutrinos para pesquisa astrofísica.\n\n\n\n## Supressão, Campo e Pesquisa\n\n- **Supressão (S)**: Ajustável de **0 %** a **100 %** em passos de **10 %**.\n- **Pesquisa (Fase 2+)**:\n\n$$\\text{Pesquisa/s} = 4 \\cdot S \\cdot \\sqrt{\\frac{L}{L_\\odot}}$$\n\n- **Energia do Campo e Resfriamento**: O campo de supressão consome até 2³⁶ EU/t · S · √(L/L☉), resfriando a superfície da estrela para:\n\n$$T_{\\text{superfície}} = T \\cdot (1 - 0.3\\,S)$$\n\n## Déficit de Pressão do Núcleo e Colapso\n\n- **Déficit**: Aumenta em +(S - 50%)/2 por mil por segundo acima de **50 %** de supressão e recua **-5** por mil por segundo abaixo de **50 %**.\n- **Déficit Total (1.000‰)**: Quando as sondas (Fase 4) estiverem construídas, uma estrela de **8 M☉** ou mais estará pronta para colapsar:\n  - **Supernova**: Gera 64 · M · Z de pó de cada elemento do processo r (um décimo sem a Fase 5), deixa uma estrela de nêutrons de **1,4 M☉** e concede **2.000** de pesquisa.\n  - **Buraco Negro**: **60 %** da estrela permanece como um buraco negro, concedendo **5.000** de pesquisa.\n- **Flash de Hélio**: Uma estrela mais leve apenas sofre um clarão, custando **250** de integridade aos anéis (de **1.000**) e metade do déficit. Repare com blocos de anel supressor.\n\n> [!WARNING]\n> A estrela não volta depois de colapsar: faça isso apenas em um sistema descartável.",
+   "zh": "# 聚变抑制器\n\n**聚变抑制器**抑制所在星系恒星的聚变反应，并读取中微子以获取天体物理研究点数。\n\n\n\n## 抑制、力场与研究\n\n- **抑制率（S）**：可在 **0 %** 至 **100 %** 之间以 **10 %** 为步长调节。\n- **研究（阶段 2+）**：\n\n$$\\text{Research/s} = 4 \\cdot S \\cdot \\sqrt{\\frac{L}{L_\\odot}}$$\n\n- **力场功耗与冷却**：抑制力场消耗最高 2³⁶ EU/t · S · √(L/L☉)，将恒星表面冷却至：\n\n$$T_{\\text{surface}} = T \\cdot (1 - 0.3\\,S)$$\n\n## 核心压力赤字与坍缩\n\n- **压力赤字**：抑制率高于 **50 %** 时每秒增加 +(S - 50%)/2 千分点，低于 **50 %** 时每秒恢复 **5** 千分点。\n- **满赤字（1,000‰）**：建成探测器（阶段 4）后，质量达 **8 M☉** 及以上的恒星即可坍缩：\n  - **超新星**：产出每种 r-过程元素 64 · M · Z 份粉末（无阶段 5 时为十分之一），留下 **1.4 M☉** 中子星，并获得 **2,000** 点研究。\n  - **黑洞**：恒星质量的 **60 %** 保留为黑洞，获得 **5,000** 点研究。\n- **氦闪**：更轻的恒星只会发生耀斑，消耗抑制环 **250** 点完整度（总计 **1,000**）并损失一半赤字。使用抑制环方块修复。\n\n> [!WARNING]\n> 坍缩后的恒星无法恢复：请在专门用于消耗的星系中执行。"
+  },
+  "blocks": 78489
+ },
+ {
+  "id": "hraemc",
+  "code": "OC-III-HRA",
+  "era": "III",
+  "name": {
+   "en": "HRAE-MC",
+   "pt": "HRAE-MC",
+   "zh": "HRAE-MC"
+  },
+  "guide": {
+   "en": "# HRAE-MC\n\nThe **HRAE-MC** is a black hole power plant that operates only in systems where the star has collapsed or was created as a black hole.\n\n\n\n## Accretion & Feeding\n\n- **Feeding**: One unit is any item or **1,000 mB** of any fluid. Feeding adds to the black hole's mass (raising its Eddington limit) and spins it up by 2 × 10⁻⁵ per unit at 1 M☉.\n- **Accretion Energy**: Each unit yields 2³² EU · η, where efficiency η scales with spin a (up to a = 0.998).\n- **Eddington Limit**: Accretion power is capped at:\n\n$$P_{\\text{Edd}} = 2^{40}\\;\\text{EU/t} \\cdot \\frac{M}{M_\\odot}$$\n\n## Penrose Process, Jets & Research\n\n- **Penrose Process**: Extracts 2³⁸ EU/t · (M/M☉) · share · a (adjustable in **10 %** steps), spinning the black hole down.\n- **Polar Collars (Phase 4)**: Capture the Blandford-Znajek jets:\n\n$$P_{\\text{jets}} = P_{\\text{accretion}} \\cdot a^2$$\n\n- **Antennas (Phase 5)**: Generate log₂(power) / 4 astrophysics research per second. All generated EU goes to the Nexus network.",
+   "pt": "# HRAE-MC\n\nO **HRAE-MC** é uma usina de energia ao redor do buraco negro de seu sistema. Funciona apenas onde a estrela colapsou ou foi criada como um buraco negro.\n\n\n\n## Acreção e Alimentação\n\n- **Alimentação**: Uma unidade é qualquer item ou **1.000 mB** de qualquer fluido. Alimentar aumenta a massa do buraco negro (elevando seu limite de Eddington) e aumenta seu spin em 2 × 10⁻⁵ por unidade a 1 M☉.\n- **Energia de Acreção**: Cada unidade gera 2³² EU · η, onde a eficiência η escala com o spin a (até a = 0,998).\n- **Limite de Eddington**: A potência de acreção é limitada a:\n\n$$P_{\\text{Edd}} = 2^{40}\\;\\text{EU/t} \\cdot \\frac{M}{M_\\odot}$$\n\n## Processo de Penrose, Jatos e Pesquisa\n\n- **Processo de Penrose**: Extrai 2³⁸ EU/t · (M/M☉) · fração · a (ajustável em passos de **10 %**), desacelerando o spin do buraco negro.\n- **Colares Polares (Fase 4)**: Capturam os jatos de Blandford-Znajek:\n\n$$P_{\\text{jatos}} = P_{\\text{acreção}} \\cdot a^2$$\n\n- **Antenas (Fase 5)**: Geram log₂(potência) / 4 de pesquisa astrofísica por segundo. Todo o EU gerado vai para a rede Nexus.",
+   "zh": "# HRAE-MC\n\n**HRAE-MC** 是围绕星系黑洞建造的发电巨构，仅在恒星坍缩或本身作为黑洞诞生的星系中运行。\n\n\n\n## 吸积与喂料\n\n- **喂料**：1 单位为任意物品或 **1,000 mB** 任意流体。喂料会增加黑洞质量（从而提高爱丁顿极限），并在 1 M☉ 时使自旋每单位增加 2 × 10⁻⁵。\n- **吸积能量**：每单位产出 2³² EU · η，效率 η 随自旋 a 提高（最高 a = 0.998）。\n- **爱丁顿极限**：吸积功率上限为：\n\n$$P_{\\text{Edd}} = 2^{40}\\;\\text{EU/t} \\cdot \\frac{M}{M_\\odot}$$\n\n## 彭罗斯过程、喷流与研究\n\n- **彭罗斯过程**：提取 2³⁸ EU/t · (M/M☉) · share · a（按 **10 %** 步长调节），同时消耗黑洞自旋。\n- **极区项圈（阶段 4）**：捕获布兰福德-日纳杰克喷流：\n\n$$P_{\\text{jets}} = P_{\\text{accretion}} \\cdot a^2$$\n\n- **天线（阶段 5）**：每秒产出 log₂(power) / 4 点天体物理研究。所有生成的 EU 均送入 Nexus 网络。"
+  },
+  "blocks": 10773
+ },
+ {
+  "id": "kugelblitz",
+  "code": "OC-III-KGB",
+  "era": "III",
+  "name": {
+   "en": "Kugelblitz Containment Silo",
+   "pt": "Silo de Contenção Kugelblitz",
+   "zh": "Kugelblitz 收容仓"
+  },
+  "guide": {
+   "en": "# Kugelblitz Containment Silo\n\nThe **Kugelblitz Containment Silo** creates and contains a black hole made of light between two claws. It works in any star system.\n\n\n\n## Mass, Lasers & Hawking Radiation\n\n- **Mass-Energy**: 1 kg = 2⁴⁰ EU. The black hole forms once it holds 10⁵ kg.\n- **Target Mass**: Charging stops at the selected target mass, from 10³ kg to 10⁹ kg.\n- **Hawking Radiation**: Power scales as P ∝ 1/M² (bright and brief when small, dim and long-lived when large). Unfed lifetime scales as τ ∝ M³.\n- **Outer Blades (Phase 5)**: Capture **90 %** of Hawking radiation as EU for the Nexus network; without them, it is lost as heat.\n\n## Vault & Critical Mass\n\n- **Vault (Phase 4+)**: Accepts any item or **1,000 mB** of any fluid, adding **0.001 kg** (10⁻³ kg) of mass.\n- **Critical Mass**: Below 10⁴ kg (10³ kg with Phase 3 stabilizers), the kugelblitz flashes out—everything held is lost and the chamber breaks (repair with the chamber's own blocks).",
+   "pt": "# Silo de Contenção Kugelblitz\n\nO **Silo de Contenção Kugelblitz** cria e contém um buraco negro feito de luz entre duas garras. Funciona em qualquer sistema estelar.\n\n\n\n## Massa, Lasers e Radiação Hawking\n\n- **Massa-Energia**: 1 kg = 2⁴⁰ EU. O buraco negro se forma ao atingir 10⁵ kg.\n- **Massa-Alvo**: A carga para na massa-alvo selecionada, de 10³ kg a 10⁹ kg.\n- **Radiação Hawking**: A potência escala como P ∝ 1/M² (brilhante e breve quando pequeno, fraco e duradouro quando grande). Sem alimentação, a vida útil escala como τ ∝ M³.\n- **Lâminas Externas (Fase 5)**: Capturam **90 %** da radiação Hawking como EU para a rede Nexus; sem elas, a energia se perde como calor.\n\n## Cofre e Massa Crítica\n\n- **Cofre (Fase 4+)**: Aceita qualquer item ou **1.000 mB** de qualquer fluido, adicionando **0,001 kg** (10⁻³ kg) de massa.\n- **Massa Crítica**: Abaixo de 10⁴ kg (10³ kg com os estabilizadores da Fase 3), o kugelblitz se dissipa em um clarão—tudo é perdido e a câmara quebra (repare com os próprios blocos da câmara).",
+   "zh": "# Kugelblitz 收容仓\n\n**Kugelblitz 收容仓**在双爪之间以光凝聚并收容一座黑洞，可在任意星系中运行。\n\n\n\n## 质量、激光与霍金辐射\n\n- **质能转换**：1 kg = 2⁴⁰ EU。当质量达到 10⁵ kg 时黑洞形成。\n- **目标质量**：充能会在所选目标质量处停止，范围从 10³ kg 到 10⁹ kg。\n- **霍金辐射**：功率按 P ∝ 1/M² 缩放（小黑洞明亮而短暂，大黑洞暗淡而近乎永恒）。不喂料时寿命按 τ ∝ M³ 缩放。\n- **外侧叶片（阶段 5）**：将 **90 %** 的霍金辐射捕获为 EU 送入 Nexus 网络；在此之前能量会以热量形式散失。\n\n## 料库与临界质量\n\n- **料库（阶段 4+）**：可投入任意物品或 **1,000 mB** 任意流体，增加 **0.001 kg**（10⁻³ kg）质量。\n- **临界质量**：低于 10⁴ kg（配备阶段 3 稳定器时为 10³ kg）时黑洞会闪爆消失——内部物质全部丢失且收容室损坏（使用收容室自身方块修复）。"
+  },
+  "blocks": 13387
+ },
+ {
+  "id": "matrioshka_brain",
+  "code": "OC-II-MBR",
+  "era": "II",
+  "name": {
+   "en": "Matrioshka Brain",
+   "pt": "Cérebro Matrioshka",
+   "zh": "玛特罗什卡嵌套演化算域"
+  },
+  "guide": {
+   "en": "# Matrioshka Brain\n\nThe **Matrioshka Brain** wraps the Nexus star in nested shells of computers, one per phase. It operates only in the **Nexus System**.\n\n\n\n## Shell Computing & Temperature\n\nEach shell n computes according to Landauer's limit:\n\n$$\\text{CWU/t}_n \\propto \\frac{2^{21+n} \\cdot \\text{clock}}{T}$$\n\nShell temperature depends on its radius r and the clock multiplier:\n\n$$T \\propto \\frac{\\text{clock}^{1/4}}{\\sqrt{r}}$$\n\nColder outer shells compute the most.\n\n## Clock, Cooling & Thermal Inertia\n\n- **Clock**: Adjustable in steps up to the maximum clock.\n- **Coolant**: The best coolant in the hatches (**Liquid Helium**, **Superfluid Helium**, or **Dimensionally Shifted Superfluid**) pulls the shell temperature T toward the coolant's temperature T\\_c:\n\n$$T' = T_c + (T - T_c) \\cdot (1 - \\eta \\cdot \\text{supply})$$\n\n- **Thermal Inertia**: Temperatures close part of the gap each second, allowing short clock peaks to be held.\n- **Overheat & Fracture**: Above the temperature limit (raised by Phase 4), a shell stops computing and loses integrity each second (halved with Phase 5). At **0 %** integrity, the shell fractures and stays off until repaired with its own shell blocks.\n- **Interarm Void**: Past the interarm void (via the **Stellar Engine**), the shells run colder.\n\n## Output & Ψ Generation\n\n- Sends CWU through **Optical Data Transmission Hatches**.\n- Unused CWU becomes Ψ:\n\n$$\\Psi/\\text{s} \\propto (\\text{max CWU/t} \\times 20 - \\text{CWU used})$$",
+   "pt": "# Cérebro Matrioshka\n\nO **Cérebro Matrioshka** envolve a estrela do Nexus em camadas concêntricas de computadores, uma por fase. Ele funciona apenas no **Sistema Nexus**.\n\n\n\n## Computação por Camada e Temperatura\n\nCada camada n computa de acordo com o limite de Landauer:\n\n$$\\text{CWU/t}_n \\propto \\frac{2^{21+n} \\cdot \\text{clock}}{T}$$\n\nA temperatura da camada depende de seu raio r e do multiplicador de clock:\n\n$$T \\propto \\frac{\\text{clock}^{1/4}}{\\sqrt{r}}$$\n\nCamadas externas mais frias computam mais.\n\n## Clock, Resfriamento e Inércia Térmica\n\n- **Clock**: Ajustável em passos até o clock máximo.\n- **Refrigerante**: O melhor refrigerante nas escotilhas (**Hélio Líquido**, **Hélio Superfluido** ou **Superfluido Dimensionalmente Deslocado**) puxa a temperatura T da camada em direção à temperatura T\\_c do refrigerante:\n\n$$T' = T_c + (T - T_c) \\cdot (1 - \\eta \\cdot \\text{suprimento})$$\n\n- **Inércia Térmica**: As temperaturas fecham parte da diferença a cada segundo, permitindo sustentar picos curtos de clock.\n- **Superaquecimento e Fratura**: Acima do limite de temperatura (elevado pela Fase 4), a camada para de computar e perde integridade por segundo (reduzida pela metade com a Fase 5). Com **0 %** de integridade, a camada fratura e permanece desligada até ser reparada com seus próprios blocos.\n- **Vazio Entre Braços**: Após o vazio entre braços (via **Motor Estelar**), as camadas operam mais frias.\n\n## Saída e Geração de Ψ\n\n- Envia CWU através de **Escotilhas de Transmissão Óptica de Dados**.\n- O CWU não utilizado se converte em Ψ:\n\n$$\\Psi/\\text{s} \\propto (\\text{CWU/t máx.} \\times 20 - \\text{CWU usado})$$",
+   "zh": "# 玛特罗什卡嵌套演化算域\n\n**玛特罗什卡嵌套演化算域**以多层嵌套计算机壳层包裹 Nexus 恒星（每阶段一层），仅可在 **Nexus 星系**中运行。\n\n\n\n## 壳层算力与温度\n\n第 n 层壳层遵循朗道尔极限进行计算：\n\n$$\\text{CWU/t}_n \\propto \\frac{2^{21+n} \\cdot \\text{clock}}{T}$$\n\n壳层温度取决于其半径 r 与时钟倍率：\n\n$$T \\propto \\frac{\\text{clock}^{1/4}}{\\sqrt{r}}$$\n\n越冷的外层壳层算力越高。\n\n## 时钟、冷却与热惯性\n\n- **时钟倍率**：可按步长调节至最大倍率。\n- **冷却剂**：舱室中品质最高的冷却剂（**液氦**、**超流氦**或**维度偏移超流体**）会将壳层温度 T 拉向冷却剂温度 T\\_c：\n\n$$T' = T_c + (T - T_c) \\cdot (1 - \\eta \\cdot \\text{supply})$$\n\n- **热惯性**：温度每秒只会缩小部分温差，因此可以短暂维持高时钟峰值。\n- **过热与断裂**：超过温度上限（阶段 4 可提高上限）后，壳层停止计算并每秒损失完整度（阶段 5 减半）。完整度降至 **0 %** 时壳层断裂并停机，需使用对应壳层方块修复。\n- **旋臂间隙**：穿过旋臂间隙（通过**恒星推进巨构**）后，壳层运行温度更低。\n\n## 输出与 Ψ 生成\n\n- 通过**光学数据传输仓**输出 CWU。\n- 未被消耗的 CWU 会转化为 Ψ：\n\n$$\\Psi/\\text{s} \\propto (\\text{max CWU/t} \\times 20 - \\text{CWU used})$$"
+  },
+  "blocks": 101269
+ },
+ {
+  "id": "neutronium_gigaforge",
+  "code": "OC-II-NGF",
+  "era": "II",
+  "name": {
+   "en": "Neutronium Gigaforge",
+   "pt": "Gigaforja de Neutrônio",
+   "zh": "中子素巨型熔炉"
+  },
+  "guide": {
+   "en": "# Neutronium Gigaforge\n\nThe **Neutronium Gigaforge** is an extraction station built above a neutron star, pulsar, or magnetar that harvests **neutronium dust** for the **Nidavellir Hyperforge**.\n\n\n\n## Requirements & Placement\n\n- Requires a **neutron star**, **pulsar**, or **magnetar** (created via the **Fusion Suppressor** or **Interstellar System Creator**).\n- Built above the same star as the Nidavellir Hyperforge without colliding with its rings or beam.\n\n## Phases & Extraction\n\n- **Three Phases**: Hub, processing rings, and drill.\n- **Adjustable Rate**: Configurable from **10 %** to **100 %** in steps of **10 %** on the controller screen.\n- **Output**: Exports neutronium dust to item export buses.\n- **Energy**: Draws 5.0 × 10⁸ EU per neutronium dust extracted from the Nexus network.",
+   "pt": "# Gigaforja de Neutrônio\n\nA **Gigaforja de Neutrônio** é uma estação de extração construída acima de uma estrela de nêutrons, pulsar ou magnetar que coleta **pó de neutrônio** para a **Hiperforja Nidavellir**.\n\n\n\n## Requisitos e Posicionamento\n\n- Requer uma **estrela de nêutrons**, **pulsar** ou **magnetar** (obtida via **Supressor de Fusão** ou **Criador de Sistemas Interestelares**).\n- Construída acima da mesma estrela da Hiperforja Nidavellir sem colidir com seus anéis ou feixe.\n\n## Fases e Extração\n\n- **Três Fases**: Núcleo central, anéis de processamento e broca.\n- **Taxa Ajustável**: Configurável de **10 %** a **100 %** em passos de **10 %** na tela do controlador.\n- **Saída**: Exporta pó de neutrônio para barramentos de exportação de itens.\n- **Energia**: Consome 5,0 × 10⁸ EU da rede Nexus por pó de neutrônio extraído.",
+   "zh": "# 中子素巨型熔炉\n\n**中子素巨型熔炉**是建于中子星、脉冲星或磁星上方的开采站，为**尼达维勒超级熔炉**采集**中子素粉**。\n\n\n\n## 需求与建造位置\n\n- 需要**中子星**、**脉冲星**或**磁星**（可通过**聚变抑制器**或**星际系统创造者**获得）。\n- 建于与尼达维勒超级熔炉同一颗恒星上方，且不与其圆环或光束发生碰撞。\n\n## 阶段与开采\n\n- **三个阶段**：中心枢纽、处理环、钻头。\n- **可调速率**：可在控制器界面上以 **10 %** 为步长从 **10 %** 调节至 **100 %**。\n- **输出**：将中子素粉输出至物品输出总线。\n- **能耗**：每开采 1 份中子素粉从 Nexus 网络消耗 5.0 × 10⁸ EU。"
+  },
+  "blocks": 35176
+ },
+ {
+  "id": "nidavellir",
+  "code": "OC-II-NDV",
+  "era": "II",
+  "name": {
+   "en": "Nidavellir Hyperforge",
+   "pt": "Hiperforja Nidavellir",
+   "zh": "尼达维勒超级熔炉"
+  },
+  "guide": {
+   "en": "# Nidavellir Hyperforge\n\nThe **Nidavellir Hyperforge** is a disc of four concentric rings around a neutron star, pulsar, or magnetar that presses alloys under neutronium. It runs **Alloy Blast Smelter** and **Ultimate Material Forge** recipes in huge batches.\n\n\n\n## Compression & Neutronium\n\nCompression c scales from **0** to **4** (one step per phase after Phase 1), granting:\n\n$$\\text{Parallel} = P_0 \\cdot 2^c \\quad \\text{for } 2^c \\text{ neutronium dust per batch}$$\n\nWithout enough neutronium dust for one batch, the forge waits. EU comes from the Nexus network as in the base recipe.\n\n## Stellar Bonuses\n\n- **Neutron Star**: Its magnetosphere presses **4×** as fast.\n- **Pulsar Vicinity**: Once past the pulsar vicinity (via the **Stellar Engine**), neutronium cost is halved (minimum **1**).",
+   "pt": "# Hiperforja Nidavellir\n\nA **Hiperforja Nidavellir** é um disco de quatro anéis concêntricos ao redor de uma estrela de nêutrons, pulsar ou magnetar que prensa ligas sob neutrônio. Ela executa receitas de **Alto-Forno de Ligas** e **Forja de Materiais Suprema** em lotes gigantes.\n\n\n\n## Compressão e Neutrônio\n\nA compressão c vai de **0** a **4** (um passo por fase após a Fase 1), concedendo:\n\n$$\\text{Paralelismo} = P_0 \\cdot 2^c \\quad \\text{para } 2^c \\text{ pós de neutrônio por lote}$$\n\nSem pó de neutrônio suficiente para um lote, a forja aguarda. O EU vem da rede Nexus como na receita base.\n\n## Bônus Estelares\n\n- **Estrela de Nêutrons**: Sua magnetosfera prensa **4×** mais rápido.\n- **Vizinhança de Pulsar**: Ao alcançar a vizinhança de pulsar (via **Motor Estelar**), o custo de neutrônio cai pela metade (mínimo **1**).",
+   "zh": "# 尼达维勒超级熔炉\n\n**尼达维勒超级熔炉**是环绕中子星、脉冲星或磁星的四重同心圆环，在中子素压力下大批量压制合金，运行**合金高炉**与**终极材料锻炉**配方。\n\n\n\n## 压缩与中子素\n\n压缩等级 c 从 **0** 到 **4**（第 1 阶段后每阶段提升 1 级）：\n\n$$\\text{Parallel} = P_0 \\cdot 2^c \\quad (\\text{每批消耗 } 2^c \\text{ 份中子素粉})$$\n\n若中子素粉不足一批，熔炉将暂停等待。EU 消耗与基础配方相同，由 Nexus 网络提供。\n\n## 恒星加成\n\n- **中子星**：磁层压制速度提升至 **4×**。\n- **脉冲星邻域**：抵达脉冲星邻域（通过**恒星推进巨构**）后，中子素消耗减半（最少 **1** 份）。"
+  },
+  "blocks": 39243
+ },
+ {
+  "id": "penrose_sphere",
+  "code": "OC-III-PEN",
+  "era": "III",
+  "name": {
+   "en": "Penrose Sphere",
+   "pt": "Esfera de Penrose",
+   "zh": "彭罗斯球"
+  },
+  "guide": {
+   "en": "# Penrose Sphere\n\nThe **Penrose Sphere** is a geodesic mirror sphere with twin inclined Penrose rings that extracts superradiant spin energy from a natural black hole.\n\n\n\n## Phases & Companion Role\n\n- **Three Phases**: Geodesic frame -> mirror panels -> twin inclined Penrose rings.\n- **Companion**: Surrounds the **HRAE-MC** around the same black hole and supplies its Penrose extraction slice.\n\n## Spin Extraction\n\n- **Power Output (Phase 3)**:\n\n$$P = 2^{38}\\;\\text{EU/t} \\cdot \\frac{M}{M_\\odot} \\cdot \\text{share} \\cdot a$$\n\n- **Spin & Drain**: Adjustable in **10 %** steps, up to a = 0.998. Extracting spin slows the black hole; output stops if spin reaches zero (feed the HRAE-MC to spin it back up). Generated EU goes directly to the Nexus network.",
+   "pt": "# Esfera de Penrose\n\nA **Esfera de Penrose** é uma esfera geodésica espelhada com anéis de Penrose inclinados gêmeos que extrai energia de spin superradiante de um buraco negro natural.\n\n\n\n## Fases e Papel Companheiro\n\n- **Três Fases**: Estrutura geodésica -> painéis espelhados -> anéis de Penrose inclinados gêmeos.\n- **Companheira**: Envolve o **HRAE-MC** ao redor do mesmo buraco negro e fornece sua fatia de extração de Penrose.\n\n## Extração de Spin\n\n- **Potência Gerada (Fase 3)**:\n\n$$P = 2^{38}\\;\\text{EU/t} \\cdot \\frac{M}{M_\\odot} \\cdot \\text{fração} \\cdot a$$\n\n- **Spin e Dreno**: Ajustável em passos de **10 %**, até a = 0,998. Extrair spin desacelera o buraco negro; a saída para se o spin chegar a zero (alimente o HRAE-MC para acelerar novamente). O EU gerado vai diretamente para a rede Nexus.",
+   "zh": "# 彭罗斯球\n\n**彭罗斯球**是一座带有双倾斜彭罗斯环的测地镜面球体，用于从天然黑洞中提取超辐射自旋能量。\n\n\n\n## 阶段与协同作用\n\n- **三个阶段**：测地框架 -> 镜面面板 -> 双倾斜彭罗斯环。\n- **协同关系**：环绕同一黑洞处的 **HRAE-MC**，为其提供彭罗斯能量提取份额。\n\n## 自旋提取\n\n- **输出功率（阶段 3）**：\n\n$$P = 2^{38}\\;\\text{EU/t} \\cdot \\frac{M}{M_\\odot} \\cdot \\text{share} \\cdot a$$\n\n- **自旋与消耗**：按 **10 %** 步长调节，最高支持 a = 0.998。提取自旋会减慢黑洞旋转；自旋归零时输出停止（向 HRAE-MC 喂料可重新加速）。生成的 EU 直接进入 Nexus 网络。"
+  },
+  "blocks": 92858
+ },
+ {
+  "id": "planetary_seeder_nexus",
+  "code": "OC-I-PSN",
+  "era": "I",
+  "name": {
+   "en": "Planetary Seeder Nexus",
+   "pt": "Nexo Semeador Planetário",
+   "zh": "行星播种枢纽"
+  },
+  "guide": {
+   "en": "# Planetary Seeder Nexus\n\nThe **Planetary Seeder Nexus** is an orbital bio-seeder kilostructure that disperses spores and runs **Greenhouse** batches inside any Star System dimension. It serves as an earlier-tier orbital companion to the **Yggdrasil Orchid** in the same star system.\n\n\n\n## Phases & Parallelism\n\n- **Phases**: Core -> lower ring -> bio-spire -> canopy -> seeder petals (**5** phases).\n- **Parallelism**: **64** parallels per built phase, up to **320** parallels at Phase 5.\n- **Biomass**: Every harvest exports **50 mB** of Biomass to the fluid output hatch.\n- **Energy**: EU comes from the Nexus network, as in the base Greenhouse recipe.\n\n## Seeding Flux & Speed\n\n- **Seeding Flux**: Adjustable from **10 %** to **100 %** in steps of **10 %**.\n- **Speed**: Scales from **0.5×** to **3.0×** with flux, stellar luminosity, and built phases.",
+   "pt": "# Nexo Semeador Planetário\n\nO **Nexo Semeador Planetário** é uma quiloestrutura bio-semeadora orbital que dispersa esporos e executa lotes de **Estufa** dentro de qualquer dimensão de Sistema Estelar. Ele atua como um companheiro orbital de tier anterior para a **Orquídea Yggdrasil** no mesmo sistema.\n\n\n\n## Fases e Paralelismo\n\n- **Fases**: Núcleo -> anel inferior -> bio-espiral -> copa -> pétalas semeadoras (**5** fases).\n- **Paralelismo**: **64** paralelos por fase construída, até **320** paralelos na Fase 5.\n- **Biomassa**: Cada colheita exporta **50 mB** de Biomassa para a escotilha de saída de fluido.\n- **Energia**: O EU vem da rede Nexus, como na receita base de Estufa.\n\n## Fluxo de Semeadura e Velocidade\n\n- **Fluxo de Semeadura**: Ajustável de **10 %** a **100 %** em passos de **10 %**.\n- **Velocidade**: Escala de **0,5×** a **3,0×** com o fluxo, a luminosidade estelar e as fases construídas.",
+   "zh": "# 行星播种枢纽\n\n**行星播种枢纽**是一座轨道生物播种千兆结构，在任意星系维度内播撒孢子并批量运行**温室**配方。它可作为同星系内**尤克特拉希尔兰花**的早期轨道配套设施。\n\n\n\n## 阶段与并行\n\n- **阶段**：核心 -> 下环 -> 生物尖塔 -> 冠层 -> 播种花瓣（共 **5** 阶段）。\n- **并行数**：每建成一个阶段提供 **64** 并行，阶段 5 最高 **320** 并行。\n- **生物质**：每次收获向流体输出仓输出 **50 mB** 生物质。\n- **能耗**：EU 来自 Nexus 网络，与基础温室配方相同。\n\n## 播种通量与速度\n\n- **播种通量**：可在 **10 %** 至 **100 %** 之间以 **10 %** 为步长调节。\n- **速度**：随通量、恒星光度与已建成阶段在 **0.5×** 至 **3.0×** 之间缩放。"
+  },
+  "blocks": 10834
+ },
+ {
+  "id": "qso",
+  "code": "OC-III-QSO",
+  "era": "III",
+  "name": {
+   "en": "Quasi-Stellar Obliterator",
+   "pt": "Obliterador Quase-Estelar",
+   "zh": "类星体湮灭炮"
+  },
+  "guide": {
+   "en": "# Quasi-Stellar Obliterator\n\nThe **Quasi-Stellar Obliterator** is a system-sized gun built around its quasar, defining the **Final Era**.\n\n\n\n## Charging & Capacitor Leak\n\n- **Charge Input (per second)**:\n\n$$\\text{input} = 2^{40}\\;\\text{EU/t} \\cdot \\frac{M}{M_\\odot} \\cdot 20 + 2^{42}\\;\\text{EU} \\cdot \\text{draw}$$\n\nwhere **draw** is adjustable from **0** to **16** from the Nexus network.\n- **Capacitor Leak**: Leaks **1 %** per second, setting a charge ceiling at ceiling = input / 0.01.\n\n## Shots & Negentropy\n\n- **Shot Size (k)**: Sizes up to 2 + phases (at most **7**).\n- **Tradeoff**: Larger shots waste less energy on aiming, but fill slowly and leak more; past the ceiling, a shot can never fire.\n- **Finite World Negentropy**: The world's negentropy (**100,000** stock) is finite and shared by everyone. Once spent (with the world rule enabled), the next shot is the last—ending the game.",
+   "pt": "# Obliterador Quase-Estelar\n\nO **Obliterador Quase-Estelar** é uma arma do tamanho de um sistema ao redor de seu quasar, definindo a **Era Final**.\n\n\n\n## Carga e Vazamento do Capacitor\n\n- **Entrada de Carga (por segundo)**:\n\n$$\\text{entrada} = 2^{40}\\;\\text{EU/t} \\cdot \\frac{M}{M_\\odot} \\cdot 20 + 2^{42}\\;\\text{EU} \\cdot \\text{dreno}$$\n\nonde **dreno** é ajustável de **0** a **16** a partir da rede Nexus.\n- **Vazamento do Capacitor**: Vaza **1 %** por segundo, definindo um teto de carga em teto = entrada / 0,01.\n\n## Disparos e Neguentropia\n\n- **Tamanho do Disparo (k)**: Tamanhos até 2 + fases (no máximo **7**).\n- **Compromisso**: Disparos maiores desperdiçam menos energia na mira, mas carregam devagar e vazam mais; acima do teto, o disparo nunca acontece.\n- **Neguentropia Finita do Mundo**: A neguentropia do mundo (**100.000** de estoque) é finita e compartilhada por todos. Quando esgotada (com a regra de mundo ativa), o próximo disparo é o último—encerrando o jogo.",
+   "zh": "# 类星体湮灭炮\n\n**类星体湮灭炮**是环绕类星体建造的星系尺度巨炮，标志着**终末纪元**。\n\n\n\n## 充能与电容泄漏\n\n- **每秒充能输入**：\n\n$$\\text{input} = 2^{40}\\;\\text{EU/t} \\cdot \\frac{M}{M_\\odot} \\cdot 20 + 2^{42}\\;\\text{EU} \\cdot \\text{draw}$$\n\n其中 **draw** 可从 Nexus 网络在 **0** 至 **16** 之间调节。\n- **电容泄漏**：每秒泄漏 **1 %**，因此充能上限为 ceiling = input / 0.01。\n\n## 发射与负熵\n\n- **发射规模（k）**：最高可达 2 + phases（最大 **7**）。\n- **权衡**：更大规模的发射在瞄准上浪费更少，但充能缓慢且泄漏更多；若超过上限，则永远无法开火。\n- **有限的世界负熵**：世界的负熵（总量 **100,000**）有限且由所有人共享。耗尽后（开启世界规则时），下一发便是最后一击——游戏随之结束。"
+  },
+  "blocks": 85970
+ },
+ {
+  "id": "star_lifter",
+  "code": "OC-II-SLF",
+  "era": "II",
+  "name": {
+   "en": "Star Lifter",
+   "pt": "Elevador Estelar",
+   "zh": "恒星汲质穹枢"
+  },
+  "guide": {
+   "en": "# Star Lifter\n\nThe **Star Lifter** extracts matter directly from the system's star via Criswell star lifting, sorting the captured plasma into elements.\n\n\n\n## Lifting Physics\n\nEach kilogram of lifted matter must climb out of the star's gravitational well at **50 %** lift efficiency (e☉ ≈ 1.907 × 10¹¹ J/kg for the Sun):\n\n$$e = \\frac{G M}{R}$$\n\nAs the star loses mass (10⁶ years of lifting per second of play), its luminosity and lifetime scale along the main sequence:\n\n$$L \\propto M^4, \\quad t \\propto \\frac{M}{L}$$\n\nA lighter star becomes dimmer, cooler, and longer-lived.\n\n## Operating Modes & Capture\n\n- **Thermal (Phase 1)**: Heater petals drive a thermal wind up to 10¹¹ kg/s.\n- **Ring (Phase 2)**: The equatorial ring current funnels plasma out of the poles up to 10¹² kg/s.\n- **Deep (Phase 5)**: Stirring arcs bring core helium and metals to the surface and mix fresh fuel down; running above **60 %** rate builds instability.\n- **Polar Chalices**: Capture **85 %** of lifted matter (compared to **15 %** without them).",
+   "pt": "# Extrator Estelar\n\nO **Extrator Estelar** extrai matéria diretamente da estrela do sistema por meio de *star lifting* de Criswell, separando o plasma capturado em elementos.\n\n\n\n## Física da Extração\n\nCada quilograma de matéria extraída precisa escapar do poço gravitacional da estrela com **50 %** de eficiência (e☉ ≈ 1.907 × 10¹¹ J/kg para o Sol):\n\n$$e = \\frac{G M}{R}$$\n\nConforme a estrela perde massa (10⁶ anos de extração por segundo de jogo), sua luminosidade e tempo de vida variam na sequência principal:\n\n$$L \\propto M^4, \\quad t \\propto \\frac{M}{L}$$\n\nUma estrela mais leve torna-se menos luminosa, mais fria e vive por mais tempo.\n\n## Modos de Operação e Captura\n\n- **Térmico (Fase 1)**: Pétalas aquecedoras geram um vento térmico de até 10¹¹ kg/s.\n- **Anel (Fase 2)**: A corrente equatorial funila o plasma pelos polos em até 10¹² kg/s.\n- **Profundo (Fase 5)**: Arcos de agitação trazem hélio e metais do núcleo à superfície e misturam combustível novo; operar acima de **60 %** aumenta a instabilidade.\n- **Cálices Polares**: Capturam **85 %** da matéria extraída (contra **15 %** sem eles).",
+   "zh": "# 恒星采掘机\n\n**恒星采掘机**利用克里斯韦尔恒星采掘（Criswell star lifting）直接从星系恒星表面抽取物质，并将捕获的等离子体分选为各种元素。\n\n\n\n## 采掘物理\n\n每千克被抽离的物质都必须以 **50 %** 的效率爬出恒星的引力势阱（太阳约为 e☉ ≈ 1.907 × 10¹¹ J/kg）：\n\n$$e = \\frac{G M}{R}$$\n\n随着恒星质量减少（游戏内每秒相当于 10⁶ 年的采掘），其光度与主序寿命按如下规律变化：\n\n$$L \\propto M^4, \\quad t \\propto \\frac{M}{L}$$\n\n更轻的恒星会变得更暗、更冷，并且寿命更长。\n\n## 运行模式与捕获\n\n- **热风模式（阶段 1）**：加热瓣产生最高 10¹¹ kg/s 的热风。\n- **环流模式（阶段 2）**：赤道环流将等离子体从两极引出，速率最高可达 10¹² kg/s。\n- **深层搅拌（阶段 5）**：搅拌电弧将核心的氦与金属带至表面并混入新鲜燃料；速率超过 **60 %** 会积累不稳定性。\n- **极区收集杯**：可捕获 **85 %** 的被抽离物质（未安装时仅为 **15 %**）。"
+  },
+  "blocks": 19287
+ },
+ {
+  "id": "stellar_chamber",
+  "code": "OC-II-CHM",
+  "era": "II",
+  "name": {
+   "en": "Stellar Chamber",
+   "pt": "Câmara Estelar",
+   "zh": "恒星舱"
+  },
+  "guide": {
+   "en": "# Stellar Chamber\n\nThe **Stellar Chamber** holds a team's star and grants it a per-second **manipulation budget** based on the star's kind and mass. Only one live Stellar Chamber can hold a given star at a time.\n\n\n\n## Manipulation Budget\n\nEach star kind has a nominal budget B\\_kind (units/s) at its nominal mass M\\_kind:\n\n| Star Kind | Nominal Budget (units/s) |\n| --- | --- |\n| Red Dwarf | 2 |\n| White Dwarf | 3 |\n| Yellow Dwarf | 4 |\n| White Star | 6 |\n| Neutron Star | 8 |\n| Blue Giant | 10 |\n| Black Hole | 12 |\n\nThe total budget grows with the square root of the star's mass M:\n\n$$B = B_{kind} \\cdot \\sqrt{\\frac{M}{M_{kind}}} \\cdot m_{BVI}$$\n\nwhere m\\_BVI = 2 once **Barrow BVI-** is unlocked (and 1 otherwise).\n\n## Proportional Share & No-Chamber Penalty\n\nLinked megastructures declare their manipulation demand D each second. Above the budget, every linked megastructure slows down by the same proportional share without destroying the star:\n\n$$S = \\min\\!\\left(1,\\; \\frac{B}{D}\\right)$$\n\nWithout a Stellar Chamber (since the Chamber requires **Barrow BV-** while Type I megastructures can use a star earlier), linked megastructures operate on the home star at **25 %** output.\n\n## Barrow Milestones\n\n- **BV-**: Unlocks stellar containment (Stellar Chamber).\n- **BVI-**: Doubles every star's manipulation budget.\n- **BΩ-**: Unlocks changing the star's kind.",
+   "pt": "# Câmara Estelar\n\nA **Câmara Estelar** contém a estrela da equipe e concede a ela um **orçamento de manipulação** por segundo baseado no tipo e na massa da estrela. Apenas uma Câmara Estelar ativa pode conter uma mesma estrela por vez.\n\n\n\n## Orçamento de Manipulação\n\nCada tipo de estrela possui um orçamento nominal B\\_kind (unidades/s) em sua massa nominal M\\_kind:\n\n| Tipo de Estrela | Orçamento Nominal (unidades/s) |\n| --- | --- |\n| Anã Vermelha | 2 |\n| Anã Branca | 3 |\n| Anã Amarela | 4 |\n| Estrela Branca | 6 |\n| Estrela de Nêutrons | 8 |\n| Gigante Azul | 10 |\n| Buraco Negro | 12 |\n\nO orçamento total cresce com a raiz quadrada da massa M da estrela:\n\n$$B = B_{kind} \\cdot \\sqrt{\\frac{M}{M_{kind}}} \\cdot m_{BVI}$$\n\nonde m\\_BVI = 2 após desbloquear **Barrow BVI-** (e 1 caso contrário).\n\n## Divisão Proporcional e Penalidade sem Câmara\n\nAs megaestruturas ligadas declaram sua demanda D a cada segundo. Acima do orçamento, todas desaceleram na mesma proporção sem destruir a estrela:\n\n$$S = \\min\\!\\left(1,\\; \\frac{B}{D}\\right)$$\n\nSem uma Câmara Estelar (já que a Câmara exige **Barrow BV-** e megaestruturas do Tipo I usam uma estrela antes disso), as megaestruturas operam na estrela natal a **25 %** da saída.\n\n## Marcos de Barrow\n\n- **BV-**: Desbloqueia a contenção estelar (Câmara Estelar).\n- **BVI-**: Dobra o orçamento de manipulação de todas as estrelas.\n- **BΩ-**: Desbloqueia a mudança do tipo da estrela.",
+   "zh": "# 恒星舱\n\n**恒星舱**用于约束团队的恒星，并根据恒星的类型与质量提供每秒的**操控预算**。同一时刻每颗恒星只能由一座激活的恒星舱约束。\n\n\n\n## 操控预算\n\n每种恒星类型在标称质量 M\\_kind 下具有标称预算 B\\_kind（单位/秒）：\n\n| 恒星类型 | 标称预算（单位/秒） |\n| --- | --- |\n| 红矮星 | 2 |\n| 白矮星 | 3 |\n| 黄矮星 | 4 |\n| 白星 | 6 |\n| 中子星 | 8 |\n| 蓝巨星 | 10 |\n| 黑洞 | 12 |\n\n总预算随恒星质量 M 的平方根增长：\n\n$$B = B_{kind} \\cdot \\sqrt{\\frac{M}{M_{kind}}} \\cdot m_{BVI}$$\n\n其中解锁 **Barrow BVI-** 后 m\\_BVI = 2（否则为 1）。\n\n## 按比例分摊与无恒星舱惩罚\n\n连接的巨构每秒上报其操控需求 D。当总需求超出预算时，所有已连接的巨构会按相同比例降速，而不会摧毁恒星：\n\n$$S = \\min\\!\\left(1,\\; \\frac{B}{D}\\right)$$\n\n在没有恒星舱的情况下（因为恒星舱需要 **Barrow BV-**，而 I 型巨构在此之前就要使用恒星），巨构在母星上仅以 **25 %** 的产出运行。\n\n## Barrow 里程碑\n\n- **BV-**：解锁恒星约束（恒星舱）。\n- **BVI-**：使所有恒星的操控预算翻倍。\n- **BΩ-**：解锁改变恒星类型。"
+  },
+  "blocks": 3167
+ },
+ {
+  "id": "stellar_engine",
+  "code": "OC-II-SEN",
+  "era": "II",
+  "name": {
+   "en": "Stellar Engine",
+   "pt": "Motor Estelar",
+   "zh": "恒星推进巨构"
+  },
+  "guide": {
+   "en": "# Stellar Engine\n\nThe **Stellar Engine** moves the entire **Nexus System** using a **Shkadov mirror** and a **Caplan engine** around its star. It operates only in the Nexus System.\n\n\n\n## Thrust Mechanics\n\n- **Shkadov Mirror (Phase 2)**: Reflects starlight asymmetrically on one side:\n\n$$F_{\\text{Shkadov}} = 0.25 \\cdot \\frac{L}{c}$$\n\n- **Caplan Engine (Phase 4)**: Expels a thermonuclear jet with exhaust velocity vₑ = 0.01 c and maximum mass flow ṁ = 10¹² kg/s:\n\n$$F_{\\text{Caplan}} = \\beta \\cdot \\dot{m} \\cdot v_e$$\n\n- **Power & Plasma**: Its magnets draw 2³⁶ EU/t from the Nexus network; when unpowered, only the Shkadov mirror pushes. At full power, it produces **1,000 mB/s** of hydrogen plasma and **250 mB/s** of helium plasma.\n\n## Δ v, Jet Share (β) & Tension\n\n- **Velocity Gain**:\n\n$$\\Delta v / \\text{s} = \\frac{F}{M} \\times 10^6\\;\\text{years}$$\n\nGathered Δ v belongs to the owner and never decreases.\n- **Main Jet Share (β)**: Adjustable from **50 %** to **90 %** in steps of **5 %**; the remainder pushes back into the star.\n- **Tension**: Above **70 %**, the counter-jet cannot hold the star steady, causing the cage to lose up to **20** integrity per second (out of **1,000**) at full tension. Repair with rib and hoop blocks.\n\n## Galactic Regions & Bonuses\n\nReaching new Δ v thresholds unlocks galactic regions and raises the Stellar era up to the galactic core:\n\n- **Orion Edge**: Bonus lifted matter.\n- **Interarm Void**: Matrioshka Brain shells run colder.\n- **Emission Nebula**: Bonus hydrogen plasma.\n- **Pulsar Vicinity**: Fresh neutronium.",
+   "pt": "# Motor Estelar\n\nO **Motor Estelar** move o **Sistema Nexus** inteiro usando um **espelho de Shkadov** e um **motor de Caplan** ao redor de sua estrela. Funciona apenas no Sistema Nexus.\n\n\n\n## Mecânica de Empuxo\n\n- **Espelho de Shkadov (Fase 2)**: Reflete a luz estelar assimetricamente de um só lado:\n\n$$F_{\\text{Shkadov}} = 0.25 \\cdot \\frac{L}{c}$$\n\n- **Motor de Caplan (Fase 4)**: Expele um jato termonuclear com velocidade de exaustão vₑ = 0.01 c e fluxo máximo de massa ṁ = 10¹² kg/s:\n\n$$F_{\\text{Caplan}} = \\beta \\cdot \\dot{m} \\cdot v_e$$\n\n- **Energia e Plasma**: Seus ímãs consomem 2³⁶ EU/t da rede Nexus; sem energia, apenas o espelho empurra. Em potência máxima, gera **1.000 mB/s** de plasma de hidrogênio e **250 mB/s** de plasma de hélio.\n\n## Δ v, Fração do Jato (β) e Tensão\n\n- **Ganho de Velocidade**:\n\n$$\\Delta v / \\text{s} = \\frac{F}{M} \\times 10^6\\;\\text{anos}$$\n\nO Δ v acumulado pertence ao dono e nunca retrocede.\n- **Fração do Jato Principal (β)**: Ajustável de **50 %** a **90 %** em passos de **5 %**; o restante retorna para empurrar a estrela.\n- **Tensão**: Acima de **70 %**, o contrajato não consegue segurar a estrela, fazendo a gaiola perder até **20** de integridade por segundo (de **1.000**) em tensão máxima. Repare com blocos de nervura e aro.\n\n## Regiões Galácticas e Bônus\n\nAtingir novos limiares de Δ v desbloqueia regiões galácticas e eleva a era Estelar até o núcleo galáctico:\n\n- **Borda de Órion**: Bônus de matéria elevada.\n- **Vazio Entre Braços**: Camadas do Cérebro Matrioshka operam mais frias.\n- **Nebulosa de Emissão**: Bônus de plasma de hidrogênio.\n- **Vizinhança de Pulsar**: Neutrônio fresco.",
+   "zh": "# 恒星推进巨构\n\n**恒星推进巨构**通过环绕恒星的**什卡多夫镜**与**卡普兰引擎**推动整个 **Nexus 星系**移动，仅可在 Nexus 星系中运行。\n\n\n\n## 推力机制\n\n- **什卡多夫镜（阶段 2）**：将星光仅从单侧反射以产生推力：\n\n$$F_{\\text{Shkadov}} = 0.25 \\cdot \\frac{L}{c}$$\n\n- **卡普兰引擎（阶段 4）**：喷射热核射流，排气速度 vₑ = 0.01 c，最大质量流率 ṁ = 10¹² kg/s：\n\n$$F_{\\text{Caplan}} = \\beta \\cdot \\dot{m} \\cdot v_e$$\n\n- **能量与等离子体**：磁体从 Nexus 网络消耗 2³⁶ EU/t；断电时仅靠什卡多夫镜推进。满功率运行时每秒产出 **1,000 mB** 氢等离子体和 **250 mB** 氦等离子体。\n\n## Δ v、主射流比例（β）与张力\n\n- **速度增量**：\n\n$$\\Delta v / \\text{s} = \\frac{F}{M} \\times 10^6\\;\\text{years}$$\n\n累积的 Δ v 归拥有者所有且永不回退。\n- **主射流比例（β）**：可在 **50 %** 至 **90 %** 之间以 **5 %** 为步长调节；其余部分回推恒星。\n- **张力**：超过 **70 %** 后反向射流无法稳住恒星，满张力下框架每秒损失最多 **20** 点完整度（总计 **1,000**）。使用肋骨与环箍方块修复。\n\n## 银河区域与加成\n\n达到新的 Δ v 阈值可解锁银河区域，并将恒星纪元提升至银河核心：\n\n- **猎户座边缘**：提升物质采集加成。\n- **旋臂间隙**：玛特罗什卡嵌套演化算域壳层温度更低。\n- **发射星云**：氢等离子体加成。\n- **脉冲星邻域**：产出新鲜中子素。"
+  },
+  "blocks": 80983
+ },
+ {
+  "id": "stellar_harvester",
+  "code": "OC-II-SHV",
+  "era": "II",
+  "name": {
+   "en": "Stellar Harvester",
+   "pt": "Colhedora Estelar",
+   "zh": "恒星收割器"
+  },
+  "guide": {
+   "en": "# Stellar Harvester\n\nThe **Stellar Harvester** heats the core of its system's star until it burns its entire lifetime in hours, sending the resulting power directly to the **Nexus network**.\n\n\n\n## Core Heating & Burn Boost\n\nCore heating h can be raised per phase in steps. The burn rate scales as:\n\n$$\\text{boost} = (1 + h)^n$$\n\n- **n**: Proton-proton chain exponent for stars up to **1.3** M☉, and CNO cycle exponent above **1.3** M☉.\n\n## Power & Energy Budget\n\n- **Power Output**: Scales with stellar luminosity L/L☉ and the burn boost, starting from 2³⁰ EU/t at solar luminosity.\n- **Total Budget**:\n\n$$E_{\\text{budget}} = 2^{60}\\;\\text{EU} \\cdot \\frac{M}{M_\\odot} \\cdot \\text{fuel left}$$\n\nHeating harder burns the star faster, never yielding more total energy.\n\n## Stellar Remnants\n\nWhen the core is spent, the star collapses according to its mass (this cannot be undone—use a disposable system):\n- **Below 8 M☉**: White Dwarf\n- **8 to 20 M☉**: Neutron Star (feeds the **Nidavellir Hyperforge**)\n- **Above 20 M☉**: Black Hole (feeds the **HRAE-MC**)",
+   "pt": "# Colhedora Estelar\n\nA **Colhedora Estelar** aquece o núcleo da estrela de seu sistema até que ela queime toda a sua vida útil em horas, enviando a energia resultante diretamente para a **rede Nexus**.\n\n\n\n## Aquecimento do Núcleo e Impulso de Queima\n\nO aquecimento do núcleo h pode ser elevado por fase em passos. A taxa de queima escala como:\n\n$$\\text{impulso} = (1 + h)^n$$\n\n- **n**: Expoente da cadeia próton-próton para estrelas até **1,3** M☉, e expoente do ciclo CNO acima de **1,3** M☉.\n\n## Potência e Orçamento de Energia\n\n- **Potência Gerada**: Escala com a luminosidade estelar L/L☉ e o impulso de queima, partindo de 2³⁰ EU/t na luminosidade solar.\n- **Orçamento Total**:\n\n$$E_{\\text{orçamento}} = 2^{60}\\;\\text{EU} \\cdot \\frac{M}{M_\\odot} \\cdot \\text{combustível restante}$$\n\nAquecer mais forte queima a estrela mais rápido, nunca gerando mais energia total.\n\n## Remanescentes Estelares\n\nQuando o núcleo se esgota, a estrela colapsa de acordo com sua massa (isso é irreversível—use um sistema descartável):\n- **Abaixo de 8 M☉**: Anã Branca\n- **De 8 a 20 M☉**: Estrela de Nêutrons (alimenta a **Hiperforja Nidavellir**)\n- **Acima de 20 M☉**: Buraco Negro (alimenta o **HRAE-MC**)",
+   "zh": "# 恒星收割器\n\n**恒星收割器**加热所在星系恒星的核心，使其在数小时内燃尽一生，并将产生的能量直接输送至 **Nexus 网络**。\n\n\n\n## 核心加热与燃烧倍率\n\n核心加热 h 可随阶段逐步提高，燃烧倍率按以下公式缩放：\n\n$$\\text{boost} = (1 + h)^n$$\n\n- **n**：质量不超过 **1.3** M☉ 的恒星使用质子-质子链指数，超过 **1.3** M☉ 时使用碳氮氧循环指数。\n\n## 功率与能量预算\n\n- **输出功率**：随恒星光度 L/L☉ 与燃烧倍率缩放，太阳光度下基准为 2³⁰ EU/t。\n- **总能量预算**：\n\n$$E_{\\text{budget}} = 2^{60}\\;\\text{EU} \\cdot \\frac{M}{M_\\odot} \\cdot \\text{fuel left}$$\n\n加大加热只会更快烧完恒星，不会增加总能量。\n\n## 恒星残骸\n\n核心燃尽后，恒星将按质量坍缩（不可逆转——请在专门用于消耗的星系中使用）：\n- **低于 8 M☉**：白矮星\n- **8 至 20 M☉**：中子星（供**尼达维勒超级熔炉**使用）\n- **高于 20 M☉**：黑洞（供 **HRAE-MC** 使用）"
+  },
+  "blocks": 31443
+ },
+ {
+  "id": "stellar_hoop",
+  "code": "OC-II-HOP",
+  "era": "II",
+  "name": {
+   "en": "Stellar Hoop",
+   "pt": "Aro Estelar",
+   "zh": "恒星环"
+  },
+  "guide": {
+   "en": "# Stellar Hoop\n\nThe **Stellar Hoop** is a ring that turns through the corona of any system's star, running **Fusion Reactor**, **Electric Blast Furnace**, and **Plasma Forge** recipes using the corona's heat.\n\n\n\n## Corona Heat & Speed\n\nThe star supplies the heat while the network only powers the magnets:\n- **Speed**: Runs **2×** as fast as standard machines.\n- **EU Cost**: Pays **50 %** of the normal EU cost.\n- **Dive Height (h)**: Adjustable from **2 %** to **30 %** of R☉, in steps of **2 %**.\n- **Corona Temperature**:\n\n$$T(h) = T_{\\text{base}} + \\Delta T \\cdot \\left(1 - e^{-h/4\\%}\\right)$$\n\nRecipes up to the current corona temperature can run.\n\n## Parallelism & Phases\n\nParallelism scales with dive height and phase:\n\n$$P = P_0 \\cdot e^{-(h - 2\\%)/10\\%}$$\n\n| Phase | Base Parallel (P₀) |\n| --- | --- |\n| Phase 1 | 16 |\n| Phase 2 | 256 |\n| Phase 3 | 512 |\n| Phase 4 | 512 (radiators cut shield load by **60 %**) |\n| Phase 5 | 1,024 (second hoop runs higher and doubles the crucibles) |\n\n## Shield Load & Cooling\n\n$$Q = 100 \\cdot e^{-(h - 2\\%)/5\\%} \\cdot \\frac{P}{256}$$\n\nThe best coolant in the hatches is consumed first:\n- **Liquid Helium**: **1** load unit per mB\n- **Helium II (Superfluid)**: **3** load units per mB\n- **Dimensionally Shifted Superfluid**: **10** load units per mB\n\nUncooled load wears the shields by up to **20** integrity per second (out of **1,000**). At **0 %** integrity, the hoop stops until repaired with shield and hull blocks.",
+   "pt": "# Aro Estelar\n\nO **Aro Estelar** é um anel que gira através da coroa da estrela de qualquer sistema, executando receitas de **Reator de Fusão**, **Alto-Forno Elétrico** e **Forja de Plasma** com o calor da coroa.\n\n\n\n## Calor da Coroa e Velocidade\n\nA estrela fornece o calor enquanto a rede alimenta apenas os ímãs:\n- **Velocidade**: Opera **2×** mais rápido que máquinas padrão.\n- **Custo de EU**: Consome **50 %** do EU normal.\n- **Altura de Mergulho (h)**: Ajustável de **2 %** a **30 %** de R☉, em passos de **2 %**.\n- **Temperatura da Coroa**:\n\n$$T(h) = T_{\\text{base}} + \\Delta T \\cdot \\left(1 - e^{-h/4\\%}\\right)$$\n\nReceitas até a temperatura atual da coroa podem ser executadas.\n\n## Paralelismo e Fases\n\nO paralelismo escala com a altura de mergulho e a fase:\n\n$$P = P_0 \\cdot e^{-(h - 2\\%)/10\\%}$$\n\n| Fase | Paralelismo Base (P₀) |\n| --- | --- |\n| Fase 1 | 16 |\n| Fase 2 | 256 |\n| Fase 3 | 512 |\n| Fase 4 | 512 (radiadores reduzem a carga nos escudos em **60 %**) |\n| Fase 5 | 1.024 (segundo aro opera mais alto e dobra os cadinhos) |\n\n## Carga nos Escudos e Resfriamento\n\n$$Q = 100 \\cdot e^{-(h - 2\\%)/5\\%} \\cdot \\frac{P}{256}$$\n\nO melhor refrigerante nas escotilhas é usado primeiro:\n- **Hélio Líquido**: **1** unidade de carga por mB\n- **Hélio II (Superfluido)**: **3** unidades de carga por mB\n- **Superfluido Dimensionalmente Deslocado**: **10** unidades de carga por mB\n\nCarga não resfriada desgasta os escudos em até **20** de integridade por segundo (de **1.000**). Com **0 %** de integridade, o aro para até ser reparado com blocos de escudo e casco.",
+   "zh": "# 恒星环\n\n**恒星环**是在任意星系恒星日冕中旋转的环状巨构，利用日冕热量运行**聚变反应堆**、**电力高炉**与**等离子体锻炉**配方。\n\n\n\n## 日冕热量与速度\n\n恒星提供热量，网络仅需为磁体供电：\n- **速度**：运行速度为标准机器的 **2×**。\n- **EU 消耗**：仅消耗正常 EU 的 **50 %**。\n- **下潜高度（h）**：可在 R☉ 的 **2 %** 至 **30 %** 之间以 **2 %** 为步长调节。\n- **日冕温度**：\n\n$$T(h) = T_{\\text{base}} + \\Delta T \\cdot \\left(1 - e^{-h/4\\%}\\right)$$\n\n温度不超过当前日冕温度的配方均可运行。\n\n## 并行与阶段\n\n并行数随下潜高度与阶段变化：\n\n$$P = P_0 \\cdot e^{-(h - 2\\%)/10\\%}$$\n\n| 阶段 | 基础并行（P₀） |\n| --- | --- |\n| 阶段 1 | 16 |\n| 阶段 2 | 256 |\n| 阶段 3 | 512 |\n| 阶段 4 | 512（散热器使护盾负载降低 **60 %**） |\n| 阶段 5 | 1,024（第二环在更高处运行并使坩埚翻倍） |\n\n## 护盾负载与冷却\n\n$$Q = 100 \\cdot e^{-(h - 2\\%)/5\\%} \\cdot \\frac{P}{256}$$\n\n优先消耗舱室中品质最高的冷却剂：\n- **液氦**：每 mB 提供 **1** 负载单位\n- **氦 II（超流体）**：每 mB 提供 **3** 负载单位\n- **维度偏移超流体**：每 mB 提供 **10** 负载单位\n\n未冷却的负载每秒最多损耗 **20** 点护盾完整度（总计 **1,000**）。完整度降至 **0 %** 时恒星环停机，需使用护盾与外壳方块修复。"
+  },
+  "blocks": 14982
+ },
+ {
+  "id": "suprashell",
+  "code": "OC-III-SPS",
+  "era": "III",
+  "name": {
+   "en": "Black Hole Suprashell",
+   "pt": "Supracasca do Buraco Negro",
+   "zh": "黑洞超壳"
+  },
+  "guide": {
+   "en": "# Black Hole Suprashell\n\nThe **Black Hole Suprashell** is a static shell world held around a system's black hole. It operates only where the centre of the system is a black hole.\n\n\n\n## Modules & Room\n\n- **Modules**: GTCEu multiblock controllers placed in its input buses act as modules, running all of their recipe types with **64** parallels each.\n- **Room**: Available room scales as r² modules (r in Schwarzschild radii rₛ), capped at **64** modules per built phase.\n\n## Radius & Gravitational Time Dilation\n\nShell radius r is adjustable from **1.5** to **20** rₛ in steps of **0.5** rₛ. Clocks run at:\n\n$$\\tau = \\sqrt{1 - \\frac{r_s}{r}}$$\n\nLowering matter pays 1 - τ of its rest energy, so:\n\n$$\\text{EU per recipe} = \\text{base} \\cdot \\tau$$\n\n- **Close**: Cheap and slow, with room for few modules.\n- **Far**: Full EU price, fast clocks, and room for hundreds of modules.",
+   "pt": "# Supracasca do Buraco Negro\n\nA **Supracasca do Buraco Negro** é um mundo-casca estático mantido ao redor do buraco negro de seu sistema. Funciona apenas onde o centro do sistema é um buraco negro.\n\n\n\n## Módulos e Espaço\n\n- **Módulos**: Controladores de multiblocos GTCEu nos barramentos de entrada atuam como módulos, executando todos os seus tipos de receita com **64** paralelos cada.\n- **Espaço**: O espaço disponível escala como r² módulos (r em raios de Schwarzschild rₛ), limitado a **64** módulos por fase construída.\n\n## Raio e Dilatação Temporal Gravitacional\n\nO raio da casca r é ajustável de **1,5** a **20** rₛ em passos de **0,5** rₛ. Os relógios rodam a:\n\n$$\\tau = \\sqrt{1 - \\frac{r_s}{r}}$$\n\nDescer matéria paga 1 - τ de sua energia de repouso, então:\n\n$$\\text{EU por receita} = \\text{base} \\cdot \\tau$$\n\n- **Perto**: Barato e lento, com espaço para poucos módulos.\n- **Longe**: Preço cheio, relógios rápidos e espaço para centenas de módulos.",
+   "zh": "# 黑洞超壳\n\n**黑洞超壳**是悬停在星系黑洞周围的静态壳层世界，仅在星系中心为黑洞时运行。\n\n\n\n## 模块与空间\n\n- **模块**：放入输入总线的 GTCEu 多方块控制器将作为模块运行其全部配方类型，每个提供 **64** 并行。\n- **空间**：可用空间按 r² 个模块缩放（r 以史瓦西半径 rₛ 计），每建成一个阶段上限为 **64** 个模块。\n\n## 半径与引力时间膨胀\n\n壳层半径 r 可在 **1.5** 至 **20** rₛ 之间以 **0.5** rₛ 为步长调节。时钟速率为：\n\n$$\\tau = \\sqrt{1 - \\frac{r_s}{r}}$$\n\n下放物质需支付 1 - τ 的静质能，因此：\n\n$$\\text{EU per recipe} = \\text{base} \\cdot \\tau$$\n\n- **近处**：耗能低但运行慢，容纳模块少。\n- **远处**：全额耗能，时钟快，可容纳数百个模块。"
+  },
+  "blocks": 50540
+ },
+ {
+  "id": "system_creator",
+  "code": "OC-III-SYS",
+  "era": "III",
+  "name": {
+   "en": "Interstellar System Creator",
+   "pt": "Criador de Sistemas Interestelares",
+   "zh": "星际系统创造者"
+  },
+  "guide": {
+   "en": "# Interstellar System Creator\n\nThe **Interstellar System Creator** gathers a hydrogen cloud, collapses it, and ignites a new star in its own star system.\n\n\n\n## Gathering, Cost & Collapse\n\n- **Hydrogen Cloud**: Requires M × 1,000,000 mB of hydrogen (hydrogen plasma counts **10×**), gathered at up to **50,000 mB/s**.\n- **Cost**: Costs Ψ = 2²⁰ · M · Z and 16 · M · Z iron dust.\n- **Collapse**: Collapses in its free-fall time, from **20 s** to **300 s**. Dispersing a cloud loses what was gathered and the Ψ spent.\n\n## Ignition & Star Kinds\n\n- **Fusion Candle (Phase 3)**: Pays E ∝ M² / R (at 2⁴¹ EU base) over **20 s**; without it, only a **Red Dwarf** ignites.\n- **Star Kinds**: Can create a **Red Dwarf**, **Yellow Dwarf**, **White Star**, **Blue Giant**, **Neutron Star**, or **Black Hole**.\n- **Remnants**: Remnants are computed through the lens at **4×** the Ψ.\n- **Metallicity (Z)**: Ranges from **0.5×** to **3×** the Sun, setting how rich the system is.\n\n## Systems & Dimensional Era\n\nEach star becomes its own system, accessible from the controller's landing platform. Creating systems advances the **Dimensional Era**:\n- **Type I**: **1** system\n- **Type II**: **3** systems\n- **Type III**: **6** systems",
+   "pt": "# Criador de Sistemas Interestelares\n\nO **Criador de Sistemas Interestelares** reúne uma nuvem de hidrogênio, a colapsa e acende uma nova estrela em um novo sistema estelar.\n\n\n\n## Coleta, Custo e Colapso\n\n- **Nuvem de Hidrogênio**: Requer M × 1.000.000 mB de hidrogênio (plasma de hidrogênio conta **10×**), coletado a até **50.000 mB/s**.\n- **Custo**: Custa Ψ = 2²⁰ · M · Z e 16 · M · Z de pó de ferro.\n- **Colapso**: Colapsa em seu tempo de queda livre, de **20 s** a **300 s**. Dispersar uma nuvem perde o que foi coletado e o Ψ gasto.\n\n## Ignição e Tipos de Estrela\n\n- **Vela de Fusão (Fase 3)**: Paga E ∝ M² / R (com base 2⁴¹ EU) ao longo de **20 s**; sem ela, apenas uma **Anã Vermelha** acende.\n- **Tipos de Estrela**: Pode criar **Anã Vermelha**, **Anã Amarela**, **Estrela Branca**, **Gigante Azul**, **Estrela de Nêutrons** ou **Buraco Negro**.\n- **Remanescentes**: Remanescentes são calculados pela lente a **4×** o Ψ.\n- **Metalicidade (Z)**: Varia de **0,5×** a **3×** o Sol, definindo o quão rico é o sistema.\n\n## Sistemas e Era Dimensional\n\nCada estrela se torna um sistema próprio, acessível pela plataforma de pouso do controlador. Criar sistemas avança a **Era Dimensional**:\n- **Tipo I**: **1** sistema\n- **Tipo II**: **3** sistemas\n- **Tipo III**: **6** sistemas",
+   "zh": "# 星际系统创造者\n\n**星际系统创造者**聚集氢云并使其坍缩，在新的星系中点燃一颗新恒星。\n\n\n\n## 聚集、消耗与坍缩\n\n- **氢云**：需要 M × 1,000,000 mB 氢（氢等离子体按 **10×** 计），最高聚集速率为 **50,000 mB/s**。\n- **消耗**：消耗 Ψ = 2²⁰ · M · Z 与 16 · M · Z 份铁粉。\n- **坍缩**：按自由落体时间坍缩，耗时 **20 s** 至 **300 s**。驱散星云会损失已聚集的物质与已消耗的 Ψ。\n\n## 点火与恒星类型\n\n- **聚变烛（阶段 3）**：在 **20 s** 内支付 E ∝ M² / R（基准 2⁴¹ EU）；没有聚变烛时只能点燃**红矮星**。\n- **恒星类型**：可创造**红矮星**、**黄矮星**、**白星**、**蓝巨星**、**中子星**或**黑洞**。\n- **残骸**：残骸通过透镜计算，消耗 **4×** 的 Ψ。\n- **金属度（Z）**：范围为太阳的 **0.5×** 至 **3×**，决定星系的富饶程度。\n\n## 星系与维度纪元\n\n每颗恒星都会成为独立星系，可通过控制器的着陆平台前往。创造星系可推进**维度纪元**：\n- **I 型**：**1** 个星系\n- **II 型**：**3** 个星系\n- **III 型**：**6** 个星系"
+  },
+  "blocks": 55932
+ },
+ {
+  "id": "yggdrasil",
+  "code": "OC-I-YGG",
+  "era": "I",
+  "name": {
+   "en": "Yggdrasil Orchid",
+   "pt": "Orquídea Yggdrasil",
+   "zh": "尤克特拉希尔兰花"
+  },
+  "guide": {
+   "en": "# Yggdrasil Orchid\n\nThe **Yggdrasil Orchid** is a gas giant seeded with floating gardens inside a shell of hexagonal glass, running **Greenhouse** recipes from seeds in the input bus.\n\n\n\n## Parallelism & Biomass\n\n- **256** parallels per built phase.\n- Every harvest also outputs **100 mB** of Biomass.\n- EU comes from the Nexus network as in the base recipe.\n\n## Garden Depth & Growth\n\nGarden depth z is adjustable from **0** to **8** scale heights in steps of **0.5**. Light attenuates downward while carbon increases:\n\n$$I = L \\cdot e^{-z}, \\quad c = 0.05 \\cdot e^{z}$$\n\n$$\\text{growth} = \\frac{I}{I + 0.3} \\cdot \\frac{c}{c + 1.0}$$\n\nThe harvest rate scales as 10 × growth. The optimal depth is:\n\n$$z^* = \\frac{1}{2} \\ln\\!\\left(\\frac{L \\cdot K_C}{c_0 \\cdot K_I}\\right)$$\n\nwhich is deeper around brighter stars.",
+   "pt": "# Orquídea Yggdrasil\n\nA **Orquídea Yggdrasil** é um gigante gasoso semeado com jardins flutuantes dentro de uma casca de vidro hexagonal, executando receitas de **Estufa** com as sementes no barramento de entrada.\n\n\n\n## Paralelismo e Biomassa\n\n- **256** paralelos por fase construída.\n- Cada colheita também gera **100 mB** de Biomassa.\n- O EU vem da rede Nexus como na receita base.\n\n## Profundidade do Jardim e Crescimento\n\nA profundidade z do jardim é ajustável de **0** a **8** alturas de escala em passos de **0,5**. A luz atenua para baixo enquanto o carbono aumenta:\n\n$$I = L \\cdot e^{-z}, \\quad c = 0{,}05 \\cdot e^{z}$$\n\n$$\\text{crescimento} = \\frac{I}{I + 0{,}3} \\cdot \\frac{c}{c + 1{,}0}$$\n\nA taxa de colheita escala como 10 × crescimento. A profundidade ideal é:\n\n$$z^* = \\frac{1}{2} \\ln\\!\\left(\\frac{L \\cdot K_C}{c_0 \\cdot K_I}\\right)$$\n\nsendo mais profunda ao redor de estrelas mais brilhantes.",
+   "zh": "# 尤克特拉希尔兰花\n\n**尤克特拉希尔兰花**是一颗被六边形玻璃外壳包裹、内部播种了悬浮花园的气态巨行星，使用输入总线中的种子运行**温室**配方。\n\n\n\n## 并行与生物质\n\n- 每建成一个阶段提供 **256** 并行。\n- 每次收获额外产出 **100 mB** 生物质。\n- EU 来自 Nexus 网络，与基础配方相同。\n\n## 花园深度与生长率\n\n花园深度 z 可在 **0** 至 **8** 个标高之间以 **0.5** 为步长调节。光照向下衰减，而碳浓度向下升高：\n\n$$I = L \\cdot e^{-z}, \\quad c = 0.05 \\cdot e^{z}$$\n\n$$\\text{growth} = \\frac{I}{I + 0.3} \\cdot \\frac{c}{c + 1.0}$$\n\n收获速率为 10 × growth。最佳深度为：\n\n$$z^* = \\frac{1}{2} \\ln\\!\\left(\\frac{L \\cdot K_C}{c_0 \\cdot K_I}\\right)$$\n\n恒星越亮，最佳深度越深。"
+  },
+  "blocks": 58059
+ }
+]

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type Omega — GregTech megafactories</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="">TYPE OMEGA</a>
+  <nav><a class="on" href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="hero">
+  <div>
+    <h1 data-i18n-html="hero.title">From a steam boiler<br>to <em>lifting a star.</em></h1>
+    <p data-i18n="hero.lead">Type Omega is a GregTech modpack about megafactories: real chemistry, long production lines and
+      megastructures you build block by block, from Type 0 to a star-harvesting civilisation.</p>
+    <form class="search" action="wiki.html"><input name="q" data-i18n-ph="hero.search" placeholder="Search machines, items, megastructures…"></form>
+    <div class="cta"><a class="btn gold" href="https://github.com/Type-Omega/TypeOmega/releases" data-i18n="hero.get">Get the modpack</a>
+      <a class="btn" href="megas.html" data-i18n="hero.megas">Explore megastructures</a></div>
+  </div>
+  <div class="stage">
+    <div class="viewer" id="hero3d"></div>
+    <a class="tag" href="mega.html?id=star_lifter">OC-II-SLF · STAR LIFTER ↗</a>
+    <div class="hint" data-i18n="hero.hint">Drag to orbit · scroll to zoom</div>
+  </div>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Megastructure shapes after
+  Gigastructural Engineering &amp; More and Sparble's Stellar Hyperconstructs (Stellaris mods), used with credit.</footer>
+<script type="module">
+import { mountViewer } from './js/viewer.js';
+import { i18n } from './js/i18n.js';
+i18n();
+mountViewer(document.getElementById('hero3d'), { id: 'star_lifter', build: true });
+</script>
+</body>
+</html>

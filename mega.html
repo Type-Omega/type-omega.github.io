@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Megastructure — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="">TYPE OMEGA</a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas" class="on">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="detail">
+  <div class="stage big"><div class="viewer" id="v"></div><div class="hint" data-i18n="hero.hint">Drag to orbit · scroll to zoom</div></div>
+  <article class="doc">
+    <p class="crumb"><a href="megas.html" data-i18n="nav.megas">Megastructures</a> / <span id="code"></span></p>
+    <h1 id="name"></h1>
+    <p class="facts" id="facts"></p>
+    <div id="guide" class="md"></div>
+  </article>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Megastructure shapes after
+  Gigastructural Engineering &amp; More and Sparble's Stellar Hyperconstructs (Stellaris mods), used with credit.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script type="module">
+import { mountViewer } from './js/viewer.js';
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const id = new URLSearchParams(location.search).get('id') || 'star_lifter';
+const thumb = new URLSearchParams(location.search).has('thumb');
+if (thumb) document.body.classList.add('thumb');
+const list = await (await fetch('data/megas/index.json')).json();
+const m = list.find((x) => x.id === id) || list[0];
+mountViewer(document.getElementById('v'), { id: m.id, build: !thumb, spin: !thumb });
+// Formulas are cut out before Markdown (it would escape them) and put back rendered.
+const md = (text) => {
+  const tex = [];
+  const cut = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => { tex.push(e); return `@@TEX${tex.length - 1}@@`; });
+  return marked.parse(cut).replace(/@@TEX(\d+)@@/g, (_, i) => katex.renderToString(tex[+i], { displayMode: true, throwOnError: false }));
+};
+const draw = () => {
+  const l = lang();
+  document.title = `${m.name[l] || m.name.en} — Type Omega`;
+  document.getElementById('name').textContent = m.name[l] || m.name.en;
+  document.getElementById('code').textContent = m.code;
+  document.getElementById('facts').textContent = `${m.code} · ${m.blocks.toLocaleString()} ${({ en: 'blocks', pt: 'blocos', zh: '个方块' })[l]}`;
+  const g = m.guide[l] || m.guide.en || '';
+  const div = document.getElementById('guide');
+  div.innerHTML = md(g.replace(/^# .*\n/, ''));
+};
+draw();
+onLang(draw);
+</script>
+</body>
+</html>
