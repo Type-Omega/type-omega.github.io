@@ -80,22 +80,41 @@ const tierOf = (eut) => { let t = 0; while (t < 14 && VOLT[t] < eut) t++; return
 const tchip = (t, label) => `<span class="tchip" style="--tc:${TIERC[Math.min(t, 14)]}">${label ?? TIER[Math.min(t, 14)]}</span>`;
 const md = (text) => { const tex = []; const cut = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => { tex.push(x); return `@@TEX${tex.length - 1}@@`; });
   return marked.parse(cut).replace(/@@TEX(\d+)@@/g, (_, i) => katex.renderToString(tex[+i], { displayMode: true, throwOnError: false })); };
-const amount = (x) => x.cap === 'fluid' ? (x.n >= 1000 ? (x.n / 1000).toLocaleString() + ' B' : x.n + ' mB') : (x.n > 1 ? x.n : '');
+const amount = (x) => x.cap === 'fluid' ? (x.n >= 1000 ? +(x.n / 1000).toFixed(x.n >= 100000 ? 0 : 1) + 'B' : x.n + 'mB') : (x.n > 1 ? x.n : '');
 const link = (x, inner) => /^(typeomega|gtna):/.test(x.id) ? `<a href="entry.html?id=${encodeURIComponent(x.id)}">${inner}</a>` : inner;
 const slot = (x, l) => link(x, `<span class="slot" title="${esc(x.name?.[l] || x.id)}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : `<i class="${x.cap === 'fluid' ? 'fluid' : ''}"></i>`}
   <b>${amount(x)}</b>${x.chance < 10000 ? `<em>${x.chance / 100}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`);
 const rtype = (r) => r.type.split(':')[1].replace(/_/g, ' ');
-const recipe = (r, l) => `<div class="recipe"><div class="rtype">${esc(rtype(r))}</div>
-  <div class="rio"><div>${r.in.map((x) => slot(x, l)).join('')}</div><span class="arrow">➜</span><div>${r.out.map((x) => slot(x, l)).join('')}</div></div>
-  <div class="rstats">${r.t ? (r.t / 20).toLocaleString() + ' s' : ''}${r.eut ? ` · ${r.eut.toLocaleString()} EU/t · ${TIER[tierOf(r.eut)]}` : ''}</div></div>`;
-// Crafting after miaokatze: ingredient tiles, output, stat cells and a copyable material list.
-const craft = (r, l, t) => `<div class="craft"><div class="cmain"><div class="rtype">${esc(rtype(r))}</div>
-  <div class="ctiles">${r.in.map((x) => `<div class="ctile">${slot(x, l)}<span>${esc(x.name?.[l] || x.id)}</span></div>`).join('')}</div>
-  <div class="cout">➜ ${r.out.map((x) => `<div class="ctile">${slot(x, l)}<span>${esc(x.name?.[l] || x.id)}</span></div>`).join('')}</div></div>
-  <div class="cside"><div><small>${t.duration}</small><b>${r.t ? (r.t / 20).toLocaleString() + ' s' : '—'}</b></div>
-  <div><small>${t.eut}</small><b>${r.eut ? r.eut.toLocaleString() + ' EU/t' : '—'}</b></div>
-  <div><small>${t.total}</small><b>${r.eut && r.t ? (r.eut * r.t).toLocaleString() + ' EU' : '—'}</b></div>
-  <button class="btn copy" data-copy="${esc(r.in.map((x) => `${x.name?.[l] || x.id} × ${x.cap === 'fluid' ? amount(x) : x.n}`).join('\n'))}">${t.copy}</button></div></div>`;
+// EN: Recipes drawn like the GT recipe screen (after miaokatze): the type's slot grid, GTCEu textures, its progress bar.
+// PT: Receitas desenhadas como a tela de receita do GT (como no miaokatze): grade de slots do tipo, texturas do GTCEu e a barra dele.
+// ZH: 配方按 GT 配方界面绘制（参照 miaokatze）：该类型的槽位网格、GTCEu 贴图及其进度条。
+const BARS = [['assembly_line', 'assembly_line'], ['circuit_assembler', 'circuit_assembler'], ['assembler', 'assembler'], ['macerat', 'macerate'],
+  ['crusher', 'macerate'], ['chemical_bath', 'bath'], ['bath', 'bath'], ['bender', 'bending'], ['bending', 'bending'], ['canner', 'canner'], ['compressor', 'compress'],
+  ['crack', 'cracking'], ['autoclave', 'crystallization'], ['distill', 'distillation_tower'], ['extractor', 'extract'], ['extruder', 'extruder'],
+  ['fusion', 'fusion'], ['gas_collector', 'gas_collector'], ['hammer', 'hammer'], ['lathe', 'lathe'], ['mixer', 'mixer'], ['unpacker', 'unpacker'],
+  ['packer', 'packer'], ['sifter', 'sift'], ['cutter', 'slice'], ['cutting', 'slice'], ['wiremill', 'wiremill'], ['arc_furnace', 'arc_furnace'],
+  ['polarizer', 'magnet'], ['electromagnetic', 'magnet'], ['coke_oven', 'coke_oven'], ['mass_fab', 'mass_fab'], ['replicator', 'replicator'],
+  ['recycler', 'recycler'], ['centrifuge', 'arrow_multiple'], ['electrolyzer', 'arrow_multiple'], ['chemical_reactor', 'arrow_multiple']];
+const bar = (type) => (BARS.find(([k]) => type.includes(k)) || [0, 'arrow'])[1];
+// GTCEu RecipeTypeUI.determineSlotsGrid.
+const grid = (n) => { if (n <= 0) return [0, 0]; const q = Math.sqrt(n); if (q % 1 === 0) return [q, q]; if (n === 3) return [3, 1];
+  const w = Math.ceil(q); return [w, n > w * (w - 1) ? w : w - 1]; };
+const gslot = (x, fluid, l) => x ? link(x, `<span class="gslot${fluid ? ' gfluid' : ''}" title="${esc((x.name?.[l] || x.id) + (fluid ? ' · ' + amount(x) : ''))}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : fluid ? '<i></i>' : ''}<b>${fluid ? amount(x) : x.n > 1 ? x.n : ''}</b>${x.chance < 10000 ? `<em>${+(x.chance / 100).toFixed(2)}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`)
+  : `<span class="gslot${fluid ? ' gfluid' : ''}"></span>`;
+const side = (xs, items, fluids, l) => {
+  const it = xs.filter((x) => x.cap !== 'fluid'), fl = xs.filter((x) => x.cap === 'fluid');
+  const ni = Math.max(items, it.length), nf = Math.max(fluids, fl.length), [w] = grid(ni);
+  const cols = Math.max(w, 1);
+  const cells = (arr, n, f) => Array.from({ length: n }, (_, i) => gslot(arr[i], f, l)).join('');
+  return `<div class="gside">${ni ? `<div class="ggrid" style="--cols:${cols}">${cells(it, ni, false)}</div>` : ''}${nf ? `<div class="ggrid" style="--cols:${Math.max(cols, Math.min(nf, 3))}">${cells(fl, nf, true)}</div>` : ''}</div>`;
+};
+const gtRecipe = (r, l, t) => { const [ii, fi, io, fo] = r.lay || [0, 0, 0, 0], b = bar(r.type), secs = Math.min(Math.max(r.t / 20, 0.5), 8);
+  return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel">
+  ${side(r.in, ii, fi, l)}<span class="gbar${b === 'assembly_line' ? ' gwide' : ''}" style="background-image:url(textures/gtgui/progress_bar_${b}.png)"><i style="background-image:url(textures/gtgui/progress_bar_${b}.png);animation-duration:${secs}s"></i></span>${side(r.out, io, fo, l)}</div>
+  <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`; };
+const recipe = (r, l) => gtRecipe(r, l, T[l]);
+const craft = (r, l, t) => `<div class="craft gcraft">${gtRecipe(r, l, t)}
+  <button class="btn copy" data-copy="${esc(r.in.map((x) => `${x.name?.[l] || x.id} × ${x.cap === 'fluid' ? amount(x) : x.n}`).join('\n'))}">${t.copy}</button></div>`;
 function lightbox(src) { const lb = document.getElementById('lightbox'); lb.querySelector('img').src = src; lb.hidden = false; }
 document.getElementById('lightbox').onclick = (ev) => { if (ev.target.tagName !== 'IMG') ev.currentTarget.hidden = true; };
 addEventListener('keydown', (ev) => { if (ev.key === 'Escape') document.getElementById('lightbox').hidden = true; });

@@ -28,7 +28,7 @@ import auto_article as aa  # noqa: E402
 HOME = os.path.expanduser("~")
 SITE = bm.SITE
 CORE = bm.DEFAULT_CORE
-GTNA = os.path.join(HOME, "MineProjects/GregTech-Nexus-Addon/build/libs/gtna-0.6.5.jar")
+GTNA = os.path.join(HOME, "MineProjects/GregTech-Nexus-Addon/build/libs/gtna-0.6.6.jar")
 GTCEU = os.path.join(HOME, "MineProjects/GTIA-arquivo/mod-cache/gtceu-1.20.1-7.5.3.jar")
 LIB = os.path.join(HOME, "MineProjects/TypeOmega-Lib/build/libs/typeomega-lib-0.9.9.jar")
 AGRO = os.path.join(HOME, "MineProjects/Agronomica/build/libs/agronomica-0.1.0.jar")
@@ -398,7 +398,24 @@ def compact_recipe(r, langs, assets):
                         "name": name_of(langs, first)})
         return out
     return {"id": r["id"], "type": r["recipe_type"], "t": r.get("duration_ticks", 0), "eut": r.get("eut_input", 0),
-            "in": side(r.get("inputs", [])), "out": side(r.get("outputs", []))}
+            "in": side(r.get("inputs", [])), "out": side(r.get("outputs", [])),
+            "lay": TYPE_SLOTS.get(r["recipe_type"])}
+
+
+# Slots each recipe type shows (most item and fluid inputs and outputs of its recipes), so the site draws the
+# recipe in the machine's own GT screen layout instead of one row per recipe.
+TYPE_SLOTS = {}
+
+
+def count_slots(by_type):
+    for t, rs in by_type.items():
+        m = [0, 0, 0, 0]
+        for r in rs:
+            for k, side in ((0, "inputs"), (2, "outputs")):
+                caps = [e.get("cap") for e in r.get(side, []) if e.get("choices")]
+                m[k] = max(m[k], sum(c == "item" for c in caps))
+                m[k + 1] = max(m[k + 1], sum(c == "fluid" for c in caps))
+        TYPE_SLOTS[t] = m
 
 
 def main():
@@ -424,6 +441,7 @@ def main():
                 for i in (e.get("choices") or [])[:1]:
                     if i.split(":")[0] in ours:
                         uses[i].append(r)
+    count_slots(by_type)
     lists = collections.defaultdict(list)
 
     def write_entry(e):
