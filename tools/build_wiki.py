@@ -23,6 +23,7 @@ import zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_megas as bm  # noqa: E402
 import machine_art as ma  # noqa: E402
+import auto_article as aa  # noqa: E402
 
 HOME = os.path.expanduser("~")
 SITE = bm.SITE
@@ -43,8 +44,6 @@ MODS = [
      "readme": os.path.join(CORE, "README.md")},
     {"id": "gtna", "name": "GregTech: Nexus Addon", "repo": "Type-Omega/GregTech-Nexus-Addon", "content": True,
      "readme": os.path.join(HOME, "MineProjects/GregTech-Nexus-Addon/README.md")},
-    {"id": "agronomica", "name": "Agronomica", "repo": "Type-Omega/Agronomica", "content": True,
-     "readme": os.path.join(HOME, "MineProjects/Agronomica/README.md")},
     {"id": "pack", "name": "Type Omega Modpack", "repo": "Type-Omega/TypeOmega", "content": False,
      "readme": os.path.join(HOME, "MineProjects/GTIA/modpack/README.md")},
     {"id": "planomega", "name": "Plan Omega", "repo": "Type-Omega/PlanOmega", "content": False,
@@ -407,6 +406,19 @@ def main():
         with open(os.path.join(d, path + ".json"), "w") as f:
             json.dump(e, f, ensure_ascii=False, separators=(",", ":"))
 
+    families = collections.defaultdict(list)
+    for m in site["machines"]:
+        key = aa.family_key(m["id"])
+        if key:
+            families[key].append({"id": m["id"], "tier": m["tier"], "name": {
+                k: plain(component(m["display"], langs[k])) if m.get("display") else m["id"] for k in LANGS}})
+    for v in families.values():
+        v.sort(key=lambda f: f["tier"])
+
+    def type_name(t, lang):
+        ns_, path_ = t.split(":", 1)
+        return re.sub(r"§.", "", langs[lang].get(f"{ns_}.{path_}", path_.replace("_", " ").title()))
+
     for m in site["machines"]:
         ns = m["id"].split(":")[0]
         names = {k: plain(component(m["display"], langs[k])) if m.get("display") else langs[k].get(m["name"], m["id"])
@@ -435,13 +447,22 @@ def main():
             p = os.path.join(SITE, "content", ns, m["id"].split(":", 1)[1] + f".{k}.md")
             if os.path.exists(p):
                 art[k] = open(p, encoding="utf-8").read()
-        if art:
-            entry["article"] = art
+        if not art and ns == "typeomega":
+            # Megastructures have hand-written guides in the core (EN/PT/ZH).
+            for k in LANGS:
+                g = bm.guide(assets, m["id"].split(":", 1)[1], k)
+                if g:
+                    art[k] = re.sub(r"^# .*\n", "", g).strip() + "\n"
+        if not art:
+            fam = families.get(aa.family_key(m["id"]) or "", [])
+            art = {k: aa.write(entry, k, langs, recipes, fam, type_name) for k in LANGS}
+            entry["auto"] = True
+        entry["article"] = art
         if not entry["icon"]:
             entry["icon"] = icon(assets, m["item"])
         write_entry(entry)
         lists[ns].append({k: entry[k] for k in ("id", "kind", "name", "tier", "icon")})
-    machine_ids = {m["id"] for m in site["machines"]}
+    machine_ids = {m["id"] for m in site["machines"]}  # noqa
     for it in site["items"]:
         if it["id"] in machine_ids:
             continue
