@@ -27,11 +27,14 @@ The wiki reads three exports of TypeOmegaCore's GameTest server:
 
 ```bash
 ./gradlew runGameTestServer -PtypeOmegaDevOptionalDependencies=true -PgtnaDevJar=<gtna dev jar> \
-  -Ptests=siteDump,dumpMultiblockShapes,recipeDump -PshapeDump=@typeomega,@gtna
+  -Ptests=siteDump,recipeDump
+tools/dump_shapes.sh 6 <same flags>   # multiblock shapes in six slices (all at once runs out of memory)
 ```
 
 (`build/reports/site/site.json`, `build/multiblock_shapes.json`, `build/reports/recipes/`), plus the lang files of every
-mod; tooltips keep their colours and the TypeOmega Lib icon font.
+mod; tooltips keep their colours and the TypeOmega Lib icon font. Item icons and fluid textures come from the client
+bench of Omega-QA (`icons:` and `fluids:` ops, copied to `GTIA-arquivo/site-export/site/`): the wiki tints each fluid's
+still texture with the colour the game gives it.
 
 ## Credits
 

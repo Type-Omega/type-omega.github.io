@@ -108,7 +108,17 @@ const side = (xs, items, fluids, l) => {
   const cells = (arr, n, f) => Array.from({ length: n }, (_, i) => gslot(arr[i], f, l)).join('');
   return `<div class="gside">${ni ? `<div class="ggrid" style="--cols:${cols}">${cells(it, ni, false)}</div>` : ''}${nf ? `<div class="ggrid" style="--cols:${Math.max(cols, Math.min(nf, 3))}">${cells(fl, nf, true)}</div>` : ''}</div>`;
 };
-const gtRecipe = (r, l, t) => { const [ii, fi, io, fo] = r.lay || [0, 0, 0, 0], b = bar(r.type), secs = Math.min(Math.max(r.t / 20, 0.5), 8);
+// EN: Assembly line as in GTCEu: 4×4 items in consumption order (numbered), 4 fluids below, long arrow, one output.
+// PT: Assembly line como no GTCEu: 4×4 itens na ordem de consumo (numerados), 4 fluidos embaixo, seta longa, uma saída.
+// ZH: 装配线按 GTCEu 布局：4×4 物品按消耗顺序编号，下方 4 个流体，长箭头，一个输出。
+const alRecipe = (r, l, t) => { const it = r.in.filter((x) => x.cap !== 'fluid'), fl = r.in.filter((x) => x.cap === 'fluid');
+  const cells = Array.from({ length: 16 }, (_, i) => `<span class="alcell"><s>${i + 1}</s>${gslot(it[i], false, l)}</span>`).join('');
+  return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel alpanel">
+  <div class="gside"><div class="ggrid" style="--cols:4">${cells}</div><div class="ggrid" style="--cols:4">${Array.from({ length: 4 }, (_, i) => gslot(fl[i], true, l)).join('')}</div></div>
+  <span class="alarrow"></span>${side(r.out, 1, 0, l)}</div>
+  <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`; };
+const gtRecipe = (r, l, t) => { if (r.type.endsWith(':assembly_line')) return alRecipe(r, l, t);
+  const [ii, fi, io, fo] = r.lay || [0, 0, 0, 0], b = bar(r.type), secs = Math.min(Math.max(r.t / 20, 0.5), 8);
   return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel">
   ${side(r.in, ii, fi, l)}<span class="gbar${b === 'assembly_line' ? ' gwide' : ''}" style="background-image:url(textures/gtgui/progress_bar_${b}.png)"><i style="background-image:url(textures/gtgui/progress_bar_${b}.png);animation-duration:${secs}s"></i></span>${side(r.out, io, fo, l)}</div>
   <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`; };

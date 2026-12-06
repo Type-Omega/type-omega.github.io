@@ -211,6 +211,39 @@ MATERIAL_FORMS = ("dust", "plate", "ingot", "gear", "rod", "bolt", "ring", "spri
                   "gem", "fine_wire", "small_spring", "rotor", "buzz_saw_blade", "turbine_blade")
 
 
+FLUIDS = {}
+
+
+def fluid_icon(assets, fluid_id, cache={}):
+    """A fluid's still texture (first frame) tinted as the game tints it, from the bench export site/fluids.json."""
+    if fluid_id in cache:
+        return cache[fluid_id]
+    if not FLUIDS:
+        p = os.path.join(EXPORT, "fluids.json")
+        FLUIDS.update(json.load(open(p)) if os.path.exists(p) else {"": None})
+    f = FLUIDS.get(fluid_id)
+    site = None
+    if f:
+        ns, path = bm.split(f["texture"])
+        raw = assets.read(f"assets/{ns}/textures/{path}.png")
+        if raw is not None:
+            from PIL import Image
+            import io
+            img = Image.open(io.BytesIO(raw)).convert("RGBA")
+            img = img.crop((0, 0, img.width, img.width))
+            argb = int(f["tint"], 16)
+            tint = ((argb >> 16) & 255, (argb >> 8) & 255, argb & 255)
+            px = [(r * tint[0] // 255, g * tint[1] // 255, b * tint[2] // 255, a) for r, g, b, a in img.getdata()]
+            img.putdata(px)
+            fns, fpath = fluid_id.split(":", 1)
+            rel = f"img/fluids/{fns}/{fpath}.png"
+            os.makedirs(os.path.join(SITE, os.path.dirname(rel)), exist_ok=True)
+            img.save(os.path.join(SITE, rel))
+            site = rel
+    cache[fluid_id] = site
+    return site
+
+
 def game_icon(item_id):
     """The icon the game drew for this item, copied into the site; None when the export has none."""
     ns, path = item_id.split(":", 1)
@@ -394,7 +427,7 @@ def compact_recipe(r, langs, assets):
                 continue
             first = ids[0]
             out.append({"id": first, "n": e.get("amount", 1), "cap": e.get("cap"), "chance": e.get("chance", 10000),
-                        "nc": e.get("not_consumable", False), "icon": icon(assets, first) if e.get("cap") == "item" else None,
+                        "nc": e.get("not_consumable", False), "icon": icon(assets, first) if e.get("cap") == "item" else fluid_icon(assets, first),
                         "name": name_of(langs, first)})
         return out
     return {"id": r["id"], "type": r["recipe_type"], "t": r.get("duration_ticks", 0), "eut": r.get("eut_input", 0),

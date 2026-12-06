@@ -241,3 +241,10 @@ body.thumb .detail{display:block;padding:0}body.thumb .stage.big{position:fixed;
 @keyframes gfill { to { width: 100%; } }
 .ginfo { font: 13px/1.5 Inter, sans-serif; color: var(--muted, #aaa); margin-top: 4px; }
 .gcraft { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+
+.alpanel { align-items: center; }
+.alcell { position: relative; display: block; }
+.alcell s { position: absolute; left: 2px; bottom: 1px; z-index: 1; text-decoration: none; font: 600 8px/1 Inter, sans-serif; color: #3f3f3f; pointer-events: none; }
+.alarrow { display: block; width: 90px; height: 14px; margin: 0 10px; background: linear-gradient(#fff, #fff) 0 50% / calc(100% - 10px) 4px no-repeat; position: relative; }
+.alarrow::after { content: ""; position: absolute; right: 0; top: 0; border: 7px solid transparent; border-left: 10px solid #fff; border-right: 0; }
+.gtr .btn.copy, .craft .btn.copy { color: #e8e9ee; }
