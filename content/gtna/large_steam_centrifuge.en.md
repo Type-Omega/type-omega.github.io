@@ -1,33 +1,47 @@
-The **Large Steam Centrifuge** is a large steam multiblock of GregTech: Nexus Addon: it runs **Centrifuge** recipes in batches, on steam instead of EU, so a Steam-age base can grow without waiting for electricity.
+The **Large Steam Centrifuge** is a large steam multiblock of GregTech: Nexus Addon, ported from GT: Not Leisure with its numbers: it runs **Centrifuge** recipes in batches, on steam instead of EU, so a Steam-age base can grow without waiting for electricity.
 
 ## How it works
 
-It runs every Centrifuge recipe up to **LV (32 EU/t)**, paying in steam at **2 mB per EU** (GTCEu's rate). Recipes take **50 %** of their listed time, and it works on up to **64** at once.
+It runs Centrifuge recipes up to **MV** in bronze and **MV** in steel; anything above is refused. It pays in steam at **2 mB per EU** (GTCEu's rate, doubled at high pressure). Recipes take **69.93 %** of their listed time in bronze and **34.97 %** in steel, and each parallel bills **1×** the recipe EU/t in bronze and **2×** in steel.
 
 ## Parallel
 
-The controller starts at **64** parallels. Its **[+]** button doubles the setting and **[−]** halves it, up to **64**. Each parallel spends its own steam, so a 32× run of a 2 EU/t recipe draws 2 × 32 × 2 = 128 mB of steam per tick.
+A bronze controller starts at **16** parallels. **[+]** doubles the setting and **[−]** halves it; the cap is **16** in bronze and **32** once the whole structure is steel. Each parallel spends its own steam.
 
-## High pressure
+## High pressure (steel)
 
-Built entirely in steel casings it runs at **high pressure**: twice as fast, for twice the steam.
+Built entirely in steel casings, the machine is tier 2: time and (for most machines) EU scale with the tier, the parallel cap rises and the steam per EU doubles.
+
+## Steam overclock
+
+The controller screen sets a **steam overclock** from 0 to 4 with [−]/[+]. Each step halves the time and multiplies the EU/t by 4, so every step doubles the steam per item. It is saved with the machine.
+
+| Steps | Time (bronze) | EU/t factor | Steam per item |
+|---|---|---|---|
+| 0 | 69.93 % | ×1 | ×1 |
+| 1 | 34.97 % | ×4 | ×2 |
+| 2 | 17.48 % | ×16 | ×4 |
+| 3 | 8.74 % | ×64 | ×8 |
+| 4 | 4.37 % | ×256 | ×16 |
 
 ## Hatches
 
-It needs **exactly one Steam Input Hatch**, wired or wireless (wireless steam hatches work too), plus item and fluid buses/hatches for the recipe.
+It needs **exactly one Steam Input Hatch**, wired or wireless, plus the item and fluid buses/hatches of the recipe. Without it the structure does not form.
 
 ## At a glance
 
 | | |
 |---|---|
 | **Recipe type** | Centrifuge |
-| **Recipes** | 369 |
-| **Recipe time** | 50 % |
-| **Parallel (start / max)** | 64 / 64 |
+| **Recipes** | 390 |
+| **Recipe time (bronze / steel)** | 69.93 % / 34.97 % |
+| **Parallel (bronze / steel)** | 16 / 32 |
+| **EU factor (bronze / steel)** | 1× / 2× |
+| **Highest recipe tier (bronze / steel)** | MV / MV |
 | **Structure** | 7 × 10 × 7, 252 |
 | **Steam** | 2 mB per EU (×2 at high pressure) |
 
 ## Tips
 
-- Feed it from a steam network sized for the parallel you set: steam starvation pauses the whole batch.
-- Raise the parallel only as far as your steam supply keeps up; halving it is free.
+- Size the steam network for parallel × EU factor × 2 mB per EU: steam starvation pauses the batch.
+- Overclock only with spare steam: four steps run 16× faster for 256× the EU/t.

@@ -1,33 +1,47 @@
-The **Large Steam Crusher** is a large steam multiblock of GregTech: Nexus Addon: it runs **Macerator** recipes in batches, on steam instead of EU, so a Steam-age base can grow without waiting for electricity.
+The **Large Steam Crusher** is a large steam multiblock of GregTech: Nexus Addon, ported from GT: Not Leisure with its numbers: it runs **Macerator** recipes in batches, on steam instead of EU, so a Steam-age base can grow without waiting for electricity.
 
 ## How it works
 
-It runs every Macerator recipe up to **LV (32 EU/t)**, paying in steam at **2 mB per EU** (GTCEu's rate). Recipes take **50 %** of their listed time, and it works on up to **128** at once.
+It runs Macerator recipes up to **MV** in bronze and **HV** in steel; anything above is refused. It pays in steam at **2 mB per EU** (GTCEu's rate, doubled at high pressure). Recipes take **10 %** of their listed time in bronze and **5 %** in steel, and each parallel bills **0.8×** the recipe EU/t in bronze and **1.6×** in steel.
 
 ## Parallel
 
-The controller starts at **8** parallels. Its **[+]** button doubles the setting and **[−]** halves it, up to **128**. Each parallel spends its own steam, so a 32× run of a 2 EU/t recipe draws 2 × 32 × 2 = 128 mB of steam per tick.
+A bronze controller starts at **128** parallels. **[+]** doubles the setting and **[−]** halves it; the cap is **128** in bronze and **256** once the whole structure is steel. Each parallel spends its own steam.
 
-## High pressure
+## High pressure (steel)
 
-Built entirely in steel casings it runs at **high pressure**: twice as fast, for twice the steam.
+Built entirely in steel casings, the machine is tier 2: time and (for most machines) EU scale with the tier, the parallel cap rises and the steam per EU doubles.
+
+## Steam overclock
+
+The controller screen sets a **steam overclock** from 0 to 4 with [−]/[+]. Each step halves the time and multiplies the EU/t by 4, so every step doubles the steam per item. It is saved with the machine.
+
+| Steps | Time (bronze) | EU/t factor | Steam per item |
+|---|---|---|---|
+| 0 | 10 % | ×1 | ×1 |
+| 1 | 5 % | ×4 | ×2 |
+| 2 | 2.5 % | ×16 | ×4 |
+| 3 | 1.25 % | ×64 | ×8 |
+| 4 | 0.62 % | ×256 | ×16 |
 
 ## Hatches
 
-It needs **exactly one Steam Input Hatch**, wired or wireless (wireless steam hatches work too), plus item and fluid buses/hatches for the recipe.
+It needs **exactly one Steam Input Hatch**, wired or wireless, plus the item and fluid buses/hatches of the recipe. Without it the structure does not form.
 
 ## At a glance
 
 | | |
 |---|---|
 | **Recipe type** | Macerator |
-| **Recipes** | 7,829 |
-| **Recipe time** | 50 % |
-| **Parallel (start / max)** | 8 / 128 |
+| **Recipes** | 7,997 |
+| **Recipe time (bronze / steel)** | 10 % / 5 % |
+| **Parallel (bronze / steel)** | 128 / 256 |
+| **EU factor (bronze / steel)** | 0.8× / 1.6× |
+| **Highest recipe tier (bronze / steel)** | MV / HV |
 | **Structure** | 5 × 6 × 7, 154 |
 | **Steam** | 2 mB per EU (×2 at high pressure) |
 
 ## Tips
 
-- Feed it from a steam network sized for the parallel you set: steam starvation pauses the whole batch.
-- Raise the parallel only as far as your steam supply keeps up; halving it is free.
+- Size the steam network for parallel × EU factor × 2 mB per EU: steam starvation pauses the batch.
+- Overclock only with spare steam: four steps run 16× faster for 256× the EU/t.

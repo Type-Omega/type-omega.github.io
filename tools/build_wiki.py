@@ -28,7 +28,7 @@ import auto_article as aa  # noqa: E402
 HOME = os.path.expanduser("~")
 SITE = bm.SITE
 CORE = bm.DEFAULT_CORE
-GTNA = os.path.join(HOME, "MineProjects/GregTech-Nexus-Addon/build/libs/gtna-0.6.4.jar")
+GTNA = os.path.join(HOME, "MineProjects/GregTech-Nexus-Addon/build/libs/gtna-0.6.5.jar")
 GTCEU = os.path.join(HOME, "MineProjects/GTIA-arquivo/mod-cache/gtceu-1.20.1-7.5.3.jar")
 LIB = os.path.join(HOME, "MineProjects/TypeOmega-Lib/build/libs/typeomega-lib-0.9.9.jar")
 AGRO = os.path.join(HOME, "MineProjects/Agronomica/build/libs/agronomica-0.1.0.jar")
@@ -526,6 +526,12 @@ def main():
             xs = [b[0] for b in shapes[m["id"]]]; ys = [b[1] for b in shapes[m["id"]]]; zs = [b[2] for b in shapes[m["id"]]]
             entry["size"] = [max(xs) - min(xs) + 1, max(ys) - min(ys) + 1, max(zs) - min(zs) + 1]
             entry["blocks"] = len(shapes[m["id"]])
+        else:
+            # A shape dump that misses the machine keeps the size of the last build instead of dropping it.
+            prev = os.path.join(SITE, "data/wiki/e", ns, m["id"].split(":", 1)[1] + ".json")
+            if os.path.exists(prev):
+                old = json.load(open(prev, encoding="utf-8"))
+                entry.update({k: old[k] for k in ("size", "blocks") if k in old})
         # Hand-written article (content/<ns>/<path>.<lang>.md): intro, usage, formulas, tables, tips.
         art = {}
         for k in LANGS:
