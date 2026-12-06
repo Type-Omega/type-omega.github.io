@@ -2,6 +2,11 @@
 // built layer by layer, moving parts turning on their tracks, and the star/fields/beams drawn as light.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const loader = new THREE.TextureLoader();
 const texCache = new Map();
@@ -45,17 +50,18 @@ const starMat = (col) => new THREE.ShaderMaterial({
                  mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
     void main(){ float mu = abs(n.z); float limb = 1. - .6*(1.-mu) - .2*(1.-mu)*(1.-mu);
       vec3 q = normalize(p)*6.; float g = nz(q + vec3(time*.2)) * .6 + nz(q*2.3 - vec3(time*.35)) * .4;
-      vec3 c = mix(col*vec3(1.,.55,.35), col, pow(mu,.3)) * limb * (.78 + .35*g);
-      c = mix(c, vec3(1.,.97,.88), pow(mu,2.)*.45); gl_FragColor = vec4(c*1.25, 1.); }`,
+      vec3 warm = col*vec3(1.,.78,.52);
+      vec3 c = mix(warm*vec3(1.,.55,.35), warm, pow(mu,.3)) * limb * (.72 + .45*g);
+      c = mix(c, vec3(1.,.95,.85), pow(mu,2.)*.3); gl_FragColor = vec4(c*2.4, 1.); }`,
 });
 
-const glowMat = (col, strength) => new THREE.ShaderMaterial({
+const glowMat = (col0, strength) => { const col = col0.clone().multiply(new THREE.Color(1, .8, .55)); return new THREE.ShaderMaterial({
   uniforms: { col: { value: col }, s: { value: strength } },
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   vertexShader: `varying vec2 v; void main(){ v = uv*2.-1.; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
   fragmentShader: `uniform vec3 col; uniform float s; varying vec2 v; void main(){ float r = length(v);
     float a = pow(max(1.-r,0.), 2.2) * s; gl_FragColor = vec4(col*a, a); }`,
-});
+}); };
 
 const fieldMat = (col, hexes) => new THREE.ShaderMaterial({
   uniforms: { time: { value: 0 }, col: { value: col }, hx: { value: hexes } },
@@ -74,19 +80,41 @@ const fieldMat = (col, hexes) => new THREE.ShaderMaterial({
       gl_FragColor = vec4(col*a, a); }`,
 });
 
+/** Far stars behind everything, as points on a big sphere. */
+function starfield() {
+  const n = 2500, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, r = 4000;
+    const s = Math.sqrt(1 - u * u);
+    pos.set([Math.cos(a) * s * r, u * r, Math.sin(a) * s * r], i * 3);
+    const b = 0.4 + Math.random() * 0.6, t = Math.random();
+    col.set([b * (0.8 + 0.2 * t), b * 0.85, b * (1.1 - 0.3 * t)], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, depthWrite: false }));
+}
+
 /** Mounts a viewer in `el`; returns { dispose }. Options: id, base, build (animate building), spin. */
 export async function mountViewer(el, opts) {
   const base = opts.base ?? './';
   const { meta, grid } = await loadMega(base, opts.id);
   const [nx, ny, nz] = meta.size;
   const [px, py, pz] = meta.pivot;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05070c);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+  scene.add(starfield());
   const radius = Math.sqrt(nx * nx + ny * ny + nz * nz) / 2;
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.5, radius * 20);
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.5, Math.max(radius * 20, 9000));
   camera.position.set(radius * 1.6, radius * 0.9, radius * 1.9);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -95,10 +123,13 @@ export async function mountViewer(el, opts) {
   controls.enablePan = false;
   controls.minDistance = radius * 0.5;
   controls.maxDistance = radius * 4;
-  scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x20242c, 1.4));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-  sun.position.set(1, 2, 1.4);
+  scene.add(new THREE.HemisphereLight(0xcfdcff, 0x1a1d26, 0.55));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
+  sun.position.set(1, 1.6, 0.8);
   scene.add(sun);
+  const rim = new THREE.DirectionalLight(0x7fb4ff, 1.1);
+  rim.position.set(-1.2, 0.4, -1);
+  scene.add(rim);
 
   // Root: grid coordinates centred on the pivot.
   const root = new THREE.Group();
@@ -127,17 +158,31 @@ export async function mountViewer(el, opts) {
     const n = list.length / 3;
     if (!n) return;
     const light = p.kind === 'light';
-    const mat = new THREE.MeshStandardMaterial({
-      map: texture(p.texture ? base + p.texture : null), color: p.tint ?? 0xffffff, roughness: 0.85, metalness: 0.15,
-      emissive: light ? 0xffffff : 0x000000, emissiveMap: light ? texture(p.texture ? base + p.texture : null) : null,
-      emissiveIntensity: light ? 0.9 : 0,
+    const make = (tex) => new THREE.MeshStandardMaterial({
+      map: texture(tex ? base + tex : null), color: p.tint ?? 0xffffff, roughness: 0.62, metalness: 0.35,
+      envMapIntensity: 0.9,
+      emissive: light ? 0xffffff : 0x000000, emissiveMap: light ? texture(tex ? base + tex : null) : null,
+      emissiveIntensity: light ? 2.2 : 0,
     });
+    const side = make(p.texture);
+    // Face order of BoxGeometry: +x, -x, +y, -y, +z, -z.
+    const mat = p.top || p.bottom ? [side, side, make(p.top ?? p.texture), make(p.bottom ?? p.texture), side, side] : side;
     const mesh = new THREE.InstancedMesh(box, mat, n);
     // Sorted bottom-up so the build animation can grow the count.
     const order = [...Array(n).keys()].sort((a, b) => list[a * 3 + 1] - list[b * 3 + 1]);
+    // EN: Ambient occlusion per block: darker the more of the 26 cells around it are filled (cheap, no post pass).
+    // PT: Oclusão de ambiente por bloco: mais escuro quanto mais das 26 células em volta estão ocupadas.
+    // ZH: 按方块的环境光遮蔽：周围 26 个格中被占据的越多越暗（开销低，无需后处理）。
+    const c = new THREE.Color();
     order.forEach((src, dst) => {
-      m4.makeTranslation(list[src * 3] + 0.5 - px, list[src * 3 + 1] + 0.5 - py, list[src * 3 + 2] + 0.5 - pz);
+      const x = list[src * 3], y = list[src * 3 + 1], z = list[src * 3 + 2];
+      m4.makeTranslation(x + 0.5 - px, y + 0.5 - py, z + 0.5 - pz);
       mesh.setMatrixAt(dst, m4);
+      let k = 0;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++)
+        if ((dx || dy || dz) && at(x + dx, y + dy, z + dz)) k++;
+      const ao = Math.max(0.42, 1 - k * 0.032) * (0.9 + 0.1 * Math.min(1, (y / ny) * 1.4));
+      mesh.setColorAt(dst, c.setRGB(ao, ao, ao));
     });
     mesh.userData.ys = order.map((src) => list[src * 3 + 1]);
     groupFor(p.track).add(mesh);
@@ -156,7 +201,7 @@ export async function mountViewer(el, opts) {
       star.position.copy(pos);
       root.add(star);
       timed.push(star.material);
-      for (const [k, s] of [[3.2, 0.9], [7, 0.35]]) {
+      for (const [k, s] of [[2.6, 0.55], [6, 0.18]]) {
         const g = new THREE.Mesh(new THREE.PlaneGeometry(r * k, r * k), glowMat(col, s));
         g.position.copy(pos);
         g.userData.billboard = true;
@@ -201,9 +246,18 @@ export async function mountViewer(el, opts) {
   const resize = () => {
     const w = el.clientWidth, h = el.clientHeight;
     renderer.setSize(w, h, false);
+    if (typeof composer !== 'undefined') composer.setSize(w, h);
     camera.aspect = w / Math.max(1, h);
     camera.updateProjectionMatrix();
   };
+  const flags = new URLSearchParams(location.search);
+  const post = !flags.has('nofx');
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+
+  const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.42, 0.45, 0.92);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
   const ro = new ResizeObserver(resize);
   ro.observe(el);
   resize();
@@ -224,7 +278,7 @@ export async function mountViewer(el, opts) {
     for (const m of timed) m.uniforms.time.value = sec;
     root.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
     controls.update();
-    renderer.render(scene, camera);
+    if (post) composer.render(); else renderer.render(scene, camera);
     raf = requestAnimationFrame(frame);
   };
   frame();

@@ -104,6 +104,22 @@ def block_texture(assets, block_id):
     return None
 
 
+def block_faces(assets, block_id):
+    """Side, top and bottom textures of a block (cube_column, cube_bottom_top and the like); None where it has none."""
+    ns, path = split(block_id)
+    bs = assets.json(f"assets/{ns}/blockstates/{path}.json")
+    model = None
+    if bs and "variants" in bs:
+        v = next(iter(bs["variants"].values()))
+        model = (v[0] if isinstance(v, list) else v).get("model")
+    tex = model_textures(assets, model or f"{ns}:block/{path}")
+    ok = lambda t: t if isinstance(t, str) and not t.startswith("#") else None
+    side = ok(tex.get("side")) or ok(tex.get("all")) or ok(tex.get("texture"))
+    top = ok(tex.get("top")) or ok(tex.get("end")) or ok(tex.get("up"))
+    bottom = ok(tex.get("bottom")) or ok(tex.get("end")) or ok(tex.get("down"))
+    return side, top, bottom
+
+
 def save_texture(assets, tex_id, out_root):
     """Copies a texture (first frame if animated) to textures/<ns>/<path>.png; returns its site path."""
     ns, path = split(tex_id)
@@ -164,9 +180,11 @@ def build(mega, core, assets, out_root):
                     tex, tint = frame(p["block"])
                     tex = tex or block_texture(assets, p["block"])
                     site_tex = save_texture(assets, tex, out_root) if tex else None
+                    side, top, bottom = block_faces(assets, p["block"]) if not tint else (None, None, None)
+                    faces = {k: save_texture(assets, t, out_root) for k, t in (("top", top), ("bottom", bottom)) if t}
                     index[c] = len(palette)
                     palette.append(dict(letter=c, block=p["block"], texture=site_tex, part=p["part"],
-                                        kind=p.get("kind", "body"), phase=p["phase"], track=p.get("track"), tint=tint))
+                                        kind=p.get("kind", "body"), phase=p["phase"], track=p.get("track"), tint=tint, **faces))
                 # x fastest, then y, then z (k = x, j = y, i = z)
                 grid[(i * ny + j) * nx + k] = index[c] + 1
     os.makedirs(os.path.join(out_root, "data/megas"), exist_ok=True)
