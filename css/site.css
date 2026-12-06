@@ -242,9 +242,21 @@ body.thumb .detail{display:block;padding:0}body.thumb .stage.big{position:fixed;
 .ginfo { font: 13px/1.5 Inter, sans-serif; color: var(--muted, #aaa); margin-top: 4px; }
 .gcraft { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
 
-.alpanel { align-items: center; }
-.alcell { position: relative; display: block; }
-.alcell s { position: absolute; left: 2px; bottom: 1px; z-index: 1; text-decoration: none; font: 600 8px/1 Inter, sans-serif; color: #3f3f3f; pointer-events: none; }
-.alarrow { display: block; width: 90px; height: 14px; margin: 0 10px; background: linear-gradient(#fff, #fff) 0 50% / calc(100% - 10px) 4px no-repeat; position: relative; }
-.alarrow::after { content: ""; position: absolute; right: 0; top: 0; border: 7px solid transparent; border-left: 10px solid #fff; border-right: 0; }
+.gpanel.rui { position: relative; display: block; padding: 0; box-sizing: content-box; }
+.rw { position: absolute; display: block; }
+.rtx { position: absolute; inset: 0; background-repeat: no-repeat; image-rendering: pixelated; }
+.rslot { position: absolute; inset: 0; display: block; }
+.rslot img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); image-rendering: pixelated; }
+.rslot b { position: absolute; right: 1px; bottom: 0; white-space: nowrap; font: 600 11px/1 Inter, sans-serif; color: #fff; text-shadow: 1px 1px 0 #3f3f3f; }
+.rslot em { position: absolute; left: 1px; top: 0; font: 600 10px/1 Inter, sans-serif; font-style: normal; color: #ffd54f; text-shadow: 1px 1px 0 #3f3f3f; }
+.rfill { position: absolute; inset: 0; overflow: hidden; animation: rfill var(--dur, 3s) linear infinite; }
+.rfill.LEFT_TO_RIGHT { clip-path: inset(0 100% 0 0); animation-name: rfill-lr; }
+.rfill.RIGHT_TO_LEFT { animation-name: rfill-rl; }
+.rfill.UP_TO_DOWN { animation-name: rfill-ud; }
+.rfill.DOWN_TO_UP { animation-name: rfill-du; }
+@keyframes rfill-lr { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rfill-rl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rfill-ud { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rfill-du { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .rfill { animation: none; clip-path: none; } }
 .gtr .btn.copy, .craft .btn.copy { color: #e8e9ee; }

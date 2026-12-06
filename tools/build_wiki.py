@@ -451,6 +451,36 @@ def count_slots(by_type):
         TYPE_SLOTS[t] = m
 
 
+def write_recipe_ui(assets):
+    """The GTCEu recipe screen of each recipe type (core GameTest recipeUiDump): widget places and textures, with the
+    textures copied from the jars, to data/wiki/recipe_ui.json. The wiki draws every recipe on its type's screen."""
+    src = os.path.join(CORE, "build/reports/site/recipe_ui.json")
+    if not os.path.exists(src):
+        return
+    ui = json.load(open(src))
+
+    def fix(t):
+        if isinstance(t, dict):
+            if "img" in t:
+                ns, path = t["img"].split(":", 1)
+                rel = f"textures/rui/{ns}/{path.removeprefix('textures/')}"
+                dst = os.path.join(SITE, rel)
+                if not os.path.exists(dst):
+                    raw = assets.read(f"assets/{ns}/{path}")
+                    if raw is not None:
+                        os.makedirs(os.path.dirname(dst), exist_ok=True)
+                        open(dst, "wb").write(raw)
+                t["img"] = rel
+            for v in t.values():
+                fix(v)
+        elif isinstance(t, list):
+            for v in t:
+                fix(v)
+    fix(ui)
+    with open(os.path.join(SITE, "data/wiki/recipe_ui.json"), "w") as fh:
+        json.dump(ui, fh, separators=(",", ":"))
+
+
 def main():
     site = json.load(open(os.path.join(CORE, "build/reports/site/site.json")))
     shapes = json.load(open(os.path.join(CORE, "build/multiblock_shapes.json")))
@@ -475,6 +505,7 @@ def main():
                     if i.split(":")[0] in ours:
                         uses[i].append(r)
     count_slots(by_type)
+    write_recipe_ui(assets)
     lists = collections.defaultdict(list)
 
     def write_entry(e):

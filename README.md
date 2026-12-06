@@ -27,7 +27,7 @@ The wiki reads three exports of TypeOmegaCore's GameTest server:
 
 ```bash
 ./gradlew runGameTestServer -PtypeOmegaDevOptionalDependencies=true -PgtnaDevJar=<gtna dev jar> \
-  -Ptests=siteDump,recipeDump
+  -Ptests=siteDump,recipeDump,recipeUiDump
 tools/dump_shapes.sh 6 <same flags>   # multiblock shapes in six slices (all at once runs out of memory)
 ```
 

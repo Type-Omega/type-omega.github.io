@@ -108,19 +108,33 @@ const side = (xs, items, fluids, l) => {
   const cells = (arr, n, f) => Array.from({ length: n }, (_, i) => gslot(arr[i], f, l)).join('');
   return `<div class="gside">${ni ? `<div class="ggrid" style="--cols:${cols}">${cells(it, ni, false)}</div>` : ''}${nf ? `<div class="ggrid" style="--cols:${Math.max(cols, Math.min(nf, 3))}">${cells(fl, nf, true)}</div>` : ''}</div>`;
 };
-// EN: Assembly line as in GTCEu: 4×4 items in consumption order (numbered), 4 fluids below, long arrow, one output.
-// PT: Assembly line como no GTCEu: 4×4 itens na ordem de consumo (numerados), 4 fluidos embaixo, seta longa, uma saída.
-// ZH: 装配线按 GTCEu 布局：4×4 物品按消耗顺序编号，下方 4 个流体，长箭头，一个输出。
-const alRecipe = (r, l, t) => { const it = r.in.filter((x) => x.cap !== 'fluid'), fl = r.in.filter((x) => x.cap === 'fluid');
-  const cells = Array.from({ length: 16 }, (_, i) => `<span class="alcell"><s>${i + 1}</s>${gslot(it[i], false, l)}</span>`).join('');
-  return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel alpanel">
-  <div class="gside"><div class="ggrid" style="--cols:4">${cells}</div><div class="ggrid" style="--cols:4">${Array.from({ length: 4 }, (_, i) => gslot(fl[i], true, l)).join('')}</div></div>
-  <span class="alarrow"></span>${side(r.out, 1, 0, l)}</div>
-  <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`; };
-const gtRecipe = (r, l, t) => { if (r.type.endsWith(':assembly_line')) return alRecipe(r, l, t);
+const gtRecipe = (r, l, t) => { if (UI && UI[r.type]) return uiRecipe(r, l, t);
   const [ii, fi, io, fo] = r.lay || [0, 0, 0, 0], b = bar(r.type), secs = Math.min(Math.max(r.t / 20, 0.5), 8);
   return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel">
   ${side(r.in, ii, fi, l)}<span class="gbar${b === 'assembly_line' ? ' gwide' : ''}" style="background-image:url(textures/gtgui/progress_bar_${b}.png)"><i style="background-image:url(textures/gtgui/progress_bar_${b}.png);animation-duration:${secs}s"></i></span>${side(r.out, io, fo, l)}</div>
+  <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`; };
+// EN: The GTCEu recipe screen of the type (core GameTest recipeUiDump): every widget at its place, scale 2.
+// PT: A tela de receita do GTCEu do tipo (GameTest recipeUiDump do core): cada widget no lugar dele, escala 2.
+// ZH: 该类型的 GTCEu 配方界面（核心 GameTest recipeUiDump）：每个控件按原位置绘制，放大 2 倍。
+let UI = null;
+try { UI = await (await fetch('data/wiki/recipe_ui.json')).json(); } catch (err) { UI = null; }
+const tex = (t, w, h, extra = '') => {
+  if (!t) return '';
+  if (t.img) { const W = w / (t.uw || 1), H = h / (t.vh || 1);
+    return `<i class="rtx" style="background-image:url(${esc(t.img)});background-size:${W}px ${H}px;background-position:${-t.u * W}px ${-t.v * H}px;${extra}"></i>`; }
+  if (t.emptyBarArea || t.filledBarArea) return tex(t.emptyBarArea, w, h) + `<b class="rfill ${esc(t.fillDirection || 'LEFT_TO_RIGHT')}">${tex(t.filledBarArea, w, h)}</b>`;
+  return (t.textures || []).map((x) => tex(x, w, h)).join('');
+};
+const uiRecipe = (r, l, t) => { const u = UI[r.type], S = 2, secs = Math.min(Math.max(r.t / 20, 0.5), 8);
+  const pools = { item_in: r.in.filter((x) => x.cap !== 'fluid'), fluid_in: r.in.filter((x) => x.cap === 'fluid'),
+    item_out: r.out.filter((x) => x.cap !== 'fluid'), fluid_out: r.out.filter((x) => x.cap === 'fluid') };
+  const body = u.widgets.map((w) => { const st = `left:${w.x * S}px;top:${w.y * S}px;width:${w.w * S}px;height:${w.h * S}px`;
+    if (w.cls === 'ProgressWidget') return `<span class="rw rprog" style="${st};--dur:${secs}s">${tex(w.progressTexture, w.w * S, w.h * S)}</span>`;
+    const m = /^(item|fluid)_(in|out)_(\d+)$/.exec(w.id || ''); if (!m) return '';
+    const x = pools[`${m[1]}_${m[2]}`][+m[3]], fluid = m[1] === 'fluid';
+    const inner = x ? link(x, `<span class="rslot" title="${esc((x.name?.[l] || x.id) + (fluid ? ' · ' + amount(x) : ''))}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : ''}<b>${fluid ? amount(x) : x.n > 1 ? x.n : ''}</b>${x.chance < 10000 ? `<em>${+(x.chance / 100).toFixed(2)}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`) : '';
+    return `<span class="rw" style="${st}">${tex(w.backgroundTexture, w.w * S, w.h * S)}${inner}</span>`; }).join('');
+  return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel rui" style="width:${u.w * S}px;height:${u.h * S}px">${body}</div>
   <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`; };
 const recipe = (r, l) => gtRecipe(r, l, T[l]);
 const craft = (r, l, t) => `<div class="craft gcraft">${gtRecipe(r, l, t)}
