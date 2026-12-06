@@ -1,1 +1,1 @@
-{"id":"gtna:magnetarium_block","kind":"block","mod":"gtna","name":{"en":"Block of Magnetarium","pt":"Block of Magnetário","zh":"磁星合金块"},"icon":"textures/gtceu/block/material_sets/dull/block.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:magnetarium_block","kind":"block","mod":"gtna","name":{"en":"Block of Magnetarium","pt":"Block of Magnetário","zh":"磁星合金块"},"icon":"img/icons/gtna/magnetarium_block.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

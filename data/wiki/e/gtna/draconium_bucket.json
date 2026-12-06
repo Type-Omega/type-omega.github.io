@@ -1,1 +1,1 @@
-{"id":"gtna:draconium_bucket","kind":"item","mod":"gtna","name":{"en":"Liquid Draconium Bucket","pt":"Liquid Dracônio Bucket","zh":"液态龙桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:draconium_bucket","kind":"item","mod":"gtna","name":{"en":"Liquid Draconium Bucket","pt":"Liquid Dracônio Bucket","zh":"液态龙桶"},"icon":"img/icons/gtna/draconium_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

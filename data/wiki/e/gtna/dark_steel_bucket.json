@@ -1,1 +1,1 @@
-{"id":"gtna:dark_steel_bucket","kind":"item","mod":"gtna","name":{"en":"Liquid Dark Steel Bucket","pt":"Liquid Aço Sombrio Bucket","zh":"液态玄钢桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:dark_steel_bucket","kind":"item","mod":"gtna","name":{"en":"Liquid Dark Steel Bucket","pt":"Liquid Aço Sombrio Bucket","zh":"液态玄钢桶"},"icon":"img/icons/gtna/dark_steel_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

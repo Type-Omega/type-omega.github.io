@@ -1,1 +1,1 @@
-{"id":"gtna:debug_energy_cover","kind":"item","mod":"gtna","name":{"en":"Debug Energy Cover","pt":"Cobertura de Energia de Depuração","zh":"调试能源覆盖板"},"icon":"textures/gtceu/item/energy_detector_cover.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:debug_energy_cover","kind":"item","mod":"gtna","name":{"en":"Debug Energy Cover","pt":"Cobertura de Energia de Depuração","zh":"调试能源覆盖板"},"icon":"img/icons/gtna/debug_energy_cover.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

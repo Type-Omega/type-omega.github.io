@@ -1,1 +1,1 @@
-{"id":"gtna:neutralised_red_mud_bucket","kind":"item","mod":"gtna","name":{"en":"Neutralised Red Mud Bucket","pt":"Lama Vermelha Neutralizada Bucket","zh":"中和赤泥桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:neutralised_red_mud_bucket","kind":"item","mod":"gtna","name":{"en":"Neutralised Red Mud Bucket","pt":"Lama Vermelha Neutralizada Bucket","zh":"中和赤泥桶"},"icon":"img/icons/gtna/neutralised_red_mud_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

@@ -33,6 +33,8 @@ LIB = os.path.join(HOME, "MineProjects/TypeOmega-Lib/build/libs/typeomega-lib-0.
 AGRO = os.path.join(HOME, "MineProjects/Agronomica/build/libs/agronomica-0.1.0.jar")
 LANGS = {"en": "en_us", "pt": "pt_br", "zh": "zh_cn"}
 MAX_RECIPES = 60
+# Pictures drawn by the game itself (Omega-QA client bench, ops icons: and structures:, D-482).
+EXPORT = os.environ.get("SITE_EXPORT", os.path.join(HOME, "MineProjects/GTIA-arquivo/site-export/site"))
 TIERS = ["ulv", "lv", "mv", "hv", "ev", "iv", "luv", "zpm", "uv", "uhv", "uev", "uiv", "uxv", "opv", "max"]
 
 # Mods of the organisation shown in the wiki. Content mods list their machines and items; the others show their README.
@@ -210,10 +212,51 @@ MATERIAL_FORMS = ("dust", "plate", "ingot", "gear", "rod", "bolt", "ring", "spri
                   "gem", "fine_wire", "small_spring", "rotor", "buzz_saw_blade", "turbine_blade")
 
 
+def game_icon(item_id):
+    """The icon the game drew for this item, copied into the site; None when the export has none."""
+    ns, path = item_id.split(":", 1)
+    src = os.path.join(EXPORT, "icons", ns, path + ".png")
+    if not os.path.exists(src):
+        return None
+    rel = f"img/icons/{ns}/{path}.png"
+    dst = os.path.join(SITE, rel)
+    if not os.path.exists(dst):
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        import shutil
+        shutil.copyfile(src, dst)
+    return rel
+
+
+def game_render(mid):
+    """The game's static view of a multiblock: cropped to its pixels, lifted a little, as WebP."""
+    ns, path = mid.split(":", 1)
+    src = os.path.join(EXPORT, "structures", ns, path + ".png")
+    if not os.path.exists(src):
+        return None
+    from PIL import Image, ImageEnhance
+    im = Image.open(src).convert("RGBA")
+    box = im.getbbox()
+    if box is None:
+        return None
+    im = im.crop(box)
+    rgb = ImageEnhance.Brightness(im.convert("RGB")).enhance(1.25)
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.08)
+    rgb.putalpha(im.getchannel("A"))
+    rel = f"img/structures/{ns}/{path}.webp"
+    dst = os.path.join(SITE, rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    rgb.save(dst, quality=88, method=6)
+    return rel
+
+
 def icon(assets, item_id, cache={}):
-    """An icon for an item: its item model's layer0, else its block's texture, else its GT material form."""
+    """An icon for an item: the one the game drew, else its item model's layer0, its block's texture or its GT form."""
     if item_id in cache:
         return cache[item_id]
+    g = game_icon(item_id)
+    if g:
+        cache[item_id] = g
+        return g
     ns, path = item_id.split(":", 1)
     tex = bm.model_textures(assets, f"{ns}:item/{path}")
     t = tex.get("layer0") if isinstance(tex.get("layer0"), str) else None
@@ -372,20 +415,20 @@ def main():
             common = collections.Counter(b[3] for b in shapes[m["id"]] if b[3] != m["id"]).most_common(1)
             casing_of[m["id"]] = bm.block_texture(assets, common[0][0]) if common else None
         entry = {"id": m["id"], "kind": "multiblock" if m["multiblock"] else "machine", "mod": ns, "name": names,
-                 "tier": m["tier"], "types": m["recipe_types"], "icon": machine_icon(assets, m, shapes),
+                 "tier": m["tier"], "types": m["recipe_types"],
+                 "icon": game_icon(m["item"]) or machine_icon(assets, m, shapes),
                  "tooltip": {k: [component(c, langs[k]) for c in undouble(m["tooltip"])] for k in LANGS}}
         recipes = []
         for t in m["recipe_types"]:
             recipes += by_type.get(t, [])
         entry["recipe_count"] = len(recipes)
+        render = game_render(m["id"])
+        if render:
+            entry["render"] = render
         if m["id"] in shapes:
-            entry["structure"] = structure(assets, m["id"], shapes[m["id"]])
-            entry["blocks"] = len(shapes[m["id"]])
             xs = [b[0] for b in shapes[m["id"]]]; ys = [b[1] for b in shapes[m["id"]]]; zs = [b[2] for b in shapes[m["id"]]]
             entry["size"] = [max(xs) - min(xs) + 1, max(ys) - min(ys) + 1, max(zs) - min(zs) + 1]
-            parts = collections.Counter(b[3] for b in shapes[m["id"]])
-            entry["parts"] = [{"id": b, "n": n, "name": name_of(langs, b), "icon": block_icon(assets, b) or icon(assets, b) or part_icon(assets, b, m["id"])}
-                              for b, n in parts.most_common()]
+            entry["blocks"] = len(shapes[m["id"]])
         # Hand-written article (content/<ns>/<path>.<lang>.md): intro, usage, formulas, tables, tips.
         art = {}
         for k in LANGS:
@@ -406,7 +449,7 @@ def main():
         names = {k: plain(component(it["display"], langs[k])) if it.get("display") else langs[k].get(it["name"], it["id"])
                  for k in LANGS}
         entry = {"id": it["id"], "kind": "block" if it["block"] else "item", "mod": ns, "name": names,
-                 "icon": (block_icon(assets, it["id"]) if it["block"] else None) or icon(assets, it["id"]),
+                 "icon": game_icon(it["id"]) or (block_icon(assets, it["id"]) if it["block"] else None) or icon(assets, it["id"]),
                  "tooltip": {k: [component(c, langs[k]) for c in it["tooltip"]] for k in LANGS},
                  "made_by": [compact_recipe(r, langs, assets) for r in produces.get(it["id"], [])[:24]],
                  "used_in": [compact_recipe(r, langs, assets) for r in uses.get(it["id"], [])[:24]]}

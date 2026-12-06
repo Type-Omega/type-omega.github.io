@@ -1,1 +1,1 @@
-{"id":"gtna:transcendent_metal_bucket","kind":"item","mod":"gtna","name":{"en":"Liquid Transcendent Metal Bucket","pt":"Liquid Metal Transcendente Bucket","zh":"液态超时空金属桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:transcendent_metal_bucket","kind":"item","mod":"gtna","name":{"en":"Liquid Transcendent Metal Bucket","pt":"Liquid Metal Transcendente Bucket","zh":"液态超时空金属桶"},"icon":"img/icons/gtna/transcendent_metal_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

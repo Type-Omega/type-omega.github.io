@@ -1,1 +1,1 @@
-{"id":"gtna:liquid_dense_supercritical_steam_bucket","kind":"item","mod":"gtna","name":{"en":"Dense Supercritical Steam Bucket","pt":"Vapor Supercrítico Denso Bucket","zh":"致密超临界蒸汽桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:liquid_dense_supercritical_steam_bucket","kind":"item","mod":"gtna","name":{"en":"Dense Supercritical Steam Bucket","pt":"Vapor Supercrítico Denso Bucket","zh":"致密超临界蒸汽桶"},"icon":"img/icons/gtna/liquid_dense_supercritical_steam_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

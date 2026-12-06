@@ -1,1 +1,1 @@
-{"id":"gtna:naquadah_fuel_bucket","kind":"item","mod":"gtna","name":{"en":"Naquadah Fuel Bucket","pt":"Combustível de Naquadah Bucket","zh":"硅岩燃料桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:naquadah_fuel_bucket","kind":"item","mod":"gtna","name":{"en":"Naquadah Fuel Bucket","pt":"Combustível de Naquadah Bucket","zh":"硅岩燃料桶"},"icon":"img/icons/gtna/naquadah_fuel_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

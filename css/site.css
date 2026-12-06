@@ -104,3 +104,5 @@ body.thumb .detail{display:block;padding:0}body.thumb .stage.big{position:fixed;
 .pcell{display:inline-flex;align-items:center;gap:8px}.pcell img,.pcell i{width:24px;height:24px;image-rendering:pixelated}
 .structbox .hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--dim)}
 @media(max-width:900px){.eggrid{grid-template-columns:1fr}.infobox{position:static}}
+.render{display:block;background:radial-gradient(ellipse at 50% 45%,#1d2a44 0%,#0b0f18 70%);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.render img{max-width:100%;max-height:560px;object-fit:contain}

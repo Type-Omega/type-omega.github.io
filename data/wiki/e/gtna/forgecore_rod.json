@@ -1,1 +1,1 @@
-{"id":"gtna:forgecore_rod","kind":"item","mod":"gtna","name":{"en":"Forgecore Rod","pt":"Forjacor Rod","zh":"锻核金属杆"},"icon":"textures/gtceu/item/material_sets/dull/rod.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:forgecore_rod","kind":"item","mod":"gtna","name":{"en":"Forgecore Rod","pt":"Forjacor Rod","zh":"锻核金属杆"},"icon":"img/icons/gtna/forgecore_rod.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

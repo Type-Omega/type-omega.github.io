@@ -1,1 +1,1 @@
-{"id":"gtna:hypogen_plasma_bucket","kind":"item","mod":"gtna","name":{"en":"Hypogen Plasma Bucket","pt":"Hypogen Plasma Bucket","zh":"海珀珍等离子体桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:hypogen_plasma_bucket","kind":"item","mod":"gtna","name":{"en":"Hypogen Plasma Bucket","pt":"Hypogen Plasma Bucket","zh":"海珀珍等离子体桶"},"icon":"img/icons/gtna/hypogen_plasma_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

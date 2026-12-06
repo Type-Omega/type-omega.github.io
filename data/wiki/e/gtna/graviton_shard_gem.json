@@ -1,1 +1,1 @@
-{"id":"gtna:graviton_shard_gem","kind":"item","mod":"gtna","name":{"en":"Graviton Shard","pt":"Fragmento de Gráviton","zh":"引力子碎片"},"icon":"textures/gtceu/item/material_sets/dull/gem.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:graviton_shard_gem","kind":"item","mod":"gtna","name":{"en":"Graviton Shard","pt":"Fragmento de Gráviton","zh":"引力子碎片"},"icon":"img/icons/gtna/graviton_shard_gem.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

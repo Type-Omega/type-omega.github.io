@@ -1,1 +1,1 @@
-{"id":"gtna:hypogen_bucket","kind":"item","mod":"gtna","name":{"en":"Liquid Hypogen Bucket","pt":"Liquid Hypogen Bucket","zh":"液态海珀珍桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:hypogen_bucket","kind":"item","mod":"gtna","name":{"en":"Liquid Hypogen Bucket","pt":"Liquid Hypogen Bucket","zh":"液态海珀珍桶"},"icon":"img/icons/gtna/hypogen_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

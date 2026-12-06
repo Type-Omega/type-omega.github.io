@@ -25,8 +25,7 @@
       <div id="intro" class="md"></div>
       <div id="sec-structure" hidden>
         <h2 data-t="structure"></h2>
-        <div class="structbox"><div class="viewer" id="v"></div><div class="hint" data-i18n="hero.hint">Drag to orbit · scroll to zoom</div></div>
-        <table class="parts"><thead><tr><th data-t="block"></th><th data-t="count"></th></tr></thead><tbody id="parts"></tbody></table>
+        <a class="render" id="renderlink" target="_blank"><img id="render" alt=""></a>
       </div>
       <div id="sec-mech" hidden><h2 data-t="mechanics"></h2><div class="mc-tooltip" id="tooltip"></div></div>
       <div id="article" class="md"></div>
@@ -43,7 +42,6 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script type="module">
-import { mountViewer } from './js/viewer.js';
 import { i18n, lang, onLang } from './js/i18n.js';
 i18n();
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -79,7 +77,8 @@ function draw() {
   const ml = document.getElementById('modlink'); ml.textContent = MOD[e.mod] || e.mod; ml.href = `wiki.html?mod=${e.mod}`;
   document.getElementById('kind').textContent = t[e.kind] || e.kind;
   const rows = [[t.source, `<a href="wiki.html?mod=${e.mod}">${esc(MOD[e.mod] || e.mod)}</a>`]];
-  if (e.types?.length) rows.push([t.type, e.types.map((x) => esc(x.split(':')[1].replace(/_/g, ' '))).join('<br>')]);
+  const types = (e.types || []).filter((x) => !x.endsWith(':dummy'));
+  if (types.length) rows.push([t.type, types.map((x) => esc(x.split(':')[1].replace(/_/g, ' '))).join('<br>')]);
   if (e.kind === 'machine' || e.tier > 0) rows.push([t.tier, `<b style="color:${TIERC[Math.min(e.tier, 14)]}">${TIER[Math.min(e.tier, 14)]}</b>`]);
   if (e.size) rows.push([t.size, e.size.join(' × ')]);
   if (e.blocks) rows.push([t.blocks, e.blocks.toLocaleString()]);
@@ -93,10 +92,11 @@ function draw() {
   document.getElementById('article').innerHTML = art ? md(art) : '';
   document.getElementById('sec-mech').hidden = !tt.length;
   document.getElementById('tooltip').innerHTML = `<div class="tname">${esc(name)}</div>` + tt.map((x) => `<div>${x || '&nbsp;'}</div>`).join('');
-  if (e.parts) {
+  if (e.render) {
     document.getElementById('sec-structure').hidden = false;
-    document.getElementById('parts').innerHTML = e.parts.map((p) => `<tr><td><span class="pcell">${p.icon ? `<img src="${esc(p.icon)}" alt="">` : '<i></i>'}
-      ${esc(p.name[l] || p.name.en)}</span></td><td>${p.n.toLocaleString()}</td></tr>`).join('');
+    document.getElementById('render').src = e.render;
+    document.getElementById('render').alt = name;
+    document.getElementById('renderlink').href = e.render;
   }
   let rec = '';
   if (e.made_by?.length) rec += `<h2>${t.made}</h2><div class="recipes">${e.made_by.map((r) => recipe(r, l)).join('')}</div>`;
@@ -105,7 +105,6 @@ function draw() {
 }
 draw();
 onLang(draw);
-if (e.structure) mountViewer(document.getElementById('v'), { src: e.structure });
 </script>
 </body>
 </html>

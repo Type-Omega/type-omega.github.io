@@ -1,1 +1,1 @@
-{"id":"typeomega:trichlorosilane_bucket","kind":"item","mod":"typeomega","name":{"en":"Trichlorosilane Bucket","pt":"Triclorossilano Bucket","zh":"三氯氢硅桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"typeomega:trichlorosilane_bucket","kind":"item","mod":"typeomega","name":{"en":"Trichlorosilane Bucket","pt":"Triclorossilano Bucket","zh":"三氯氢硅桶"},"icon":"img/icons/typeomega/trichlorosilane_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

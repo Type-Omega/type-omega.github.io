@@ -1,1 +1,1 @@
-{"id":"gtna:magnetarium_rod","kind":"item","mod":"gtna","name":{"en":"Magnetarium Rod","pt":"Magnetário Rod","zh":"磁星合金杆"},"icon":"textures/gtceu/item/material_sets/dull/rod.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:magnetarium_rod","kind":"item","mod":"gtna","name":{"en":"Magnetarium Rod","pt":"Magnetário Rod","zh":"磁星合金杆"},"icon":"img/icons/gtna/magnetarium_rod.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

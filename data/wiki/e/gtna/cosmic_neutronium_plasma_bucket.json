@@ -1,1 +1,1 @@
-{"id":"gtna:cosmic_neutronium_plasma_bucket","kind":"item","mod":"gtna","name":{"en":"Cosmic Neutronium Plasma Bucket","pt":"Neutrônio Cósmico Plasma Bucket","zh":"宇宙中子素等离子体桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:cosmic_neutronium_plasma_bucket","kind":"item","mod":"gtna","name":{"en":"Cosmic Neutronium Plasma Bucket","pt":"Neutrônio Cósmico Plasma Bucket","zh":"宇宙中子素等离子体桶"},"icon":"img/icons/gtna/cosmic_neutronium_plasma_bucket.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
