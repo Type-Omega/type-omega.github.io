@@ -27,6 +27,7 @@ DEFAULT_JARS = [
     os.path.join(HOME, "MineProjects/GregTech-Nexus-Addon/build/libs/gtna-0.6.4.jar"),
     os.path.join(HOME, "MineProjects/GTIA-arquivo/mod-cache/gtceu-1.20.1-7.5.3.jar"),
     os.path.join(HOME, "MineProjects/GTIA-arquivo/mod-cache/ldlib-forge-1.20.1-1.0.52.a.jar"),
+    os.path.join(HOME, ".local/share/PrismLauncher/libraries/com/mojang/minecraft/1.20.1/minecraft-1.20.1-client.jar"),
 ]
 
 

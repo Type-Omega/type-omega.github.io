@@ -1,1 +1,1 @@
-{"id":"gtna:tiny_magnetarium_dust","kind":"item","mod":"gtna","name":{"en":"Tiny Pile of %s Dust","pt":"Tiny Pile of %s Dust","zh":"小撮%s粉"},"icon":"textures/gtceu/item/material_sets/dull/dust.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:tiny_magnetarium_dust","kind":"item","mod":"gtna","name":{"en":"Tiny Pile of Magnetarium Dust","pt":"Tiny Pile of Magnetário Dust","zh":"小撮磁星合金粉"},"icon":"textures/gtceu/item/material_sets/dull/dust.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

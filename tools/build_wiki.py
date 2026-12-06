@@ -22,6 +22,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_megas as bm  # noqa: E402
+import machine_art as ma  # noqa: E402
 
 HOME = os.path.expanduser("~")
 SITE = bm.SITE
@@ -199,7 +200,7 @@ def name_of(langs, item_id):
     for key in (f"item.{ns}.{path}", f"block.{ns}.{path}", f"fluid.{ns}.{path}", f"fluid_type.{ns}.{path}",
                 f"material.{ns}.{path}"):
         if key in langs["en"]:
-            return {k: langs[k][key] for k in LANGS}
+            return {k: re.sub(r"§.", "", langs[k][key]) for k in LANGS}
     pretty = path.replace("_", " ").title()
     return {k: pretty for k in LANGS}
 
@@ -232,6 +233,54 @@ def icon(assets, item_id, cache={}):
     return site
 
 
+OVERLAY_INDEX = []
+casing_of = {}
+
+
+def plain(html_text):
+    return html.unescape(re.sub(r"<[^>]+>", "", html_text)).strip()
+
+
+def machine_icon(assets, m, shapes):
+    """Isometric icon of a machine: its casing (multiblock) or tier hull, with its front overlay on the front face."""
+    ns, path = m["id"].split(":", 1)
+    if m["id"] in shapes:
+        side_id = casing_of.get(m["id"])
+    else:
+        side_id = f"gtceu:block/casings/voltage/{TIERS[min(max(m['tier'], 0), len(TIERS) - 1)]}/side"
+    side = ma._img(assets, side_id)
+    if side is None:
+        return None
+    front = side.copy()
+    ov = ma._img(assets, ma.front_overlay(assets, m["id"], OVERLAY_INDEX))
+    if ov is not None:
+        front.alpha_composite(ov)
+    top = ma._img(assets, side_id.replace("/side", "/top")) or side
+    return ma.save_icon(ma.iso_icon(top, front, side, 64), SITE, f"textures/icons/{ns}/{path}.png")
+
+
+def part_icon(assets, block, mid):
+    """A hatch/bus/controller of a structure: its composed face as an isometric cube."""
+    rel = ma.machine_texture(assets, block, SITE, casing=casing_of.get(mid) if block == mid else None, index=OVERLAY_INDEX)
+    if not rel:
+        return None
+    from PIL import Image
+    face = Image.open(os.path.join(SITE, rel)).convert("RGBA")
+    ns, path = block.split(":", 1)
+    return ma.save_icon(ma.iso_icon(face, face, face, 64), SITE, f"textures/icons/{ns}/{path}.png")
+
+
+def block_icon(assets, item_id):
+    ns, path = item_id.split(":", 1)
+    side, top, bottom = bm.block_faces(assets, item_id)
+    side = side or bm.block_texture(assets, item_id)
+    s = ma._img(assets, side)
+    if s is None:
+        return None
+    t = ma._img(assets, top) or s
+    return ma.save_icon(ma.iso_icon(t, s, s, 64), SITE, f"textures/icons/{ns}/{path}.png")
+
+
 def structure(assets, mid, blocks):
     """A multiblock layout to the viewer's format (data/structures/<ns>/<path>.{json,bin})."""
     xs = [b[0] for b in blocks]
@@ -245,8 +294,12 @@ def structure(assets, mid, blocks):
         if block not in index:
             tex, tint = bm.frame(block)
             tex = tex or bm.block_texture(assets, block)
+            site_tex = bm.save_texture(assets, tex, SITE) if tex else None
+            if not site_tex:
+                # GT machines (hatches, buses, the controller) have runtime models: hull + overlay.
+                site_tex = ma.machine_texture(assets, block, SITE, casing=casing_of.get(mid), index=OVERLAY_INDEX)
             index[block] = len(palette)
-            palette.append({"block": block, "texture": bm.save_texture(assets, tex, SITE) if tex else None,
+            palette.append({"block": block, "texture": site_tex,
                             "kind": "body", "phase": 1, "track": None, "tint": tint})
         if len(palette) > 250:
             break
@@ -285,6 +338,7 @@ def main():
     langs = load_langs()
     load_glyphs()
     assets = bm.Assets(CORE, [GTNA, GTCEU, AGRO, LIB] + bm.DEFAULT_JARS)
+    OVERLAY_INDEX.extend(ma.texture_index(assets))
     ours = {m["id"] for m in MODS if m["content"]}
     by_type = collections.defaultdict(list)
     produces = collections.defaultdict(list)
@@ -312,27 +366,36 @@ def main():
 
     for m in site["machines"]:
         ns = m["id"].split(":")[0]
-        names = {k: langs[k].get(m["name"], m["id"]) for k in LANGS}
+        names = {k: plain(component(m["display"], langs[k])) if m.get("display") else langs[k].get(m["name"], m["id"])
+                 for k in LANGS}
+        if m["id"] in shapes:
+            common = collections.Counter(b[3] for b in shapes[m["id"]] if b[3] != m["id"]).most_common(1)
+            casing_of[m["id"]] = bm.block_texture(assets, common[0][0]) if common else None
         entry = {"id": m["id"], "kind": "multiblock" if m["multiblock"] else "machine", "mod": ns, "name": names,
-                 "tier": m["tier"], "types": m["recipe_types"], "icon": icon(assets, m["item"]),
+                 "tier": m["tier"], "types": m["recipe_types"], "icon": machine_icon(assets, m, shapes),
                  "tooltip": {k: [component(c, langs[k]) for c in undouble(m["tooltip"])] for k in LANGS}}
         recipes = []
         for t in m["recipe_types"]:
             recipes += by_type.get(t, [])
         entry["recipe_count"] = len(recipes)
-        entry["recipes"] = [compact_recipe(r, langs, assets) for r in recipes[:MAX_RECIPES]]
         if m["id"] in shapes:
             entry["structure"] = structure(assets, m["id"], shapes[m["id"]])
             entry["blocks"] = len(shapes[m["id"]])
+            xs = [b[0] for b in shapes[m["id"]]]; ys = [b[1] for b in shapes[m["id"]]]; zs = [b[2] for b in shapes[m["id"]]]
+            entry["size"] = [max(xs) - min(xs) + 1, max(ys) - min(ys) + 1, max(zs) - min(zs) + 1]
+            parts = collections.Counter(b[3] for b in shapes[m["id"]])
+            entry["parts"] = [{"id": b, "n": n, "name": name_of(langs, b), "icon": block_icon(assets, b) or icon(assets, b) or part_icon(assets, b, m["id"])}
+                              for b, n in parts.most_common()]
+        # Hand-written article (content/<ns>/<path>.<lang>.md): intro, usage, formulas, tables, tips.
+        art = {}
+        for k in LANGS:
+            p = os.path.join(SITE, "content", ns, m["id"].split(":", 1)[1] + f".{k}.md")
+            if os.path.exists(p):
+                art[k] = open(p, encoding="utf-8").read()
+        if art:
+            entry["article"] = art
         if not entry["icon"]:
-            # GT machine items have runtime models: a multiblock shows its most used casing, a machine its tier's hull.
-            if m["id"] in shapes:
-                common = collections.Counter(b[3] for b in shapes[m["id"]]).most_common(1)[0][0]
-                tex = bm.block_texture(assets, common)
-            else:
-                tier = TIERS[min(max(m["tier"], 0), len(TIERS) - 1)]
-                tex = f"gtceu:block/casings/voltage/{tier}/side"
-            entry["icon"] = bm.save_texture(assets, tex, SITE) if tex else None
+            entry["icon"] = icon(assets, m["item"])
         write_entry(entry)
         lists[ns].append({k: entry[k] for k in ("id", "kind", "name", "tier", "icon")})
     machine_ids = {m["id"] for m in site["machines"]}
@@ -340,12 +403,13 @@ def main():
         if it["id"] in machine_ids:
             continue
         ns = it["id"].split(":")[0]
-        names = {k: langs[k].get(it["name"], it["id"]) for k in LANGS}
+        names = {k: plain(component(it["display"], langs[k])) if it.get("display") else langs[k].get(it["name"], it["id"])
+                 for k in LANGS}
         entry = {"id": it["id"], "kind": "block" if it["block"] else "item", "mod": ns, "name": names,
-                 "icon": icon(assets, it["id"]),
+                 "icon": (block_icon(assets, it["id"]) if it["block"] else None) or icon(assets, it["id"]),
                  "tooltip": {k: [component(c, langs[k]) for c in it["tooltip"]] for k in LANGS},
-                 "made_by": [compact_recipe(r, langs, assets) for r in produces.get(it["id"], [])[:MAX_RECIPES]],
-                 "used_in": [compact_recipe(r, langs, assets) for r in uses.get(it["id"], [])[:MAX_RECIPES]]}
+                 "made_by": [compact_recipe(r, langs, assets) for r in produces.get(it["id"], [])[:24]],
+                 "used_in": [compact_recipe(r, langs, assets) for r in uses.get(it["id"], [])[:24]]}
         write_entry(entry)
         lists[ns].append({k: entry[k] for k in ("id", "kind", "name", "icon")})
     mods = []

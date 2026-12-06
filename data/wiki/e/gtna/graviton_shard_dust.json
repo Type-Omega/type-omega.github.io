@@ -1,1 +1,1 @@
-{"id":"gtna:graviton_shard_dust","kind":"item","mod":"gtna","name":{"en":"%s Dust","pt":"%s Dust","zh":"%s粉"},"icon":"textures/gtceu/item/material_sets/dull/dust.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:graviton_shard_dust","kind":"item","mod":"gtna","name":{"en":"Graviton Shard Dust","pt":"Fragmento de Gráviton Dust","zh":"引力子碎片粉"},"icon":"textures/gtceu/item/material_sets/dull/dust.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

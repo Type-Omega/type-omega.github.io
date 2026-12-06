@@ -1,1 +1,1 @@
-{"id":"gtna:magnetarium_nugget","kind":"item","mod":"gtna","name":{"en":"%s Nugget","pt":"%s Nugget","zh":"%s粒"},"icon":"textures/gtceu/item/material_sets/dull/nugget.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:magnetarium_nugget","kind":"item","mod":"gtna","name":{"en":"Magnetarium Nugget","pt":"Magnetário Nugget","zh":"磁星合金粒"},"icon":"textures/gtceu/item/material_sets/dull/nugget.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

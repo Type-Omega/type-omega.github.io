@@ -1,1 +1,1 @@
-{"id":"gtna:gwca_empty_component","kind":"machine","mod":"gtna","name":{"en":"Empty GWCA Component","pt":"Componente GWCA Vazio","zh":"空GWCA组件"},"tier":0,"types":[],"icon":"textures/gtceu/block/casings/voltage/ulv/side.png","tooltip":{"en":[],"pt":[],"zh":[]},"recipe_count":0,"recipes":[]}
+{"id":"gtna:gwca_empty_component","kind":"machine","mod":"gtna","name":{"en":"Empty GWCA Component","pt":"Componente GWCA Vazio","zh":"空GWCA组件"},"tier":0,"types":[],"icon":"textures/icons/gtna/gwca_empty_component.png","tooltip":{"en":[],"pt":[],"zh":[]},"recipe_count":0}

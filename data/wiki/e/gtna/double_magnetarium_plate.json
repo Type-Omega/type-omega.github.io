@@ -1,1 +1,1 @@
-{"id":"gtna:double_magnetarium_plate","kind":"item","mod":"gtna","name":{"en":"Double %s Plate","pt":"Double %s Plate","zh":"双层%s板"},"icon":"textures/gtceu/item/material_sets/dull/plate.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:double_magnetarium_plate","kind":"item","mod":"gtna","name":{"en":"Double Magnetarium Plate","pt":"Double Magnetário Plate","zh":"双层磁星合金板"},"icon":"textures/gtceu/item/material_sets/dull/plate.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

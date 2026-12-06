@@ -1,1 +1,1 @@
-{"id":"gtna:graviton_shard_block","kind":"block","mod":"gtna","name":{"en":"Block of %s","pt":"Block of %s","zh":"%s块"},"icon":"textures/gtceu/block/material_sets/dull/block.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:graviton_shard_block","kind":"block","mod":"gtna","name":{"en":"Block of Graviton Shard","pt":"Block of Fragmento de Gráviton","zh":"引力子碎片块"},"icon":"textures/gtceu/block/material_sets/dull/block.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

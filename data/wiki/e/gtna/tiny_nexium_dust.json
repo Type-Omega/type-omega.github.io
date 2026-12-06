@@ -1,1 +1,1 @@
-{"id":"gtna:tiny_nexium_dust","kind":"item","mod":"gtna","name":{"en":"Tiny Pile of %s Dust","pt":"Tiny Pile of %s Dust","zh":"小撮%s粉"},"icon":"textures/gtceu/item/material_sets/dull/dust.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"gtna:tiny_nexium_dust","kind":"item","mod":"gtna","name":{"en":"Tiny Pile of Nexium Dust","pt":"Tiny Pile of Nexium Dust","zh":"小撮奈克斯金属粉"},"icon":"textures/gtceu/item/material_sets/dull/dust.png","tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

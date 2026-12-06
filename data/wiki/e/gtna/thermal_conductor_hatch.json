@@ -1,1 +1,1 @@
-{"id":"gtna:thermal_conductor_hatch","kind":"machine","mod":"gtna","name":{"en":"Thermal Conductor Hatch","pt":"Hatch Condutor Térmico","zh":"导热剂仓"},"tier":6,"types":[],"icon":"textures/gtceu/block/casings/voltage/luv/side.png","tooltip":{"en":[],"pt":[],"zh":[]},"recipe_count":0,"recipes":[]}
+{"id":"gtna:thermal_conductor_hatch","kind":"machine","mod":"gtna","name":{"en":"Thermal Conductor Hatch","pt":"Hatch Condutor Térmico","zh":"导热剂仓"},"tier":6,"types":[],"icon":"textures/icons/gtna/thermal_conductor_hatch.png","tooltip":{"en":[],"pt":[],"zh":[]},"recipe_count":0}

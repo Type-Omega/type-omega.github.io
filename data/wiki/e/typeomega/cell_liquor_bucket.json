@@ -1,1 +1,1 @@
-{"id":"typeomega:cell_liquor_bucket","kind":"item","mod":"typeomega","name":{"en":"%s Bucket","pt":"%s Bucket","zh":"%s桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}
+{"id":"typeomega:cell_liquor_bucket","kind":"item","mod":"typeomega","name":{"en":"Cell Liquor Bucket","pt":"Licor de Célula Bucket","zh":"电解液桶"},"icon":null,"tooltip":{"en":[],"pt":[],"zh":[]},"made_by":[],"used_in":[]}

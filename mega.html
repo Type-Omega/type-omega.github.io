@@ -39,7 +39,7 @@ const thumb = new URLSearchParams(location.search).has('thumb');
 if (thumb) document.body.classList.add('thumb');
 const list = await (await fetch('data/megas/index.json')).json();
 const m = list.find((x) => x.id === id) || list[0];
-mountViewer(document.getElementById('v'), { id: m.id, build: !thumb, spin: !thumb });
+mountViewer(document.getElementById('v'), { id: m.id, spin: !thumb });
 // Formulas are cut out before Markdown (it would escape them) and put back rendered.
 const md = (text) => {
   const tex = [];
