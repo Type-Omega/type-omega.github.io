@@ -1,8 +1,8 @@
-A **Grande Martelo de Forja a Vapor** é um multibloco grande a vapor do GregTech: Nexus Addon: roda receitas de **Forge Hammer** em lotes, com vapor em vez de EU, para a base da Era do Vapor crescer sem esperar a eletricidade.
+**Grande Martelo de Forja a Vapor** — multibloco grande a vapor do GregTech: Nexus Addon. Roda receitas de **Forge Hammer** em lotes, com vapor em vez de EU, para a base da Era do Vapor crescer sem esperar a eletricidade.
 
 ## Como funciona
 
-Roda toda receita de Forge Hammer até **LV (32 EU/t)**, pagando em vapor a **2 mB por EU** (a taxa do GTCEu). As receitas levam **50 %** do tempo listado, e ela faz até **64** de uma vez.
+Roda toda receita de Forge Hammer até **LV (32 EU/t)**, pagando em vapor a **2 mB por EU** (a taxa do GTCEu). As receitas levam **50 %** do tempo listado, até **64** de uma vez.
 
 ## Paralelo
 
@@ -10,7 +10,7 @@ O controlador começa com **32** paralelos. O botão **[+]** dobra o ajuste e o 
 
 ## Alta pressão
 
-Construída toda em carcaças de aço, ela roda em **alta pressão**: duas vezes mais rápida, pelo dobro do vapor.
+Com a estrutura toda em carcaças de aço, o multibloco roda em **alta pressão**: duas vezes mais rápido, pelo dobro do vapor.
 
 ## Escotilhas
 

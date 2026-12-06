@@ -44,14 +44,14 @@ T = {
                                    "Raise the parallel only as far as your steam supply keeps up; halving it is free."],
     },
     "pt": {
-        "lead": "A **{name}** é um multibloco grande a vapor do GregTech: Nexus Addon: roda receitas de **{type}** em lotes, "
+        "lead": "**{name}** — multibloco grande a vapor do GregTech: Nexus Addon. Roda receitas de **{type}** em lotes, "
                 "com vapor em vez de EU, para a base da Era do Vapor crescer sem esperar a eletricidade.",
         "how_h": "Como funciona", "how": "Roda toda receita de {type} até **LV (32 EU/t)**, pagando em vapor a **2 mB por EU** "
-        "(a taxa do GTCEu). As receitas levam **{pct} %** do tempo listado, e ela faz até **{par}** de uma vez.",
+        "(a taxa do GTCEu). As receitas levam **{pct} %** do tempo listado, até **{par}** de uma vez.",
         "par_h": "Paralelo", "par": "O controlador começa com **{d}** paralelos. O botão **[+]** dobra o ajuste e o **[−]** corta "
         "pela metade, até **{m}**. Cada paralelo gasta o próprio vapor, então 32× uma receita de 2 EU/t puxa "
         "2 × 32 × 2 = 128 mB de vapor por tick.",
-        "hp_h": "Alta pressão", "hp": "Construída toda em carcaças de aço, ela roda em **alta pressão**: duas vezes mais rápida, pelo dobro do vapor.",
+        "hp_h": "Alta pressão", "hp": "Com a estrutura toda em carcaças de aço, o multibloco roda em **alta pressão**: duas vezes mais rápido, pelo dobro do vapor.",
         "io_h": "Escotilhas", "io": "Pede **exatamente uma Escotilha de Entrada de Vapor**, com fio ou sem fio, além dos barramentos e "
         "escotilhas de item e fluido da receita.",
         "data_h": "Resumo", "data_cols": ["", ""],
