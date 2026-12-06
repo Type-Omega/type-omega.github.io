@@ -18,27 +18,33 @@
   <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
 </header>
 <section class="entrypage">
-  <p class="crumb"><a href="wiki.html" data-i18n="nav.wiki">Wiki</a> / <a id="modlink"></a> / <span id="kind"></span></p>
-  <h1 id="name" class="etitle"></h1>
-  <div class="eggrid">
-    <article class="earticle">
-      <div id="intro" class="md"></div>
-      <div id="article-lead" class="md"></div>
-      <div id="sec-structure" hidden>
-        <h2 data-t="structure"></h2>
-        <a class="render" id="renderlink" target="_blank"><img id="render" alt=""></a>
-      </div>
-      <div id="article" class="md"></div>
-      <div id="sec-mech" hidden><h2 data-t="mechanics"></h2><div class="mc-tooltip" id="tooltip"></div></div>
-      <div id="recipes"></div>
-    </article>
-    <aside class="infobox">
-      <div class="ibtitle" id="ibname"></div>
-      <div class="ibimg"><img id="icon" alt=""></div>
-      <table id="facts"></table>
-    </aside>
+  <p class="crumb"><a href="wiki.html" data-i18n="nav.wiki">Wiki</a> / <a id="modlink"></a> / <a id="kindlink"></a> / <span id="crumbname"></span></p>
+  <div class="ehero">
+    <div class="ehtext">
+      <span class="ekind" id="kind"></span>
+      <h1 id="name" class="etitle"></h1>
+      <p class="esub" id="sub"></p>
+      <div class="etiers" id="etiers"></div>
+    </div>
+    <a class="ehpic" id="heropic"><img id="icon" alt=""></a>
   </div>
+  <nav class="anchors" id="anchors"></nav>
+  <article class="earticle">
+    <section id="s-intro" class="md"></section>
+    <section id="s-params" hidden><h2 data-t="params"></h2><table class="ptable" id="params"></table></section>
+    <section id="s-guide" class="md"></section>
+    <section id="s-tooltip" hidden><h2 data-t="tooltip"></h2>
+      <div class="ttswitch"><button data-mode="short" class="on" data-t="ttshort"></button><button data-mode="full" data-t="ttfull"></button></div>
+      <div class="mc-tooltip" id="tooltip"></div></section>
+    <section id="s-tiers" hidden><h2 data-t="tiers"></h2><div id="tiers"></div></section>
+    <section id="s-craft" hidden><h2 data-t="craft"></h2><div id="craft"></div></section>
+    <section id="s-uses" hidden><h2 data-t="used"></h2><div class="recipes" id="uses"></div></section>
+    <section id="s-data"><h2 data-t="data"></h2><dl class="edata" id="data"></dl></section>
+    <section id="s-structure" hidden><h2 data-t="structure"></h2>
+      <a class="render" id="renderlink"><img id="render" alt=""></a><p class="caption" data-t="renderNote"></p></section>
+  </article>
 </section>
+<div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 <footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Generated from the game's own data.</footer>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -49,66 +55,132 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const TIER = ['ULV','LV','MV','HV','EV','IV','LuV','ZPM','UV','UHV','UEV','UIV','UXV','OpV','MAX'];
 const TIERC = ['#c8c8c8','#dcdcdc','#ff6400','#ffff1e','#808080','#f0f0f5','#e99797','#7ec3c4','#7ebd57','#4e1a7e','#a32f2f','#2d8f2d','#d8b81f','#2659d8','#cc3333'];
 const VOLT = [8,32,128,512,2048,8192,32768,131072,524288,2097152,8388608,33554432,134217728,536870912,2147483648];
-const MOD = { typeomega: 'TypeOmega Core', gtna: 'GregTech: Nexus Addon', agronomica: 'Agronomica' };
-const T = { en: { structure: 'Structure', block: 'Block', count: 'Count', mechanics: 'Mechanics', made: 'Made by', used: 'Used in', multiblock: 'Multiblock', machine: 'Machine', item: 'Item',
-    source: 'Source', type: 'Machine type', tier: 'Tier', size: 'Size', blocks: 'Blocks', id: 'ID', recipes: 'Recipes', recipesNote: 'recipes — see them in game (EMI/JEI)' },
-  pt: { structure: 'Estrutura', block: 'Bloco', count: 'Quantidade', mechanics: 'Mecânicas', made: 'Feito em', used: 'Usado em', multiblock: 'Multibloco', machine: 'Máquina', item: 'Item',
-    source: 'Origem', type: 'Tipo de máquina', tier: 'Tier', size: 'Tamanho', blocks: 'Blocos', id: 'ID', recipes: 'Receitas', recipesNote: 'receitas — veja no jogo (EMI/JEI)' },
-  zh: { structure: '结构', block: '方块', count: '数量', mechanics: '机制', made: '制作方式', used: '用途', multiblock: '多方块', machine: '机器', item: '物品',
-    source: '来源', type: '机器类型', tier: '等级', size: '尺寸', blocks: '方块数', id: 'ID', recipes: '配方', recipesNote: '个配方——请在游戏中（EMI/JEI）查看' } };
-T.en.block_ = T.en.block; T.pt.block_ = T.pt.block; T.zh.block_ = T.zh.block;
-const id = new URLSearchParams(location.search).get('id') || 'gtna:large_chemical_reactor';
-const [ns, path] = id.split(':');
-const e = await (await fetch(`data/wiki/e/${ns}/${path}.json`)).json();
-const tierOf = (eut) => { let t = 0; while (t < 14 && VOLT[t] < eut) t++; return TIER[t]; };
+const MOD = { typeomega: 'TypeOmega Core', gtna: 'GregTech: Nexus Addon' };
+const T = {
+  en: { structure: 'Structure preview', mechanics: 'Mechanics', made: 'Made by', used: 'Used in', multiblock: 'Multiblock', machine: 'Machine', part: 'Hatch / bus', ae2: 'AE2', item: 'Item', block: 'Block',
+    intro: 'Intro', params: 'Parameters', guide: 'Guide', tooltip: 'Tooltip', tiers: 'Tiers', craft: 'Crafting', data: 'Data', ttshort: 'Default', ttfull: 'Shift (full)',
+    source: 'Mod', type: 'Recipe types', tier: 'Tier', size: 'Structure size', blocks: 'Blocks', id: 'Registry name', recipes: 'Recipes', recipesNote: 'see them in game (EMI/JEI)',
+    voltage: 'Voltage', kindL: 'Category', variants: 'Versions', organTier: 'Tier', duration: 'Duration', eut: 'Energy', total: 'Total', copy: 'Copy materials', copied: 'Copied',
+    renderNote: 'Rendered by the game itself (Omega-QA bench); click to enlarge.' },
+  pt: { structure: 'Vista da estrutura', mechanics: 'Mecânicas', made: 'Feito em', used: 'Usado em', multiblock: 'Multibloco', machine: 'Máquina', part: 'Hatch / barramento', ae2: 'AE2', item: 'Item', block: 'Bloco',
+    intro: 'Introdução', params: 'Parâmetros', guide: 'Guia', tooltip: 'Tooltip', tiers: 'Tiers', craft: 'Fabricação', data: 'Dados', ttshort: 'Padrão', ttfull: 'Shift (completa)',
+    source: 'Mod', type: 'Tipos de receita', tier: 'Tier', size: 'Tamanho da estrutura', blocks: 'Blocos', id: 'Nome de registro', recipes: 'Receitas', recipesNote: 'veja no jogo (EMI/JEI)',
+    voltage: 'Voltagem', kindL: 'Categoria', variants: 'Versões', organTier: 'Tier', duration: 'Duração', eut: 'Energia', total: 'Total', copy: 'Copiar materiais', copied: 'Copiado',
+    renderNote: 'Desenhada pelo próprio jogo (bancada do Omega-QA); clique para ampliar.' },
+  zh: { structure: '结构预览', mechanics: '机制', made: '制作方式', used: '用途', multiblock: '多方块', machine: '机器', part: '仓室 / 总线', ae2: 'AE2', item: '物品', block: '方块',
+    intro: '简介', params: '参数', guide: '指南', tooltip: '提示信息', tiers: '等级', craft: '合成', data: '数据', ttshort: '默认', ttfull: 'Shift（完整）',
+    source: '模组', type: '配方类型', tier: '等级', size: '结构尺寸', blocks: '方块数', id: '注册名', recipes: '配方', recipesNote: '请在游戏中（EMI/JEI）查看',
+    voltage: '电压', kindL: '类别', variants: '版本', organTier: '等级', duration: '耗时', eut: '能量', total: '总计', copy: '复制材料', copied: '已复制',
+    renderNote: '由游戏本身渲染（Omega-QA 测试台）；点击放大。' } };
+let id = new URLSearchParams(location.search).get('id') || 'gtna:large_chemical_reactor';
+const load = async (x) => { const [n, p] = x.split(':'); return (await fetch(`data/wiki/e/${n}/${p}.json`)).json(); };
+let e = await load(id), anchor = null;
+if (e.redirect) { anchor = e.anchor; id = e.redirect; e = await load(id); history.replaceState(null, '', `?id=${encodeURIComponent(id)}#${anchor.replace(':', '-')}`); }
+const tierOf = (eut) => { let t = 0; while (t < 14 && VOLT[t] < eut) t++; return t; };
+const tchip = (t, label) => `<span class="tchip" style="--tc:${TIERC[Math.min(t, 14)]}">${label ?? TIER[Math.min(t, 14)]}</span>`;
 const md = (text) => { const tex = []; const cut = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => { tex.push(x); return `@@TEX${tex.length - 1}@@`; });
   return marked.parse(cut).replace(/@@TEX(\d+)@@/g, (_, i) => katex.renderToString(tex[+i], { displayMode: true, throwOnError: false })); };
-const slot = (x, l) => `<span class="slot" title="${esc(x.name?.[l] || x.id)}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : `<i class="${x.cap === 'fluid' ? 'fluid' : ''}"></i>`}
-  <b>${x.cap === 'fluid' ? (x.n >= 1000 ? (x.n / 1000).toLocaleString() + 'B' : x.n + 'mB') : (x.n > 1 ? x.n : '')}</b>${x.chance < 10000 ? `<em>${x.chance / 100}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`;
-const recipe = (r, l) => `<div class="recipe"><div class="rtype">${esc(r.type.split(':')[1].replace(/_/g, ' '))}</div>
+const amount = (x) => x.cap === 'fluid' ? (x.n >= 1000 ? (x.n / 1000).toLocaleString() + ' B' : x.n + ' mB') : (x.n > 1 ? x.n : '');
+const link = (x, inner) => /^(typeomega|gtna):/.test(x.id) ? `<a href="entry.html?id=${encodeURIComponent(x.id)}">${inner}</a>` : inner;
+const slot = (x, l) => link(x, `<span class="slot" title="${esc(x.name?.[l] || x.id)}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : `<i class="${x.cap === 'fluid' ? 'fluid' : ''}"></i>`}
+  <b>${amount(x)}</b>${x.chance < 10000 ? `<em>${x.chance / 100}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`);
+const rtype = (r) => r.type.split(':')[1].replace(/_/g, ' ');
+const recipe = (r, l) => `<div class="recipe"><div class="rtype">${esc(rtype(r))}</div>
   <div class="rio"><div>${r.in.map((x) => slot(x, l)).join('')}</div><span class="arrow">➜</span><div>${r.out.map((x) => slot(x, l)).join('')}</div></div>
-  <div class="rstats">${r.t ? (r.t / 20).toLocaleString() + ' s' : ''}${r.eut ? ` · ${r.eut.toLocaleString()} EU/t · ${tierOf(r.eut)}` : ''}</div></div>`;
+  <div class="rstats">${r.t ? (r.t / 20).toLocaleString() + ' s' : ''}${r.eut ? ` · ${r.eut.toLocaleString()} EU/t · ${TIER[tierOf(r.eut)]}` : ''}</div></div>`;
+// Crafting after miaokatze: ingredient tiles, output, stat cells and a copyable material list.
+const craft = (r, l, t) => `<div class="craft"><div class="cmain"><div class="rtype">${esc(rtype(r))}</div>
+  <div class="ctiles">${r.in.map((x) => `<div class="ctile">${slot(x, l)}<span>${esc(x.name?.[l] || x.id)}</span></div>`).join('')}</div>
+  <div class="cout">➜ ${r.out.map((x) => `<div class="ctile">${slot(x, l)}<span>${esc(x.name?.[l] || x.id)}</span></div>`).join('')}</div></div>
+  <div class="cside"><div><small>${t.duration}</small><b>${r.t ? (r.t / 20).toLocaleString() + ' s' : '—'}</b></div>
+  <div><small>${t.eut}</small><b>${r.eut ? r.eut.toLocaleString() + ' EU/t' : '—'}</b></div>
+  <div><small>${t.total}</small><b>${r.eut && r.t ? (r.eut * r.t).toLocaleString() + ' EU' : '—'}</b></div>
+  <button class="btn copy" data-copy="${esc(r.in.map((x) => `${x.name?.[l] || x.id} × ${x.cap === 'fluid' ? amount(x) : x.n}`).join('\n'))}">${t.copy}</button></div></div>`;
+function lightbox(src) { const lb = document.getElementById('lightbox'); lb.querySelector('img').src = src; lb.hidden = false; }
+document.getElementById('lightbox').onclick = (ev) => { if (ev.target.tagName !== 'IMG') ev.currentTarget.hidden = true; };
+addEventListener('keydown', (ev) => { if (ev.key === 'Escape') document.getElementById('lightbox').hidden = true; });
+let ttMode = 'short';
+function variants(l, t) {
+  const v = e.variants || [];
+  const groups = new Map();
+  for (const x of v) { if (!groups.has(x.tier)) groups.set(x.tier, []); groups.get(x.tier).push(x); }
+  let out = '';
+  for (const [tier, xs] of groups) {
+    const quality = ((xs[0].name[l] || xs[0].name.en).match(/\(([^)]+)\)\s*$/) || [])[1];
+    const label = e.sections === 'tier' ? `${t.organTier} ${tier}${quality ? ' · ' + quality : ''}` : TIER[Math.min(tier, 14)];
+    out += `<div class="vtier"><h3>${tchip(e.sections === 'tier' ? Math.min(tier * 3, 14) : tier, label)}${e.sections !== 'tier' ? ` <small>${VOLT[Math.min(tier, 14)].toLocaleString()} V</small>` : ''}</h3><div class="vcards ${e.sections === 'tier' ? 'organs' : xs.length > 4 ? 'dense' : ''}">`;
+    for (const x of xs) {
+      const tt = x.tooltip?.[l] || [];
+      out += `<details class="vcard" id="${esc(x.id.replace(':', '-'))}" ${xs.length <= 4 || e.sections === 'tier' ? 'open' : ''}><summary>${x.icon ? `<img src="${esc(x.icon)}" alt="">` : ''}<b>${esc(x.name[l] || x.name.en)}</b></summary>
+        ${tt.length ? `<div class="mc-tooltip">${tt.map((y) => `<div>${y || '&nbsp;'}</div>`).join('')}</div>` : ''}
+        ${x.made_by?.length ? `<div class="recipes">${x.made_by.slice(0, 1).map((r) => recipe(r, l)).join('')}</div>` : ''}</details>`;
+    }
+    out += '</div></div>';
+  }
+  return out;
+}
 function draw() {
-  const l = lang(), t = T[l], name = e.name[l] || e.name.en;
+  const l = lang(), t = T[l], name = e.name[l] || e.name.en, cat = e.category || e.kind;
   document.querySelectorAll('[data-t]').forEach((x) => x.textContent = t[x.dataset.t]);
   document.title = `${name} — Type Omega Wiki`;
   document.getElementById('name').textContent = name;
-  document.getElementById('ibname').textContent = name;
+  document.getElementById('crumbname').textContent = name;
+  document.getElementById('kind').textContent = `${MOD[e.mod] || e.mod} · ${t[cat] || cat}`;
+  document.getElementById('sub').textContent = l === 'en' ? e.id : `${e.name.en} · ${e.id}`;
+  const tiers = e.tiers || (e.kind === 'machine' && e.tier > 0 ? [e.tier] : []);
+  document.getElementById('etiers').innerHTML = e.sections === 'tier' ? '' : tiers.map((x) => tchip(x)).join('');
   const icon = document.getElementById('icon'); if (e.icon) icon.src = e.icon; else icon.hidden = true;
+  document.getElementById('heropic').onclick = () => e.icon && lightbox(e.render || e.icon);
   const ml = document.getElementById('modlink'); ml.textContent = MOD[e.mod] || e.mod; ml.href = `wiki.html?mod=${e.mod}`;
-  document.getElementById('kind').textContent = t[e.kind] || e.kind;
-  const rows = [[t.source, `<a href="wiki.html?mod=${e.mod}">${esc(MOD[e.mod] || e.mod)}</a>`]];
+  const kl = document.getElementById('kindlink'); kl.textContent = t[cat] || cat; kl.href = `wiki.html?mod=${e.mod}&kind=${cat}`;
+  // Article: the lead is the intro, the rest is the guide.
+  const art = e.article?.[l] || e.article?.en || '';
+  const cut = art.search(/^## /m);
+  document.getElementById('s-intro').innerHTML = md(cut > 0 ? art.slice(0, cut) : art);
+  document.getElementById('s-guide').innerHTML = cut > 0 ? md(art.slice(cut)) : '';
+  // Parameters.
   const types = (e.types || []).filter((x) => !x.endsWith(':dummy'));
-  if (types.length) rows.push([t.type, types.map((x) => esc(x.split(':')[1].replace(/_/g, ' '))).join('<br>')]);
-  if (e.kind === 'machine' || e.tier > 0) rows.push([t.tier, `<b style="color:${TIERC[Math.min(e.tier, 14)]}">${TIER[Math.min(e.tier, 14)]}</b>`]);
-  if (e.size) rows.push([t.size, e.size.join(' × ')]);
-  if (e.blocks) rows.push([t.blocks, e.blocks.toLocaleString()]);
-  if (e.recipe_count) rows.push([t.recipes, `${e.recipe_count.toLocaleString()} ${t.recipesNote}`]);
-  rows.push([t.id, `<code>${esc(e.id)}</code>`]);
-  document.getElementById('facts').innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+  const rows = [];
+  if (tiers.length && e.sections !== 'tier') rows.push([t.tier, tiers.map((x) => tchip(x)).join(' ')]);
+  if (tiers.length === 1 && e.kind === 'machine') rows.push([t.voltage, `${VOLT[Math.min(tiers[0], 14)].toLocaleString()} V`]);
+  if (types.length) rows.push([t.type, types.map((x) => esc(rtype({ type: x }))).join(', ')]);
+  if (e.recipe_count) rows.push([t.recipes, `<b>${e.recipe_count.toLocaleString()}</b> — ${t.recipesNote}`]);
+  if (e.variants) rows.push([t.variants, e.variants.length]);
+  if (e.size) rows.push([t.size, `${e.size.join(' × ')} · ${(e.blocks || 0).toLocaleString()} ${t.blocks.toLowerCase()}`]);
+  document.getElementById('s-params').hidden = !rows.length;
+  document.getElementById('params').innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+  // Tooltip: default view shows the first lines, Shift the whole text.
   const tt = e.tooltip?.[l] || [];
-  // Intro: the tooltip's first lines (machine type and purpose) unless an article exists.
-  const art = e.article?.[l] || e.article?.en;
-  document.getElementById('intro').innerHTML = art ? '' : tt.slice(0, 2).map((x) => `<p>${x}</p>`).join('');
-  // The article's lead (before its first heading) sits above the structure; the rest follows it.
-  const cut = art ? art.search(/^## /m) : -1;
-  document.getElementById('article-lead').innerHTML = art ? md(cut > 0 ? art.slice(0, cut) : art) : '';
-  document.getElementById('article').innerHTML = art && cut > 0 ? md(art.slice(cut)) : '';
-  document.getElementById('sec-mech').hidden = !tt.length;
-  document.getElementById('tooltip').innerHTML = `<div class="tname">${esc(name)}</div>` + tt.map((x) => `<div>${x || '&nbsp;'}</div>`).join('');
+  document.getElementById('s-tooltip').hidden = !tt.length;
+  const shown = ttMode === 'short' && tt.length > 6 ? tt.slice(0, 5).concat(['<span class="dim">Shift…</span>']) : tt;
+  document.getElementById('tooltip').innerHTML = `<div class="tname">${esc(name)}</div>` + shown.map((x) => `<div>${x || '&nbsp;'}</div>`).join('') + `<div class="tmod">${esc(MOD[e.mod] || e.mod)}</div>`;
+  document.querySelectorAll('.ttswitch button').forEach((b) => { b.classList.toggle('on', b.dataset.mode === ttMode); b.onclick = () => { ttMode = b.dataset.mode; draw(); }; });
+  document.getElementById('s-tiers').hidden = !e.variants;
+  if (e.variants) document.getElementById('tiers').innerHTML = variants(l, t);
+  const made = e.made_by || [];
+  document.getElementById('s-craft').hidden = !made.length;
+  document.getElementById('craft').innerHTML = made.map((r) => craft(r, l, t)).join('');
+  document.querySelectorAll('.copy').forEach((b) => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy); b.textContent = t.copied; });
+  document.getElementById('s-uses').hidden = !e.used_in?.length;
+  document.getElementById('uses').innerHTML = (e.used_in || []).map((r) => recipe(r, l)).join('');
+  const data = [[t.source, `<a href="wiki.html?mod=${e.mod}">${esc(MOD[e.mod] || e.mod)}</a>`], [t.kindL, `<span class="tchip" style="--tc:var(--gold)">${t[cat] || cat}</span>`],
+    [t.id, `<code>${esc(e.id)}</code>`]];
+  if (e.size) data.push([t.size, e.size.join(' × ')]);
+  document.getElementById('data').innerHTML = data.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   if (e.render) {
-    document.getElementById('sec-structure').hidden = false;
+    document.getElementById('s-structure').hidden = false;
     document.getElementById('render').src = e.render;
     document.getElementById('render').alt = name;
-    document.getElementById('renderlink').href = e.render;
+    document.getElementById('renderlink').onclick = () => lightbox(e.render);
   }
-  let rec = '';
-  if (e.made_by?.length) rec += `<h2>${t.made}</h2><div class="recipes">${e.made_by.map((r) => recipe(r, l)).join('')}</div>`;
-  if (e.used_in?.length) rec += `<h2>${t.used}</h2><div class="recipes">${e.used_in.map((r) => recipe(r, l)).join('')}</div>`;
-  document.getElementById('recipes').innerHTML = rec;
+  // Anchor bar: the sections this entry has.
+  const secs = [['s-intro', 'intro'], ['s-params', 'params'], ['s-guide', 'guide'], ['s-tooltip', 'tooltip'], ['s-tiers', 'tiers'], ['s-craft', 'craft'], ['s-uses', 'used'], ['s-data', 'data'], ['s-structure', 'structure']];
+  document.getElementById('anchors').innerHTML = secs.filter(([s]) => { const x = document.getElementById(s); return !x.hidden && x.innerHTML.trim(); })
+    .map(([s, k]) => `<a href="#${s}">${t[k]}</a>`).join('');
 }
 draw();
 onLang(draw);
+if (anchor) setTimeout(() => { const x = document.getElementById(anchor.replace(':', '-')); if (x) { x.open = true; x.scrollIntoView({ block: 'center' }); x.classList.add('flash'); } }, 50);
 </script>
 </body>
 </html>

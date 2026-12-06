@@ -135,3 +135,62 @@ body.thumb .detail{display:block;padding:0}body.thumb .stage.big{position:fixed;
 .scio{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;margin-top:10px;font-size:13px}.scio small{color:var(--dim)}
 .chip{display:inline-flex;gap:6px;align-items:center}.chip img{width:22px;height:22px;image-rendering:pixelated}
 @media(max-width:800px){.guidepage{grid-template-columns:1fr}.chapters{position:static}}
+/* Wiki hub after miaokatze's mod index: chip rows, search, card grid, pages (D-482, 2026-12-06). */
+.wikihub{padding:24px max(4vw,16px);max-width:1400px;margin:auto}
+.wh-hero h1{font:700 38px/1.1 "Chakra Petch";margin:0 0 4px}.wh-hero .lead{margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.chips button small{opacity:.7}.chips button.on{color:#1a1204;background:var(--gold);border-color:var(--gold)}
+.chips.tiers button{border-color:color-mix(in srgb,var(--tc,#555) 55%,var(--line));color:var(--tc,var(--dim));font-weight:600}
+.chips.tiers button.on{background:var(--tc,var(--gold));color:#0b0d12}
+.wikihub .search{margin:12px 0}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.wcard{display:flex;gap:12px;align-items:center;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;transition:border-color .15s,transform .15s}
+.wcard:hover{border-color:var(--gold);transform:translateY(-1px)}
+.wpic{width:64px;height:64px;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1c2740,#0a0d13);border-radius:10px}
+.wpic img{width:48px;height:48px;image-rendering:pixelated}.wpic i{width:40px;height:40px;background:#1a2130;border-radius:6px}
+.wmeta{display:flex;flex-direction:column;min-width:0}.wmeta h3{margin:2px 0;font:600 15px "Chakra Petch";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wmeta .kick{color:var(--dim);font-size:11px;letter-spacing:.03em}.wmeta .rid{color:#6c7890;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin:20px 0}.pager button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.pager button[disabled]{opacity:.35;cursor:default}.pager span{color:var(--dim)}
+/* Entry page after miaokatze: hero, anchor bar, parameters, tooltip switch, tiers, crafting, data, structure. */
+.entrypage{max-width:1180px}
+.ehero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center;margin:10px 0 6px}
+.ekind{font:600 12px "Chakra Petch";letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.ehero .etitle{border:0;margin:4px 0 2px;padding:0;font-size:40px}.esub{color:var(--dim);margin:0 0 8px;font-size:14px}
+.ehpic{display:grid;place-items:center;height:200px;background:radial-gradient(circle at 50% 40%,#1c2740,#0a0d13);border:1px solid var(--line);border-radius:14px;cursor:zoom-in}
+.ehpic img{width:140px;height:140px;image-rendering:pixelated}
+.etiers{display:flex;gap:6px;flex-wrap:wrap}
+.tchip{display:inline-block;font:700 12px "Chakra Petch";letter-spacing:.04em;color:var(--tc);border:1px solid color-mix(in srgb,var(--tc) 50%,transparent);background:color-mix(in srgb,var(--tc) 12%,transparent);border-radius:6px;padding:2px 8px}
+.anchors{position:sticky;top:60px;z-index:5;display:flex;gap:4px;flex-wrap:wrap;padding:8px 0;margin-bottom:8px;background:rgba(13,16,22,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.anchors a{color:var(--dim);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid transparent}
+.anchors a:hover{color:var(--ink);border-color:var(--line)}
+.earticle section{scroll-margin-top:120px}
+.earticle h2{font:600 24px "Chakra Petch";margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.ptable{border-collapse:collapse;width:100%;max-width:760px;font-size:14px}.ptable th{text-align:left;color:var(--dim);font-weight:600;width:34%;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.ttswitch{display:flex;gap:6px;margin-bottom:10px}.ttswitch button{background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px}
+.ttswitch button.on{background:var(--gold);color:#1a1204;border-color:var(--gold)}
+.mc-tooltip .tmod{color:#5555FF;font-style:italic;margin-top:4px}.mc-tooltip .dim{color:#777}
+.vtier{margin:16px 0}.vtier h3{display:flex;gap:10px;align-items:center;margin:0 0 8px}.vtier h3 small{color:var(--dim);font:400 13px "Inter"}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}.vcards.dense{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;align-self:start}
+.vcard summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none}.vcard summary::-webkit-details-marker{display:none}
+.vcard summary img{width:32px;height:32px;image-rendering:pixelated}.vcard[open] summary{margin-bottom:8px}
+.vcard .mc-tooltip{font-size:13px;margin-bottom:8px}.vcard.flash{border-color:var(--gold);box-shadow:0 0 0 2px #f2b54455}
+.craft{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.ctiles,.cout{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cout{margin-top:10px;color:var(--dim)}
+.ctile{display:flex;flex-direction:column;align-items:center;gap:3px;width:84px;text-align:center}.ctile span{font-size:11px;color:var(--dim);line-height:1.2}
+.ctile a{text-decoration:none}
+.cside{display:grid;gap:6px;align-content:start}.cside div{background:#0f141d;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.cside small{display:block;color:var(--dim);font-size:11px}.cside b{font:600 15px "Chakra Petch"}.cside .btn{justify-content:center;cursor:pointer;color:var(--ink)}
+.edata{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0;max-width:760px;font-size:14px}.edata dt{color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line)}
+.edata dd{margin:0;padding:8px 10px;border-bottom:1px solid var(--line)}.edata code{font-size:12px}
+.render{cursor:zoom-in}.caption{color:var(--dim);font-size:12px;text-align:center}
+.lightbox{position:fixed;inset:0;z-index:50;background:#000d;display:grid;place-items:center}.lightbox[hidden]{display:none}
+.lightbox img{max-width:94vw;max-height:92vh;object-fit:contain;image-rendering:auto}.lightbox button{position:absolute;right:20px;top:14px;font-size:32px;background:none;border:0;color:#fff;cursor:pointer}
+@media(max-width:800px){.ehero{grid-template-columns:1fr}.craft{grid-template-columns:1fr}.edata{grid-template-columns:1fr}}
+.vcards.dense .vcard[open]{grid-column:1/-1}
+.vcard .recipes{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.vcards.organs{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.vcards.organs .recipe{padding:6px}.vcards.organs .slot{width:34px;height:34px}.vcards.organs .slot img{width:26px;height:26px}

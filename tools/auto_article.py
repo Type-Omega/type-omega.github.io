@@ -123,3 +123,18 @@ def write(entry, lang, langs, recipes, family, type_name):
         x, y, z = entry["size"]
         out += ["", w["struct"].format(x=x, y=y, z=z, b=num(entry.get("blocks", 0), lang))]
     return "\n".join(out) + "\n"
+
+
+FAM_LEAD = {"en": "It comes in **{n}** versions, from **{t0}** to **{t1}**; each tier is described below.",
+            "pt": "Existe em **{n}** versões, de **{t0}** a **{t1}**; cada tier está descrito abaixo.",
+            "zh": "共有 **{n}** 个版本，从 **{t0}** 到 **{t1}**；各等级见下文。"}
+
+
+def write_family(entry, lang, langs, recipes, type_name):
+    """Article of a page that groups the tiers of one machine or hatch."""
+    v = entry["variants"]
+    lead = dict(entry, tier=0, tooltip=v[0].get("tooltip", {}))
+    text = write(lead, lang, langs, recipes, None, type_name)
+    t0, t1 = TIERS[min(v[0]["tier"], 14)], TIERS[min(v[-1]["tier"], 14)]
+    first, _, rest = text.partition("\n")
+    return first + " " + FAM_LEAD[lang].format(n=len(v), t0=t0, t1=t1) + "\n" + rest

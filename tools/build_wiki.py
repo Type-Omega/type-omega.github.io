@@ -358,6 +358,33 @@ def structure(assets, mid, blocks):
     return f"data/structures/{ns}/{path}"
 
 
+FAMILY_TIER = re.compile(r"^(" + "|".join(TIERS) + r")_|_(" + "|".join(TIERS) + r")$")
+AE2 = re.compile(r"(^|_)me(_|$)|^t\d_(me|crafting)_storage_core|cell_component|pattern_buffer|crafting_cpu|"
+                 r"quantum_network_terminal")
+ORGAN = re.compile(r"^organ_(\w+)_tier_(\d+)$")
+
+
+def family_of(mid):
+    """Tiered single blocks and hatches share one page: lv_x..uv_x, x_lv..x_uv, x_<n>a_<tier>."""
+    ns, path = mid.split(":", 1)
+    key = re.sub(r"_\d+a(?=_|$)", "", FAMILY_TIER.sub("", path))
+    return f"{ns}:{key}" if key != path else None
+
+
+def category(mid, kind):
+    path = mid.split(":", 1)[1]
+    if AE2.search(path):
+        return "ae2"
+    if kind in ("machine", "multiblock") and re.search(r"hatch|_bus(_|$)", path):
+        return "part"
+    return kind
+
+
+def is_material(it):
+    """GT material items (ingots, dusts, ores, fluids of a material...) name a material in their hover name."""
+    return "material." in json.dumps(it.get("display") or {})
+
+
 def compact_recipe(r, langs, assets):
     def side(lst):
         out = []
@@ -419,6 +446,64 @@ def main():
         ns_, path_ = t.split(":", 1)
         return re.sub(r"§.", "", langs[lang].get(f"{ns_}.{path_}", path_.replace("_", " ").title()))
 
+    members = collections.Counter(family_of(m["id"]) for m in site["machines"] if family_of(m["id"]))
+    grouped = collections.defaultdict(list)
+
+    def listing(e):
+        out = {k: e[k] for k in ("id", "kind", "name", "icon") if k in e}
+        out["cat"] = e.get("category", e["kind"])
+        if e.get("tiers"):
+            out["tiers"] = e["tiers"]
+        elif e["kind"] in ("machine", "multiblock") and e.get("tier") is not None:
+            out["tiers"] = [e["tier"]]
+        return out
+
+    def recipes_of(types):
+        out = []
+        for t in types:
+            out += by_type.get(t, [])
+        return out
+
+    def stub(mid, target):
+        ns_, path_ = mid.split(":", 1)
+        d = os.path.join(SITE, "data/wiki/e", ns_)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, path_ + ".json"), "w") as f:
+            json.dump({"redirect": target, "anchor": mid}, f)
+
+    def write_family(fam, entries, families, type_name, recipes_of):
+        ns_, key = fam.split(":", 1)
+        first = entries[-1]
+        tiers = sorted({x["tier"] for x in entries})
+        # The family's name: a member's name without its tier and amperage words.
+        tierw = "|".join(t.upper() for t in TIERS) + "|LuV|OpV|ZPM"
+        names = {}
+        for k in LANGS:
+            n = entries[0]["name"].get(k) or key
+            n = re.sub(rf"(?<![A-Za-z])({tierw})(?![A-Za-z])|(?<![\w.])[\d,.]+\s?A(?![A-Za-z])", "", n)
+            # GTCEu's tier adjectives (Basic, Advanced II, Elite...) in each language.
+            n = re.sub(r"\b(Basic|Advanced|Elite|Ultimate|Epic|Legendary|Lunatic|Básic[oa]|Avançad[oa]|Primitiv[oa])\b"
+                       r"(\s+(II|III|IV|V))?\b|^(基础|进阶|精英|终极|史诗|传奇|原始)|\s(II|III|IV|V)$", "", n)
+            names[k] = re.sub(r"\(\s*\)|\[\s*\]|\s{2,}", " ", n).strip(" -·") or key
+        entry = {"id": fam, "kind": first["kind"], "category": first["category"], "mod": ns_, "name": names,
+                 "tier": tiers[0], "tiers": tiers, "types": first.get("types", []), "icon": first["icon"],
+                 "recipe_count": first.get("recipe_count", 0), "made_by": entries[0].get("made_by", []),
+                 "variants": [{k: x[k] for k in ("id", "name", "tier", "icon", "tooltip", "made_by") if k in x}
+                              for x in entries]}
+        art = {}
+        for k in LANGS:
+            pth = os.path.join(SITE, "content", ns_, key + f".{k}.md")
+            if os.path.exists(pth):
+                art[k] = open(pth, encoding="utf-8").read()
+        if not art:
+            art = {k: aa.write_family(entry, k, langs, recipes_of(entry["types"]), type_name) for k in LANGS}
+            entry["auto"] = True
+        entry["article"] = art
+        write_entry(entry)
+        for x in entries:
+            stub(x["id"], fam)
+        lists[ns_].append(listing(entry))
+
     for m in site["machines"]:
         ns = m["id"].split(":")[0]
         names = {k: plain(component(m["display"], langs[k])) if m.get("display") else langs[k].get(m["name"], m["id"])
@@ -460,11 +545,21 @@ def main():
         entry["article"] = art
         if not entry["icon"]:
             entry["icon"] = icon(assets, m["item"])
+        entry["category"] = category(m["id"], entry["kind"])
+        entry["made_by"] = [compact_recipe(r, langs, assets) for r in produces.get(m["item"], [])[:4]]
+        fam = family_of(m["id"])
+        if fam and members[fam] > 1:
+            grouped[fam].append(entry)
+            continue
         write_entry(entry)
-        lists[ns].append({k: entry[k] for k in ("id", "kind", "name", "tier", "icon")})
+        lists[ns].append(listing(entry))
+    for fam, entries in grouped.items():
+        entries.sort(key=lambda x: (x["tier"], int((re.findall(r"_(\d+)a(?:_|$)", x["id"]) or ["0"])[0]), x["id"]))
+        write_family(fam, entries, families, type_name, recipes_of)
     machine_ids = {m["id"] for m in site["machines"]}  # noqa
+    organs = []
     for it in site["items"]:
-        if it["id"] in machine_ids:
+        if it["id"] in machine_ids or is_material(it):
             continue
         ns = it["id"].split(":")[0]
         names = {k: plain(component(it["display"], langs[k])) if it.get("display") else langs[k].get(it["name"], it["id"])
@@ -474,8 +569,30 @@ def main():
                  "tooltip": {k: [component(c, langs[k]) for c in it["tooltip"]] for k in LANGS},
                  "made_by": [compact_recipe(r, langs, assets) for r in produces.get(it["id"], [])[:24]],
                  "used_in": [compact_recipe(r, langs, assets) for r in uses.get(it["id"], [])[:24]]}
+        entry["category"] = category(it["id"], entry["kind"])
+        if ORGAN.match(it["id"].split(":", 1)[1]):
+            organs.append(entry)
+            continue
         write_entry(entry)
-        lists[ns].append({k: entry[k] for k in ("id", "kind", "name", "icon")})
+        lists[ns].append(listing(entry))
+    if organs:
+        # One page for every organ, by tier from the lowest (D-482 feedback 2026-12-06).
+        organs.sort(key=lambda x: (int(ORGAN.match(x["id"].split(":", 1)[1]).group(2)), x["id"]))
+        page = {"id": "typeomega:organs", "kind": "item", "category": "item", "mod": "typeomega",
+                "name": {"en": "Organs", "pt": "Órgãos", "zh": "器官"}, "icon": organs[-1]["icon"],
+                "sections": "tier", "variants": [{**{k: x[k] for k in ("id", "name", "icon", "tooltip", "made_by")},
+                                                  "tier": int(ORGAN.match(x["id"].split(":", 1)[1]).group(2))}
+                                                 for x in organs]}
+        art = {}
+        for k in LANGS:
+            pth = os.path.join(SITE, "content/typeomega", f"organs.{k}.md")
+            if os.path.exists(pth):
+                art[k] = open(pth, encoding="utf-8").read()
+        page["article"] = art
+        write_entry(page)
+        for x in organs:
+            stub(x["id"], page["id"])
+        lists["typeomega"].append(listing(page))
     mods = []
     for m in MODS:
         readme = open(m["readme"], encoding="utf-8").read() if os.path.exists(m["readme"]) else ""
@@ -483,7 +600,7 @@ def main():
         raw = f"https://raw.githubusercontent.com/{m['repo']}/HEAD/"
         readme = re.sub(r'(!\[[^\]]*\]\()(?!https?:|#)\.?/?([^)\s]+)', lambda x: x.group(1) + raw + x.group(2), readme)
         readme = re.sub(r'(<img[^>]+src=")(?!https?:)\.?/?([^"]+)', lambda x: x.group(1) + raw + x.group(2), readme)
-        counts = collections.Counter(e["kind"] for e in lists.get(m["id"], []))
+        counts = collections.Counter(e["cat"] for e in lists.get(m["id"], []))
         mods.append({"id": m["id"], "name": m["name"], "repo": m["repo"], "content": m["content"],
                      "counts": counts, "readme": readme})
         if m["content"]:
