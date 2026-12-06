@@ -1,0 +1,568 @@
+[
+ {
+  "id": "type0_0_first_fire",
+  "title": {
+   "en": "0.0 · First Fire",
+   "pt": "0,0 · Primeiro Fogo",
+   "zh": "0.0 · 初火"
+  },
+  "icon": null,
+  "count": 35,
+  "entry": {
+   "title": {
+    "en": "First Fire",
+    "pt": "Primeiro Fogo",
+    "zh": "初火"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": null,
+   "icon_id": "minecraft:campfire",
+   "role": "main",
+   "text": {
+    "en": "Needed for: Map (Xaero), Your Base (FTB Chunks), EMI: Recipes and Uses, Ultimine and Flint Mortar.",
+    "pt": "Serve para: Mapa (Xaero), Sua Base (FTB Chunks), EMI: Receitas e Usos, Ultimine e Pilão de Pederneira.",
+    "zh": "用于：地图（Xaero）、你的基地（FTB Chunks）、EMI：配方与用途、连锁挖掘、燧石研钵。"
+   },
+   "tasks": [
+    {
+     "id": "minecraft:campfire",
+     "n": 1,
+     "icon": null,
+     "wiki": false
+    }
+   ]
+  },
+  "exit": {
+   "title": {
+    "en": "First Steam Machine",
+    "pt": "Primeira Máquina a Vapor",
+    "zh": "第一台蒸汽机器"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/gtceu/lp_steam_solid_boiler.png",
+   "icon_id": "gtceu:lp_steam_solid_boiler",
+   "role": "main",
+   "text": {
+    "en": "Finishes this chapter and opens 0.1 · Steam and Steel.</p><p>Needed for: Water Before Fire and Steam.",
+    "pt": "Finishes this chapter and opens 0.1 · Steam and Steel.</p><p>Needed for: Water Before Fire and Steam.",
+    "zh": "Finishes this chapter and opens 0.1 · Steam and Steel.</p><p>Needed for: Water Before Fire and Steam."
+   },
+   "tasks": [
+    {
+     "id": "gtceu:lp_steam_solid_boiler",
+     "n": 1,
+     "icon": "img/icons/gtceu/lp_steam_solid_boiler.png",
+     "wiki": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "type0_1_steam_steel",
+  "title": {
+   "en": "0.1 · Steam Age",
+   "pt": "0,1 · Era do Vapor",
+   "zh": "0.1 · 蒸汽时代"
+  },
+  "icon": "img/icons/gtceu/lp_steam_solid_boiler.png",
+  "count": 67,
+  "entry": {
+   "title": {
+    "en": "Steam Age",
+    "pt": "Era do Vapor",
+    "zh": "蒸汽时代"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/bronze_ingot.png",
+   "icon_id": "gtceu:bronze_ingot",
+   "role": "main",
+   "text": {
+    "en": "Welcome to the <span style=\"color:#FFAA00\">Steam Age</span>. Type Omega Industries thanks you for your coal, your time and your lungs. <span style=\"color:#AAAAAA\">(Lungs are not covered by the company health plan.)</span></p><p>Needed for: Steam Alloy Smelter, Piston, Steam Furnace, Sticky Resin, Bronze Pipes, Personal Dimension.",
+    "pt": "Welcome to the <span style=\"color:#FFAA00\">Steam Age</span>. Type Omega Industries thanks you for your coal, your time and your lungs. <span style=\"color:#AAAAAA\">(Lungs are not covered by the company health plan.)</span></p><p>Needed for: Steam Alloy Smelter, Piston, Steam Furnace, Sticky Resin, Bronze Pipes, Personal Dimension.",
+    "zh": "Welcome to the <span style=\"color:#FFAA00\">Steam Age</span>. Type Omega Industries thanks you for your coal, your time and your lungs. <span style=\"color:#AAAAAA\">(Lungs are not covered by the company health plan.)</span></p><p>Needed for: Steam Alloy Smelter, Piston, Steam Furnace, Sticky Resin, Bronze Pipes, Personal Dimension."
+   },
+   "tasks": []
+  },
+  "exit": {
+   "title": {
+    "en": "LV Machine Hull",
+    "pt": "Casco de Máquina LV",
+    "zh": "LV机器外壳"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/gtceu/lv_machine_hull.png",
+   "icon_id": "gtceu:lv_machine_hull",
+   "role": "main",
+   "text": {
+    "en": "Finishes this chapter and opens 0.2 · Electricity.</p><p>The Type Omega rewards the end of the Steam Age with a <span style=\"color:#FF55FF\">Vajra</span>.</p><p>The <span style=\"color:#FFFF55\">LV Machine Hull</span>. Steam had a good run. Electricity is waiting, and it does not accept coal.",
+    "pt": "Finishes this chapter and opens 0.2 · Electricity.</p><p>The Type Omega rewards the end of the Steam Age with a <span style=\"color:#FF55FF\">Vajra</span>.</p><p>The <span style=\"color:#FFFF55\">LV Machine Hull</span>. Steam had a good run. Electricity is waiting, and it does not accept coal.",
+    "zh": "Finishes this chapter and opens 0.2 · Electricity.</p><p>The Type Omega rewards the end of the Steam Age with a <span style=\"color:#FF55FF\">Vajra</span>.</p><p>The <span style=\"color:#FFFF55\">LV Machine Hull</span>. Steam had a good run. Electricity is waiting, and it does not accept coal."
+   },
+   "tasks": [
+    {
+     "id": "gtceu:lv_machine_hull",
+     "n": 1,
+     "icon": "img/icons/gtceu/lv_machine_hull.png",
+     "wiki": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "type0_2_electricity",
+  "title": {
+   "en": "0.2 · Electricity",
+   "pt": "0,2 · Eletricidade",
+   "zh": "0.2 · 电力"
+  },
+  "icon": "img/icons/gtceu/lv_steam_turbine.png",
+  "count": 69,
+  "entry": {
+   "title": {
+    "en": "Electricity",
+    "pt": "Eletricidade",
+    "zh": "电力"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/lv_steam_turbine.png",
+   "icon_id": "gtceu:lv_steam_turbine",
+   "role": "main",
+   "text": {
+    "en": "Needed for: Reading 0.2, How Electricity Works, Magnetic Rod and LV Electrolyzer.",
+    "pt": "Serve para: Leitura 0,2, Como a Eletricidade Trabalha, Haste Magnética e Eletrolisador LV.",
+    "zh": "用于：读数 0.2、电力如何工作、磁化铁杆、LV 电解机。"
+   },
+   "tasks": [
+    {
+     "id": "gtceu:lv_steam_turbine",
+     "n": 1,
+     "icon": "img/icons/gtceu/lv_steam_turbine.png",
+     "wiki": false
+    }
+   ]
+  },
+  "exit": {
+   "title": {
+    "en": "LV Assembler",
+    "pt": "Montadora LV",
+    "zh": "LV 组装机"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/gtceu/lv_assembler.png",
+   "icon_id": "gtceu:lv_assembler",
+   "role": "main",
+   "text": {
+    "en": "Finishes this chapter and opens 0.3 · Blast Furnace.</p><p>Needed for: ME Controller and Blast Furnace.",
+    "pt": "Finishes this chapter and opens 0.3 · Blast Furnace.</p><p>Needed for: ME Controller and Blast Furnace.",
+    "zh": "Finishes this chapter and opens 0.3 · Blast Furnace.</p><p>Needed for: ME Controller and Blast Furnace."
+   },
+   "tasks": [
+    {
+     "id": "gtceu:lv_assembler",
+     "n": 1,
+     "icon": "img/icons/gtceu/lv_assembler.png",
+     "wiki": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "type0_3_blast_furnace",
+  "title": {
+   "en": "0.3 · Blast Furnace",
+   "pt": "0,3 · Alto-Forno",
+   "zh": "0.3 · 高炉"
+  },
+  "icon": "img/icons/gtceu/electric_blast_furnace.png",
+  "count": 47,
+  "entry": {
+   "title": {
+    "en": "Blast Furnace",
+    "pt": "Alto-Forno",
+    "zh": "高炉"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/electric_blast_furnace.png",
+   "icon_id": "gtceu:electric_blast_furnace",
+   "role": "main",
+   "text": {
+    "en": "Needed for: Reading 0.3, LV Voltage Coil, Cupronickel, Invar Plates and Frame, Maintenance Hatch, LV Buses and Hatches and 5 more.",
+    "pt": "Serve para: Leitura 0,3, Bobina de Tensão LV, Cuproníquel, Placas e Moldura de Invar, Hatch de Manutenção, Barramentos e Hatches LV e mais 5.",
+    "zh": "用于：读数 0.3、LV 电压线圈、白铜、殷钢板与框架、维护仓、LV 总线与仓室等 11 项。"
+   },
+   "tasks": [
+    {
+     "id": "gtceu:electric_blast_furnace",
+     "n": 1,
+     "icon": "img/icons/gtceu/electric_blast_furnace.png",
+     "wiki": false
+    }
+   ]
+  },
+  "exit": {
+   "title": {
+    "en": "MV Machine Hull",
+    "pt": "Casco de Máquina MV",
+    "zh": "MV机器外壳（机壳）"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/gtceu/mv_machine_hull.png",
+   "icon_id": "gtceu:mv_machine_hull",
+   "role": "main",
+   "text": {
+    "en": "Finishes this chapter and opens 0.4 · Medium Voltage.</p><p>Needed for: Medium Voltage.",
+    "pt": "Finishes this chapter and opens 0.4 · Medium Voltage.</p><p>Needed for: Medium Voltage.",
+    "zh": "Finishes this chapter and opens 0.4 · Medium Voltage.</p><p>Needed for: Medium Voltage."
+   },
+   "tasks": [
+    {
+     "id": "gtceu:mv_machine_hull",
+     "n": 1,
+     "icon": "img/icons/gtceu/mv_machine_hull.png",
+     "wiki": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "type0_4_medium_voltage",
+  "title": {
+   "en": "0.4 · Medium Voltage",
+   "pt": "0,4 · Média Voltagem",
+   "zh": "0.4 · 中压"
+  },
+  "icon": "img/icons/gtceu/mv_machine_casing.png",
+  "count": 56,
+  "entry": {
+   "title": {
+    "en": "Medium Voltage",
+    "pt": "Média Voltagem",
+    "zh": "中压"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/mv_machine_casing.png",
+   "icon_id": "gtceu:mv_machine_casing",
+   "role": "main",
+   "text": {
+    "en": "Needed for: Reading 0.4, MV Versions, Magnetic Steel Rod and MV Electrolyzer.",
+    "pt": "Serve para: Leitura 0,4, Versões MV, Haste de Aço Magnética e Eletrolisador MV.",
+    "zh": "用于：读数 0.4、MV 版机器、磁化钢杆、MV 电解机。"
+   },
+   "tasks": [
+    {
+     "id": "gtceu:mv_machine_casing",
+     "n": 1,
+     "icon": "img/icons/gtceu/mv_machine_casing.png",
+     "wiki": false
+    }
+   ]
+  },
+  "exit": {
+   "title": {
+    "en": "Kanthal Coil",
+    "pt": "Bobina de Kanthal",
+    "zh": "坎塔尔合金线圈"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/gtceu/kanthal_coil_block.png",
+   "icon_id": "gtceu:kanthal_coil_block",
+   "role": "main",
+   "text": {
+    "en": "Finishes this chapter and opens 0.5 · End of MV.</p><p>Needed for: Kanthal in the Blast Furnace.",
+    "pt": "Finishes this chapter and opens 0.5 · End of MV.</p><p>Needed for: Kanthal in the Blast Furnace.",
+    "zh": "Finishes this chapter and opens 0.5 · End of MV.</p><p>Needed for: Kanthal in the Blast Furnace."
+   },
+   "tasks": [
+    {
+     "id": "gtceu:kanthal_coil_block",
+     "n": 1,
+     "icon": "img/icons/gtceu/kanthal_coil_block.png",
+     "wiki": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "type0_5_end_of_mv",
+  "title": {
+   "en": "0.5 · End of MV",
+   "pt": "0,5 · Fim do MV",
+   "zh": "0.5 · 中压末期"
+  },
+  "icon": "img/icons/gtceu/kanthal_coil_block.png",
+  "count": 44,
+  "entry": {
+   "title": {
+    "en": "Kanthal in the Blast Furnace",
+    "pt": "Kanthal no Alto-Forno",
+    "zh": "高炉中的坎塔尔线圈"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/kanthal_coil_block.png",
+   "icon_id": "gtceu:kanthal_coil_block",
+   "role": "main",
+   "text": {
+    "en": "Needed for: Reading 0.5, Pyrolyse Oven and Phosphorus-Doped Boule.",
+    "pt": "Serve para: Leitura 0,5, Forno de Pirólise e Boule Dopada com Fósforo.",
+    "zh": "用于：读数 0.5、热解炉、掺磷单晶硅锭。"
+   },
+   "tasks": [
+    {
+     "id": "gtceu:kanthal_coil_block",
+     "n": 1,
+     "icon": "img/icons/gtceu/kanthal_coil_block.png",
+     "wiki": false
+    }
+   ]
+  },
+  "exit": {
+   "title": {
+    "en": "HV Machine Hull",
+    "pt": "Casco de Máquina HV",
+    "zh": "HV机器外壳（机壳）"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/gtceu/hv_machine_hull.png",
+   "icon_id": "gtceu:hv_machine_hull",
+   "role": "main",
+   "text": {
+    "en": "Finishes this chapter and opens 0.6 · Power Grid.</p><p>Needed for: High Voltage.",
+    "pt": "Finishes this chapter and opens 0.6 · Power Grid.</p><p>Needed for: High Voltage.",
+    "zh": "Finishes this chapter and opens 0.6 · Power Grid.</p><p>Needed for: High Voltage."
+   },
+   "tasks": [
+    {
+     "id": "gtceu:hv_machine_hull",
+     "n": 1,
+     "icon": "img/icons/gtceu/hv_machine_hull.png",
+     "wiki": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "type0_6_power_grid",
+  "title": {
+   "en": "0.6 · Power Grid",
+   "pt": "0,6 · Rede Elétrica",
+   "zh": "0.6 · 电网"
+  },
+  "icon": "img/icons/gtceu/hv_machine_hull.png",
+  "count": 63,
+  "entry": {
+   "title": {
+    "en": "High Voltage",
+    "pt": "Alta Voltagem",
+    "zh": "高压"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/hv_machine_hull.png",
+   "icon_id": "gtceu:hv_machine_hull",
+   "role": "main",
+   "text": {
+    "en": "Needed for: Reading 0.6, HV Motor, Eye of Ender, HV Batteries, Filter Casing and HV Rotor Holder.",
+    "pt": "Serve para: Leitura 0,6, Motor HV, Olho do Ender, Baterias HV, Casco de Filtro e Suporte de Rotor HV.",
+    "zh": "用于：读数 0.6、HV 电动马达、末影之眼、HV 电池、过滤器外壳、HV 转子支架。"
+   },
+   "tasks": [
+    {
+     "id": "gtceu:hv_machine_hull",
+     "n": 1,
+     "icon": "img/icons/gtceu/hv_machine_hull.png",
+     "wiki": false
+    }
+   ]
+  },
+  "exit": {
+   "title": {
+    "en": "National Dispatch Center",
+    "pt": "Centro de Despacho Nacional",
+    "zh": "国家调度中心"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/typeomega/national_dispatch_center.png",
+   "icon_id": "typeomega:national_dispatch_center",
+   "role": "main",
+   "text": {
+    "en": "Finishes this chapter and opens 0.7 · Moon.</p><p>Needed for: Ceiling 0.89, Team Network, HV Wireless Energy Hatch, HV Wireless Dynamo and To the Moon.",
+    "pt": "Finishes this chapter and opens 0.7 · Moon.</p><p>Needed for: Ceiling 0.89, Team Network, HV Wireless Energy Hatch, HV Wireless Dynamo and To the Moon.",
+    "zh": "Finishes this chapter and opens 0.7 · Moon.</p><p>Needed for: Ceiling 0.89, Team Network, HV Wireless Energy Hatch, HV Wireless Dynamo and To the Moon."
+   },
+   "tasks": [
+    {
+     "id": "typeomega:national_dispatch_center",
+     "n": 1,
+     "icon": "img/icons/typeomega/national_dispatch_center.png",
+     "wiki": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "type0_7_moon",
+  "title": {
+   "en": "0.7 · Moon",
+   "pt": "0,7 · Lua",
+   "zh": "0.7 · 月球"
+  },
+  "icon": null,
+  "count": 63,
+  "entry": {
+   "title": {
+    "en": "To the Moon",
+    "pt": "Rumo à Lua",
+    "zh": "奔向月球"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": null,
+   "icon_id": "ad_astra:earth_globe",
+   "role": "main",
+   "text": {
+    "en": "Needed for: Reading 0.7, Rocket Assembly Casing, Launch Pad, HV Laser Engraver, Nose Cone, Fins and 2 more.",
+    "pt": "Serve para: Leitura 0,7, Casco de Montagem de Foguetes, Plataforma de Lançamento, Gravador a Laser HV, Ogiva, Aletas e mais 2.",
+    "zh": "用于：读数 0.7、火箭装配外壳、发射台、HV 激光蚀刻机、火箭鼻锥、尾翼等 8 项。"
+   },
+   "tasks": [
+    {
+     "id": "typeomega:national_dispatch_center",
+     "n": 1,
+     "icon": "img/icons/typeomega/national_dispatch_center.png",
+     "wiki": true
+    }
+   ]
+  },
+  "exit": {
+   "title": {
+    "en": "Moon Landing",
+    "pt": "Pouso na Lua",
+    "zh": "登陆月球"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": null,
+   "icon_id": "ad_astra:moon_globe",
+   "role": "main",
+   "text": {
+    "en": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ice, Lunar Ores and 3 more.",
+    "pt": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ice, Lunar Ores and 3 more.",
+    "zh": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ice, Lunar Ores and 3 more."
+   },
+   "tasks": []
+  }
+ },
+ {
+  "id": "type0_8_fusion",
+  "title": {
+   "en": "0.8 · Fusion",
+   "pt": "0,8 · Fusão",
+   "zh": "0.8 · 聚变"
+  },
+  "icon": "img/icons/gtceu/helium_3_bucket.png",
+  "count": 71,
+  "entry": {
+   "title": {
+    "en": "A Star on Earth",
+    "pt": "Uma Estrela na Terra",
+    "zh": "地上的恒星"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/helium_3_bucket.png",
+   "icon_id": "gtceu:helium_3_bucket",
+   "role": "main",
+   "text": {
+    "en": "Needed for: Reading 0.8, Titanium Tetrachloride, HV Polarizer, Boric Acid, Epoxy Plate, Carbon Fibers and 3 more.",
+    "pt": "Serve para: Leitura 0,8, Tetracloreto de Titânio, Polarizadora HV, Ácido Bórico, Placa de Epóxi, Fibras de Carbono e mais 3.",
+    "zh": "用于：读数 0.8、四氯化钛、HV 两极磁化机、硼酸、环氧树脂板、碳纤维等 9 项。"
+   },
+   "tasks": []
+  },
+  "exit": {
+   "title": {
+    "en": "On to Mars",
+    "pt": "Rumo a Marte",
+    "zh": "前往火星"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": null,
+   "icon_id": "ad_astra:mars_globe",
+   "role": "main",
+   "text": {
+    "en": "Needed for: Type I · Mars.",
+    "pt": "Serve para: Tipo I · Marte.",
+    "zh": "用于：I 型 · 火星。"
+   },
+   "tasks": []
+  }
+ }
+]

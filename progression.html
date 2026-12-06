@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progression — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog" class="on">Progression</a><a href="guides.html" data-i18n="nav.guides">Guides</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="band progpage">
+  <h2 data-i18n="prog.title">Progression</h2>
+  <p class="lead" data-i18n="prog.lead">Type Omega follows the Kardashev scale. Type 0 is the planet-bound climb from the first fire to fusion, told by the quest book; each later type opens with megastructures.</p>
+  <div id="prog"></div>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Generated from the game's own data.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script type="module">
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const L = (o) => (o && (o[lang()] || o.en)) || '';
+const [guides, megas] = await Promise.all([fetch('data/guides.json').then((r) => r.json()), fetch('data/megas/index.json').then((r) => r.json())]);
+const ERA = { en: { '0': 'Type 0 · Planetary engineering', I: 'Type I · Planetary', II: 'Type II · Stellar', III: 'Type III · Galactic', 'Ω': 'Type Ω' },
+  pt: { '0': 'Tipo 0 · Engenharia planetária', I: 'Tipo I · Planetária', II: 'Tipo II · Estelar', III: 'Tipo III · Galáctica', 'Ω': 'Tipo Ω' },
+  zh: { '0': '0 型 · 行星工程', I: 'I 型 · 行星', II: 'II 型 · 恒星', III: 'III 型 · 星系', 'Ω': 'Ω 型' } };
+const T = { en: { from: 'Starts with', to: 'Ends with', guide: 'Read the guide' }, pt: { from: 'Começa com', to: 'Termina com', guide: 'Ler o guia' }, zh: { from: '起点', to: '终点', guide: '阅读指南' } };
+function draw() {
+  const l = lang(), t = T[l];
+  const chip = (q) => q ? `<span class="chip">${q.icon ? `<img src="${esc(q.icon)}" alt="">` : ''}${esc(L(q.title))}</span>` : '';
+  let html = `<div class="era era-0"><h3>${ERA[l]['0']}</h3><ol class="steps">` + guides.map((c) => `<li><a class="stepcard" href="guides.html?c=${c.id}">
+    <div class="sct">${c.icon ? `<img src="${esc(c.icon)}" alt="">` : ''}<b>${esc(L(c.title))}</b></div>
+    <div class="scio"><small>${t.from}</small>${chip(c.entry)}<small>${t.to}</small>${chip(c.exit)}</div></a></li>`).join('') + '</ol></div>';
+  for (const e of ['I', 'II', 'III', 'Ω']) {
+    const items = megas.filter((m) => m.era === e);
+    html += `<div class="era era-${e === 'Ω' ? 'o' : e}"><h3>${ERA[l][e]}</h3><div class="grid">` + items.map((m) => `<a class="card" href="mega.html?id=${m.id}">
+      <div class="pic"><img loading="lazy" src="data/megas/thumbs/${esc(m.id)}.webp" alt=""></div><div class="meta"><b>${esc(m.name[l] || m.name.en)}</b><span>${esc(m.code)}</span></div></a>`).join('') + '</div></div>';
+  }
+  document.getElementById('prog').innerHTML = html;
+}
+draw(); onLang(draw);
+</script>
+</body>
+</html>

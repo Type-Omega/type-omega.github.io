@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guides — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides" class="on">Guides</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="band guidepage">
+  <aside class="chapters" id="chapters"></aside>
+  <article id="chapter"></article>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Generated from the game's own data.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script type="module">
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const L = (o) => (o && (o[lang()] || o.en)) || '';
+const index = await (await fetch('data/guides.json')).json();
+let cid = new URLSearchParams(location.search).get('c') || index[0].id;
+const cache = {};
+const T = { en: { tasks: 'Bring', open: 'Open in the wiki', side: 'optional' }, pt: { tasks: 'Entregar', open: 'Abrir na wiki', side: 'opcional' }, zh: { tasks: '提交', open: '在百科中打开', side: '可选' } };
+async function draw() {
+  document.getElementById('chapters').innerHTML = index.map((c) => `<a href="?c=${c.id}" data-c="${c.id}" class="${c.id === cid ? 'on' : ''}">
+    ${c.icon ? `<img src="${esc(c.icon)}" alt="">` : ''}<span>${esc(L(c.title))}<small>${c.count}</small></span></a>`).join('');
+  document.querySelectorAll('#chapters a').forEach((a) => a.onclick = (ev) => { ev.preventDefault(); cid = a.dataset.c; history.replaceState(null, '', '?c=' + cid); draw(); });
+  const g = cache[cid] ??= await (await fetch(`data/guides/${cid}.json`)).json();
+  const t = T[lang()];
+  document.getElementById('chapter').innerHTML = `<h1 class="etitle">${esc(L(g.title))}</h1>` + g.quests.map((q, i) => `<section class="gstep ${q.role === 'side' ? 'side' : ''}">
+    <div class="gicon">${q.icon ? `<img src="${esc(q.icon)}" alt="">` : ''}<span>${i + 1}</span></div>
+    <div><h3>${esc(L(q.title))}${q.subtitle ? ` <small>${esc(L(q.subtitle))}</small>` : ''}${q.role === 'side' ? ` <em>${t.side}</em>` : ''}</h3>
+    ${q.text && L(q.text) ? `<p>${L(q.text)}</p>` : ''}
+    ${q.tasks.length ? `<div class="gtasks">${t.tasks}: ${q.tasks.map((x) => `<a class="slot" ${x.wiki ? `href="entry.html?id=${encodeURIComponent(x.id)}"` : ''} title="${esc(x.id)}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : '<i></i>'}${x.n > 1 ? `<b>${x.n}</b>` : ''}</a>`).join('')}</div>` : ''}</div></section>`).join('');
+}
+draw(); onLang(draw);
+</script>
+</body>
+</html>

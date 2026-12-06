@@ -1,12 +1,12 @@
 // Tiny EN / PT / ZH switch: data-i18n (text), data-i18n-html (markup), data-i18n-ph (placeholder).
 const T = {
-  pt: {'nav.home':'Início','nav.megas':'Megaestruturas','nav.wiki':'Wiki',
+  pt: {'nav.home':'Início','nav.prog':'Progressão','nav.guides':'Guias','nav.pack':'Modpack','pack.title':'O modpack','pack.lead':'GregTech CEu Modern 1.20.1 · megafábricas, química real, megaestruturas. Gratuito e de código aberto.','pack.dl':'Download','pack.about':'Sobre','pack.roadmap':'Roadmap','prog.title':'Progressão','prog.lead':'Type Omega segue a escala de Kardashev. O Tipo 0 é a escalada no planeta, do primeiro fogo à fusão, contada pelo livro de quests; cada tipo seguinte abre com megaestruturas.','nav.megas':'Megaestruturas','nav.wiki':'Wiki',
     'hero.title':'Da caldeira a vapor<br>a <em>levantar uma estrela.</em>',
     'hero.lead':'Type Omega é um modpack de GregTech sobre megafábricas: química real, linhas longas de produção e megaestruturas construídas bloco a bloco, do Tipo 0 a uma civilização que colhe estrelas.',
     'hero.search':'Buscar máquinas, itens, megaestruturas…','hero.get':'Baixar o modpack','hero.megas':'Ver megaestruturas',
     'hero.hint':'Arraste para girar · role para aproximar','megas.title':'Megaestruturas','wiki.search':'Buscar nome ou id…',
     'megas.lead':'Construídas bloco a bloco, fase a fase. Cada uma gira, brilha e funciona no jogo; abra uma para girá-la em 3D.'},
-  zh: {'nav.home':'首页','nav.megas':'巨构','nav.wiki':'百科',
+  zh: {'nav.home':'首页','nav.prog':'进程','nav.guides':'指南','nav.pack':'整合包','pack.title':'整合包','pack.lead':'格雷科技 CEu Modern 1.20.1 · 巨型工厂、真实化学、巨构。免费且开源。','pack.dl':'下载','pack.about':'简介','pack.roadmap':'路线图','prog.title':'进程','prog.lead':'Type Omega 遵循卡尔达肖夫等级。0 型是在行星上从第一把火到聚变的攀升，由任务书讲述；之后的每一型都以巨构开启。','nav.megas':'巨构','nav.wiki':'百科',
     'hero.title':'从一台蒸汽锅炉<br>到<em>托举一颗恒星。</em>',
     'hero.lead':'Type Omega 是一个以巨型工厂为核心的格雷科技整合包：真实化学、长生产线，以及逐块建造的巨构，从 0 型文明走向采集恒星的文明。',
     'hero.search':'搜索机器、物品、巨构…','hero.get':'下载整合包','hero.megas':'浏览巨构','hero.hint':'拖动旋转 · 滚轮缩放','megas.title':'巨构','wiki.search':'搜索名称或 ID…','megas.lead':'逐块、逐阶段建造。每座巨构都会在游戏中旋转、发光并运转；点开即可 3D 环绕查看。'},

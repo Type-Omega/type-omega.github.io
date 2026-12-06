@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modpack — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides">Guides</a><a href="modpack.html" data-i18n="nav.pack" class="on">Modpack</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="band packpage">
+  <div class="packhead"><img src="assets/logo.png" alt="Type Omega"><div><h2 data-i18n="pack.title">The modpack</h2>
+  <p class="lead" data-i18n="pack.lead">GregTech CEu Modern 1.20.1 · megafactories, real chemistry, megastructures. Free and open source.</p></div></div>
+  <h3 data-i18n="pack.dl">Download</h3><div id="releases" class="releases"></div>
+  <div class="tabs"><button data-tab="readme" class="on" data-i18n="pack.about">About</button><button data-tab="roadmap" data-i18n="pack.roadmap">Roadmap</button></div>
+  <div id="doc" class="md readme"></div>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Generated from the game's own data.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script type="module">
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const L = (o) => (o && (o[lang()] || o.en)) || '';
+const pack = await (await fetch('data/pack.json')).json();
+let tab = 'readme';
+const size = (b) => b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : (b / 1e3).toFixed(0) + ' kB';
+function draw() {
+  document.getElementById('releases').innerHTML = pack.releases.map((r, i) => `<details class="release" ${i === 0 ? 'open' : ''}>
+    <summary><b>${esc(r.name)}</b> <span class="tag ${r.isPrerelease ? 'pre' : ''}">${r.isPrerelease ? 'pre-release' : 'release'}</span>
+    <small>${new Date(r.publishedAt).toLocaleDateString(lang() === 'pt' ? 'pt-BR' : lang() === 'zh' ? 'zh-CN' : 'en')}</small></summary>
+    <div class="assets">${r.assets.map((a) => `<a class="btn ${/\.zip|mrpack/.test(a.name) ? 'gold' : ''}" href="${esc(a.url)}">${esc(a.name)} <small>${size(a.size)}</small></a>`).join('')}</div>
+    <div class="md">${marked.parse(r.body || '')}</div></details>`).join('');
+  document.getElementById('doc').innerHTML = marked.parse(tab === 'readme' ? pack.readme : pack.roadmap);
+  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+}
+document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => { tab = b.dataset.tab; draw(); });
+draw(); onLang(draw);
+</script>
+</body>
+</html>
