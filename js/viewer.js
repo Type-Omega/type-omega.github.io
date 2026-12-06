@@ -23,9 +23,9 @@ function texture(path) {
   return texCache.get(path);
 }
 
-async function loadMega(base, id) {
-  const meta = await (await fetch(`${base}data/megas/${id}.json`)).json();
-  const res = await fetch(`${base}data/megas/${id}.bin`);
+async function loadMega(base, src) {
+  const meta = await (await fetch(`${base}${src}.json`)).json();
+  const res = await fetch(`${base}${src}.bin`);
   const raw = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   return { meta, grid: new Uint8Array(raw) };
 }
@@ -99,7 +99,7 @@ function starfield() {
 /** Mounts a viewer in `el`; returns { dispose }. Options: id, base, build (animate building), spin. */
 export async function mountViewer(el, opts) {
   const base = opts.base ?? './';
-  const { meta, grid } = await loadMega(base, opts.id);
+  const { meta, grid } = await loadMega(base, opts.src ?? `data/megas/${opts.id}`);
   const [nx, ny, nz] = meta.size;
   const [px, py, pz] = meta.pivot;
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });

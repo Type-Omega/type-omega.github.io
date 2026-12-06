@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wiki — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki" class="on">Wiki</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="wiki">
+  <aside class="mods" id="mods"></aside>
+  <div class="main">
+    <div class="search wide"><input id="q" data-i18n-ph="wiki.search" placeholder="Search name or id…"></div>
+    <div class="kinds" id="kinds"></div>
+    <div id="body"></div>
+  </div>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Generated from the game's own data.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script type="module">
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const KIND = { en: { multiblock: 'Multiblocks', machine: 'Machines', block: 'Blocks', item: 'Items', all: 'All', about: 'About' },
+  pt: { multiblock: 'Multiblocos', machine: 'Máquinas', block: 'Blocos', item: 'Itens', all: 'Tudo', about: 'Sobre' },
+  zh: { multiblock: '多方块', machine: '机器', block: '方块', item: '物品', all: '全部', about: '简介' } };
+const TIER = ['ULV','LV','MV','HV','EV','IV','LuV','ZPM','UV','UHV','UEV','UIV','UXV','OpV','MAX'];
+const params = new URLSearchParams(location.search);
+const mods = await (await fetch('data/wiki/mods.json')).json();
+let mod = params.get('mod') || 'typeomega', kind = params.get('kind') || 'all';
+const qBox = document.getElementById('q');
+qBox.value = params.get('q') || '';
+const cache = {};
+const list = async (m) => cache[m] ??= (await (await fetch(`data/wiki/${m}.json`)).json());
+async function draw() {
+  const l = lang(), K = KIND[l];
+  document.getElementById('mods').innerHTML = mods.map((m) => `<a href="?mod=${m.id}" data-mod="${m.id}" class="${m.id === mod ? 'on' : ''}">${esc(m.name)}
+    <small>${m.content ? Object.values(m.counts).reduce((a, b) => a + b, 0).toLocaleString() : ''}</small></a>`).join('');
+  document.querySelectorAll('#mods a').forEach((a) => a.onclick = (ev) => { ev.preventDefault(); mod = a.dataset.mod; kind = 'all'; go(); });
+  const m = mods.find((x) => x.id === mod) || mods[0];
+  const q = qBox.value.trim().toLowerCase();
+  const kinds = m.content ? ['about', 'all', 'multiblock', 'machine', 'block', 'item'] : ['about'];
+  if (!m.content) kind = 'about';
+  document.getElementById('kinds').innerHTML = kinds.map((k) => `<button data-k="${k}" class="${k === kind ? 'on' : ''}">${K[k]}${m.counts[k] ? ` <small>${m.counts[k]}</small>` : ''}</button>`).join('');
+  document.querySelectorAll('#kinds button').forEach((b) => b.onclick = () => { kind = b.dataset.k; go(); });
+  const body = document.getElementById('body');
+  if (kind === 'about' && !q) {
+    body.innerHTML = `<div class="md readme">${marked.parse(m.readme || '')}</div><p><a class="btn" href="https://github.com/${esc(m.repo)}">GitHub ↗</a></p>`;
+    return;
+  }
+  const searchMods = q ? mods.filter((x) => x.content) : [m];
+  let rows = [];
+  for (const sm of searchMods) rows = rows.concat((await list(sm.id)).map((e) => ({ ...e, mod: sm.id })));
+  rows = rows.filter((e) => (kind === 'all' || kind === 'about' || e.kind === kind) &&
+    (!q || e.id.includes(q) || Object.values(e.name).some((n) => String(n).toLowerCase().includes(q))));
+  const shown = rows.slice(0, 600);
+  body.innerHTML = `<p class="count">${rows.length.toLocaleString()}</p><div class="entries">` + shown.map((e) =>
+    `<a class="entry" href="entry.html?id=${encodeURIComponent(e.id)}">${e.icon ? `<img src="${esc(e.icon)}" alt="">` : '<i></i>'}
+     <span><b>${esc(e.name[l] || e.name.en)}</b><small>${esc(e.id)}${e.tier > 0 ? ' · ' + TIER[Math.min(e.tier, 14)] : ''}</small></span></a>`).join('') + '</div>';
+}
+function go() {
+  const p = new URLSearchParams({ mod, kind });
+  if (qBox.value) p.set('q', qBox.value);
+  history.replaceState(null, '', '?' + p);
+  draw();
+}
+qBox.oninput = () => { if (kind === 'about') kind = 'all'; go(); };
+onLang(draw);
+draw();
+</script>
+</body>
+</html>

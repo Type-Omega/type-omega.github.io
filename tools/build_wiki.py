@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""Builds the wiki of the organisation's mods from the core's GameTest exports.
+
+Inputs (run in core: ./gradlew runGameTestServer ... -Ptests=siteDump,dumpMultiblockShapes,recipeDump
+-PshapeDump=@typeomega,@gtna):
+  core/build/reports/site/site.json        machines and items with tooltips as text components
+  core/build/reports/recipes/recipes.jsonl every recipe of the pack runtime
+  core/build/multiblock_shapes.json        block layout of each multiblock
+plus the lang files of every mod (core sources, GTNA/GTCEu/Lib/Agronomica jars, GTNA tooltip_lang).
+
+Outputs: data/wiki/mods.json, data/wiki/<mod>.json (entry list), data/wiki/e/<ns>/<path>.json (one entry),
+data/structures/<ns>/<path>.{json,bin} (viewer format), textures/... (icons and block textures).
+"""
+import collections
+import gzip
+import html
+import json
+import os
+import re
+import sys
+import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_megas as bm  # noqa: E402
+
+HOME = os.path.expanduser("~")
+SITE = bm.SITE
+CORE = bm.DEFAULT_CORE
+GTNA = os.path.join(HOME, "MineProjects/GregTech-Nexus-Addon/build/libs/gtna-0.6.4.jar")
+GTCEU = os.path.join(HOME, "MineProjects/GTIA-arquivo/mod-cache/gtceu-1.20.1-7.5.3.jar")
+LIB = os.path.join(HOME, "MineProjects/TypeOmega-Lib/build/libs/typeomega-lib-0.9.9.jar")
+AGRO = os.path.join(HOME, "MineProjects/Agronomica/build/libs/agronomica-0.1.0.jar")
+LANGS = {"en": "en_us", "pt": "pt_br", "zh": "zh_cn"}
+MAX_RECIPES = 60
+TIERS = ["ulv", "lv", "mv", "hv", "ev", "iv", "luv", "zpm", "uv", "uhv", "uev", "uiv", "uxv", "opv", "max"]
+
+# Mods of the organisation shown in the wiki. Content mods list their machines and items; the others show their README.
+MODS = [
+    {"id": "typeomega", "name": "TypeOmega Core", "repo": "Type-Omega/TypeOmegaCore", "content": True,
+     "readme": os.path.join(CORE, "README.md")},
+    {"id": "gtna", "name": "GregTech: Nexus Addon", "repo": "Type-Omega/GregTech-Nexus-Addon", "content": True,
+     "readme": os.path.join(HOME, "MineProjects/GregTech-Nexus-Addon/README.md")},
+    {"id": "agronomica", "name": "Agronomica", "repo": "Type-Omega/Agronomica", "content": True,
+     "readme": os.path.join(HOME, "MineProjects/Agronomica/README.md")},
+    {"id": "pack", "name": "Type Omega Modpack", "repo": "Type-Omega/TypeOmega", "content": False,
+     "readme": os.path.join(HOME, "MineProjects/GTIA/modpack/README.md")},
+    {"id": "planomega", "name": "Plan Omega", "repo": "Type-Omega/PlanOmega", "content": False,
+     "readme": os.path.join(HOME, "MineProjects/PlanOmega/README.md")},
+    {"id": "typeomegalib", "name": "TypeOmega Lib", "repo": "Type-Omega/TypeOmega-Lib", "content": False,
+     "readme": os.path.join(HOME, "MineProjects/TypeOmega-Lib/README.md")},
+    {"id": "ascopt", "name": "Ascension Optimizer", "repo": "Type-Omega/AscensionOptimizer", "content": False,
+     "readme": os.path.join(HOME, "MineProjects/AscensionOptimizer/README.md")},
+    {"id": "craftingchain", "name": "Crafting Chain", "repo": "Type-Omega/CraftingChain", "content": False,
+     "readme": os.path.join(HOME, "MineProjects/CraftingChain/README.md")},
+    {"id": "omegaqa", "name": "Omega QA", "repo": "Type-Omega/Omega-QA", "content": False,
+     "readme": os.path.join(HOME, "MineProjects/Omega-QA/README.md")},
+]
+
+COLORS = {"black": "#000000", "dark_blue": "#0000AA", "dark_green": "#00AA00", "dark_aqua": "#00AAAA",
+          "dark_red": "#AA0000", "dark_purple": "#AA00AA", "gold": "#FFAA00", "gray": "#AAAAAA",
+          "dark_gray": "#555555", "blue": "#5555FF", "green": "#55FF55", "aqua": "#55FFFF", "red": "#FF5555",
+          "light_purple": "#FF55FF", "yellow": "#FFFF55", "white": "#FFFFFF"}
+LEGACY = dict(zip("0123456789abcdef", COLORS.values()))
+
+
+def load_langs():
+    """lang[code] = merged map of every mod; English fills what a language lacks."""
+    out = {k: {} for k in LANGS}
+    jars = [zipfile.ZipFile(j) for j in (GTCEU, LIB, AGRO, GTNA) if os.path.exists(j)]
+    for code, file in LANGS.items():
+        for z in jars:
+            for name in z.namelist():
+                if name.endswith(f"/lang/{file}.json"):
+                    try:
+                        out[code].update(json.loads(z.read(name)))
+                    except ValueError:
+                        pass
+        for root in ("src/main/resources", "src/generated/resources"):
+            p = os.path.join(CORE, root, f"assets/typeomega/lang/{file}.json")
+            if os.path.exists(p):
+                out[code].update(json.load(open(p, encoding="utf-8")))
+    # GTNA tooltip_lang: key -> [en, pt, zh]
+    for z in jars:
+        for name in z.namelist():
+            if "/tooltip_lang/" in name and name.endswith(".json"):
+                for k, v in json.loads(z.read(name)).items():
+                    if isinstance(v, list):
+                        for i, code in enumerate(LANGS):
+                            if i < len(v) and v[i]:
+                                out[code][k] = v[i]
+    for code in ("pt", "zh"):
+        for k, v in out["en"].items():
+            out[code].setdefault(k, v)
+    return out
+
+
+def fmt(template, args):
+    """Java String.format with %s, %d and %1$s, as Minecraft's translatable components use."""
+    i = [0]
+
+    def sub(m):
+        if m.group(0) == "%%":
+            return "%"
+        if m.group(1):
+            k = int(m.group(1)) - 1
+        else:
+            k = i[0]
+            i[0] += 1
+        return args[k] if k < len(args) else ""
+
+    return re.sub(r"%(?:(\d+)\$)?[sd]|%%", sub, template)
+
+
+GLYPHS = {}
+
+
+def load_glyphs():
+    """Cuts the tooltip icon font of TypeOmega Lib (D-474) into one PNG per private-use character."""
+    import io
+    from PIL import Image
+    z = zipfile.ZipFile(LIB)
+    font = json.loads(z.read("assets/typeomegalib/font/tooltip_icons.json"))
+    sheet = Image.open(io.BytesIO(z.read("assets/typeomegalib/textures/font/tooltip_icons.png"))).convert("RGBA")
+    os.makedirs(os.path.join(SITE, "textures/glyphs"), exist_ok=True)
+    for prov in font["providers"]:
+        rows = prov["chars"]
+        h = sheet.height // len(rows)
+        for r, row in enumerate(rows):
+            w = sheet.width // len(row)
+            for c, ch in enumerate(row):
+                rel = f"textures/glyphs/{ord(ch):x}.png"
+                sheet.crop((c * w, r * h, (c + 1) * w, (r + 1) * h)).save(os.path.join(SITE, rel))
+                GLYPHS[ch] = rel
+
+
+def legacy(text):
+    """§-coded text to HTML spans."""
+    out, colour, open_span = [], None, False
+    parts = re.split(r"§([0-9a-fk-or])", text)
+    for n, p in enumerate(parts):
+        if n % 2:
+            if open_span:
+                out.append("</span>")
+                open_span = False
+            if p in LEGACY:
+                out.append(f'<span style="color:{LEGACY[p]}">')
+                open_span = True
+        else:
+            esc = html.escape(p)
+            for ch, rel in GLYPHS.items():
+                if ch in esc:
+                    esc = esc.replace(ch, f'<img class="glyph" src="{rel}" alt="">')
+            out.append(esc)
+    if open_span:
+        out.append("</span>")
+    return "".join(out)
+
+
+def component(c, lang, style=None):
+    """A text component (JSON) to HTML in one language."""
+    if isinstance(c, str):
+        return legacy(c)
+    if isinstance(c, list):
+        return "".join(component(x, lang, style) for x in c)
+    st = dict(style or {})
+    for k in ("color", "bold", "italic", "underlined", "strikethrough"):
+        if k in c:
+            st[k] = c[k]
+    if "translate" in c:
+        args = [component(a, lang, st) for a in c.get("with", [])]
+        text = lang.get(c["translate"], c.get("fallback", c["translate"]))
+        body = fmt(legacy(text), args)
+    else:
+        body = legacy(c.get("text", ""))
+    body += "".join(component(x, lang, st) for x in c.get("extra", []))
+    css = []
+    col = st.get("color")
+    if col:
+        css.append(f"color:{COLORS.get(col, col)}")
+    if st.get("bold"):
+        css.append("font-weight:700")
+    if st.get("italic"):
+        css.append("font-style:italic")
+    if st.get("underlined"):
+        css.append("text-decoration:underline")
+    return f'<span style="{";".join(css)}">{body}</span>' if css else body
+
+
+def undouble(lines):
+    """The machine tooltip builder may run twice (inside appendHoverText and again): keep one copy."""
+    n = len(lines)
+    if n and n % 2 == 0 and lines[: n // 2] == lines[n // 2:]:
+        return lines[: n // 2]
+    return lines
+
+
+def name_of(langs, item_id):
+    ns, path = item_id.split(":", 1)
+    for key in (f"item.{ns}.{path}", f"block.{ns}.{path}", f"fluid.{ns}.{path}", f"fluid_type.{ns}.{path}",
+                f"material.{ns}.{path}"):
+        if key in langs["en"]:
+            return {k: langs[k][key] for k in LANGS}
+    pretty = path.replace("_", " ").title()
+    return {k: pretty for k in LANGS}
+
+
+MATERIAL_FORMS = ("dust", "plate", "ingot", "gear", "rod", "bolt", "ring", "spring", "foil", "screw", "nugget",
+                  "small_dust", "tiny_dust", "double_plate", "dense_plate", "long_rod", "small_gear", "round", "lens",
+                  "gem", "fine_wire", "small_spring", "rotor", "buzz_saw_blade", "turbine_blade")
+
+
+def icon(assets, item_id, cache={}):
+    """An icon for an item: its item model's layer0, else its block's texture, else its GT material form."""
+    if item_id in cache:
+        return cache[item_id]
+    ns, path = item_id.split(":", 1)
+    tex = bm.model_textures(assets, f"{ns}:item/{path}")
+    t = tex.get("layer0") if isinstance(tex.get("layer0"), str) else None
+    if not t:
+        t = bm.block_texture(assets, item_id)
+    if not t:
+        # GT material items are made at runtime and tinted: show the form's base texture.
+        for form in sorted(MATERIAL_FORMS, key=len, reverse=True):
+            if path.endswith("_" + form) or path.startswith(form + "_"):
+                t = f"gtceu:item/material_sets/dull/{form}"
+                break
+        else:
+            if path.endswith("_block"):
+                t = "gtceu:block/material_sets/dull/block"
+    site = bm.save_texture(assets, t, SITE) if t else None
+    cache[item_id] = site
+    return site
+
+
+def structure(assets, mid, blocks):
+    """A multiblock layout to the viewer's format (data/structures/<ns>/<path>.{json,bin})."""
+    xs = [b[0] for b in blocks]
+    ys = [b[1] for b in blocks]
+    zs = [b[2] for b in blocks]
+    mx, my, mz = min(xs), min(ys), min(zs)
+    nx, ny, nz = max(xs) - mx + 1, max(ys) - my + 1, max(zs) - mz + 1
+    palette, index = [], {}
+    grid = bytearray(nx * ny * nz)
+    for x, y, z, block, _facing in blocks:
+        if block not in index:
+            tex, tint = bm.frame(block)
+            tex = tex or bm.block_texture(assets, block)
+            index[block] = len(palette)
+            palette.append({"block": block, "texture": bm.save_texture(assets, tex, SITE) if tex else None,
+                            "kind": "body", "phase": 1, "track": None, "tint": tint})
+        if len(palette) > 250:
+            break
+        grid[((z - mz) * ny + (y - my)) * nx + (x - mx)] = index[block] + 1
+    ns, path = mid.split(":", 1)
+    d = os.path.join(SITE, "data/structures", ns)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, path + ".bin"), "wb") as f:
+        f.write(gzip.compress(bytes(grid), 9))
+    meta = {"id": mid, "size": [nx, ny, nz], "pivot": [nx / 2, ny / 2, nz / 2], "palette": palette,
+            "effects": [], "tracks": {}, "blocks": len(blocks)}
+    with open(os.path.join(d, path + ".json"), "w") as f:
+        json.dump(meta, f, separators=(",", ":"))
+    return f"data/structures/{ns}/{path}"
+
+
+def compact_recipe(r, langs, assets):
+    def side(lst):
+        out = []
+        for e in lst:
+            ids = e.get("choices") or []
+            if not ids:
+                continue
+            first = ids[0]
+            out.append({"id": first, "n": e.get("amount", 1), "cap": e.get("cap"), "chance": e.get("chance", 10000),
+                        "nc": e.get("not_consumable", False), "icon": icon(assets, first) if e.get("cap") == "item" else None,
+                        "name": name_of(langs, first)})
+        return out
+    return {"id": r["id"], "type": r["recipe_type"], "t": r.get("duration_ticks", 0), "eut": r.get("eut_input", 0),
+            "in": side(r.get("inputs", [])), "out": side(r.get("outputs", []))}
+
+
+def main():
+    site = json.load(open(os.path.join(CORE, "build/reports/site/site.json")))
+    shapes = json.load(open(os.path.join(CORE, "build/multiblock_shapes.json")))
+    langs = load_langs()
+    load_glyphs()
+    assets = bm.Assets(CORE, [GTNA, GTCEU, AGRO, LIB] + bm.DEFAULT_JARS)
+    ours = {m["id"] for m in MODS if m["content"]}
+    by_type = collections.defaultdict(list)
+    produces = collections.defaultdict(list)
+    uses = collections.defaultdict(list)
+    with open(os.path.join(CORE, "build/reports/recipes/recipes.jsonl")) as f:
+        for line in f:
+            r = json.loads(line)
+            by_type[r["recipe_type"]].append(r)
+            for e in r.get("outputs", []):
+                for i in (e.get("choices") or [])[:1]:
+                    if i.split(":")[0] in ours:
+                        produces[i].append(r)
+            for e in r.get("inputs", []):
+                for i in (e.get("choices") or [])[:1]:
+                    if i.split(":")[0] in ours:
+                        uses[i].append(r)
+    lists = collections.defaultdict(list)
+
+    def write_entry(e):
+        ns, path = e["id"].split(":", 1)
+        d = os.path.join(SITE, "data/wiki/e", ns)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, path + ".json"), "w") as f:
+            json.dump(e, f, ensure_ascii=False, separators=(",", ":"))
+
+    for m in site["machines"]:
+        ns = m["id"].split(":")[0]
+        names = {k: langs[k].get(m["name"], m["id"]) for k in LANGS}
+        entry = {"id": m["id"], "kind": "multiblock" if m["multiblock"] else "machine", "mod": ns, "name": names,
+                 "tier": m["tier"], "types": m["recipe_types"], "icon": icon(assets, m["item"]),
+                 "tooltip": {k: [component(c, langs[k]) for c in undouble(m["tooltip"])] for k in LANGS}}
+        recipes = []
+        for t in m["recipe_types"]:
+            recipes += by_type.get(t, [])
+        entry["recipe_count"] = len(recipes)
+        entry["recipes"] = [compact_recipe(r, langs, assets) for r in recipes[:MAX_RECIPES]]
+        if m["id"] in shapes:
+            entry["structure"] = structure(assets, m["id"], shapes[m["id"]])
+            entry["blocks"] = len(shapes[m["id"]])
+        if not entry["icon"]:
+            # GT machine items have runtime models: a multiblock shows its most used casing, a machine its tier's hull.
+            if m["id"] in shapes:
+                common = collections.Counter(b[3] for b in shapes[m["id"]]).most_common(1)[0][0]
+                tex = bm.block_texture(assets, common)
+            else:
+                tier = TIERS[min(max(m["tier"], 0), len(TIERS) - 1)]
+                tex = f"gtceu:block/casings/voltage/{tier}/side"
+            entry["icon"] = bm.save_texture(assets, tex, SITE) if tex else None
+        write_entry(entry)
+        lists[ns].append({k: entry[k] for k in ("id", "kind", "name", "tier", "icon")})
+    machine_ids = {m["id"] for m in site["machines"]}
+    for it in site["items"]:
+        if it["id"] in machine_ids:
+            continue
+        ns = it["id"].split(":")[0]
+        names = {k: langs[k].get(it["name"], it["id"]) for k in LANGS}
+        entry = {"id": it["id"], "kind": "block" if it["block"] else "item", "mod": ns, "name": names,
+                 "icon": icon(assets, it["id"]),
+                 "tooltip": {k: [component(c, langs[k]) for c in it["tooltip"]] for k in LANGS},
+                 "made_by": [compact_recipe(r, langs, assets) for r in produces.get(it["id"], [])[:MAX_RECIPES]],
+                 "used_in": [compact_recipe(r, langs, assets) for r in uses.get(it["id"], [])[:MAX_RECIPES]]}
+        write_entry(entry)
+        lists[ns].append({k: entry[k] for k in ("id", "kind", "name", "icon")})
+    mods = []
+    for m in MODS:
+        readme = open(m["readme"], encoding="utf-8").read() if os.path.exists(m["readme"]) else ""
+        # Relative images in a README point into its repository.
+        raw = f"https://raw.githubusercontent.com/{m['repo']}/HEAD/"
+        readme = re.sub(r'(!\[[^\]]*\]\()(?!https?:|#)\.?/?([^)\s]+)', lambda x: x.group(1) + raw + x.group(2), readme)
+        readme = re.sub(r'(<img[^>]+src=")(?!https?:)\.?/?([^"]+)', lambda x: x.group(1) + raw + x.group(2), readme)
+        counts = collections.Counter(e["kind"] for e in lists.get(m["id"], []))
+        mods.append({"id": m["id"], "name": m["name"], "repo": m["repo"], "content": m["content"],
+                     "counts": counts, "readme": readme})
+        if m["content"]:
+            with open(os.path.join(SITE, f"data/wiki/{m['id']}.json"), "w") as f:
+                json.dump(lists.get(m["id"], []), f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(SITE, "data/wiki/mods.json"), "w") as f:
+        json.dump(mods, f, ensure_ascii=False, indent=1)
+    for m in mods:
+        print(m["id"], dict(m["counts"]))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wiki — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki" class="on">Wiki</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="entrypage">
+  <article>
+    <p class="crumb"><a href="wiki.html" data-i18n="nav.wiki">Wiki</a> / <a id="modlink"></a> / <span id="kind"></span></p>
+    <header class="ehead"><img id="icon" alt=""><div><h1 id="name"></h1><p class="facts" id="facts"></p></div></header>
+    <div class="mc-tooltip" id="tooltip"></div>
+    <div id="struct" class="structbox" hidden><div class="viewer" id="v"></div></div>
+    <div id="recipes"></div>
+  </article>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Generated from the game's own data.</footer>
+<script type="module">
+import { mountViewer } from './js/viewer.js';
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const TIER = ['ULV','LV','MV','HV','EV','IV','LuV','ZPM','UV','UHV','UEV','UIV','UXV','OpV','MAX'];
+const VOLT = [8,32,128,512,2048,8192,32768,131072,524288,2097152,8388608,33554432,134217728,536870912,2147483648];
+const T = { en: { recipes: 'Recipes', made: 'Made by', used: 'Used in', more: 'more', structure: 'Structure', multiblock: 'Multiblock', machine: 'Machine', block: 'Block', item: 'Item', blocks: 'blocks' },
+  pt: { recipes: 'Receitas', made: 'Feito em', used: 'Usado em', more: 'a mais', structure: 'Estrutura', multiblock: 'Multibloco', machine: 'Máquina', block: 'Bloco', item: 'Item', blocks: 'blocos' },
+  zh: { recipes: '配方', made: '制作方式', used: '用途', more: '个未显示', structure: '结构', multiblock: '多方块', machine: '机器', block: '方块', item: '物品', blocks: '个方块' } };
+const id = new URLSearchParams(location.search).get('id') || 'typeomega:star_lifter';
+const [ns, path] = id.split(':');
+const e = await (await fetch(`data/wiki/e/${ns}/${path}.json`)).json();
+const tierOf = (eut) => { let t = 0; while (t < 14 && VOLT[t] < eut) t++; return TIER[t]; };
+const slot = (x, l) => `<span class="slot" title="${esc(x.name?.[l] || x.id)}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : `<i class="${x.cap === 'fluid' ? 'fluid' : ''}"></i>`}
+  <b>${x.cap === 'fluid' ? (x.n >= 1000 ? (x.n / 1000).toLocaleString() + 'B' : x.n + 'mB') : (x.n > 1 ? x.n : '')}</b>${x.chance < 10000 ? `<em>${x.chance / 100}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`;
+const recipe = (r, l) => `<div class="recipe"><div class="rtype">${esc(r.type.split(':')[1].replace(/_/g, ' '))}</div>
+  <div class="rio"><div>${r.in.map((x) => slot(x, l)).join('')}</div><span class="arrow">➜</span><div>${r.out.map((x) => slot(x, l)).join('')}</div></div>
+  <div class="rstats">${r.t ? (r.t / 20).toLocaleString() + ' s' : ''}${r.eut ? ` · ${r.eut.toLocaleString()} EU/t · ${tierOf(r.eut)}` : ''}</div></div>`;
+let viewer = null;
+function draw() {
+  const l = lang(), t = T[l];
+  document.title = `${e.name[l] || e.name.en} — Type Omega Wiki`;
+  document.getElementById('name').textContent = e.name[l] || e.name.en;
+  const icon = document.getElementById('icon');
+  if (e.icon) icon.src = e.icon; else icon.hidden = true;
+  const ml = document.getElementById('modlink'); ml.textContent = e.mod; ml.href = `wiki.html?mod=${e.mod}`;
+  document.getElementById('kind').textContent = t[e.kind];
+  document.getElementById('facts').textContent = [e.id, e.tier && e.kind === 'machine' || e.tier > 0 ? TIER[Math.min(e.tier, 14)] : '',
+    e.blocks ? `${e.blocks.toLocaleString()} ${t.blocks}` : ''].filter(Boolean).join(' · ');
+  const tt = (e.tooltip?.[l] || []);
+  const tip = document.getElementById('tooltip');
+  tip.innerHTML = `<div class="tname">${esc(e.name[l] || e.name.en)}</div>` + tt.map((x) => `<div>${x || '&nbsp;'}</div>`).join('');
+  tip.hidden = !tt.length && !e.name;
+  let rec = '';
+  if (e.recipes?.length) rec += `<h2>${t.recipes} <small>${e.recipe_count.toLocaleString()}</small></h2><div class="recipes">${e.recipes.map((r) => recipe(r, l)).join('')}</div>` +
+    (e.recipe_count > e.recipes.length ? `<p class="count">+${(e.recipe_count - e.recipes.length).toLocaleString()} ${t.more}</p>` : '');
+  if (e.made_by?.length) rec += `<h2>${t.made}</h2><div class="recipes">${e.made_by.map((r) => recipe(r, l)).join('')}</div>`;
+  if (e.used_in?.length) rec += `<h2>${t.used}</h2><div class="recipes">${e.used_in.map((r) => recipe(r, l)).join('')}</div>`;
+  document.getElementById('recipes').innerHTML = rec;
+}
+draw();
+onLang(draw);
+if (e.structure) {
+  document.getElementById('struct').hidden = false;
+  viewer = mountViewer(document.getElementById('v'), { src: e.structure, build: true });
+}
+</script>
+</body>
+</html>
