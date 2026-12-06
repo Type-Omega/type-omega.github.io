@@ -8,6 +8,7 @@ from game data, so it follows each release.
 ```bash
 python3 tools/build_megas.py      # megastructure grids, palettes, effects and textures from TypeOmegaCore
 bash tools/thumbs.sh              # gallery thumbnails (headless Chromium)
+python3 tools/build_wiki.py       # wiki: machines, multiblocks, items, tooltips, recipes
 python3 -m http.server 8765       # preview at http://localhost:8765/
 ```
 
@@ -15,6 +16,16 @@ python3 -m http.server 8765       # preview at http://localhost:8765/
 block's texture through its blockstate and model in the core and in the GTNA, GTCEu and LDLib jars, and writes
 `data/megas/` and `textures/`. The viewer (`js/viewer.js`, three.js) draws the blocks as textured instances, builds the
 structure layer by layer, turns the moving parts on their tracks and draws the star, fields and beams as light.
+
+The wiki reads three exports of TypeOmegaCore's GameTest server:
+
+```bash
+./gradlew runGameTestServer -PtypeOmegaDevOptionalDependencies=true -PgtnaDevJar=<gtna dev jar> \
+  -Ptests=siteDump,dumpMultiblockShapes,recipeDump -PshapeDump=@typeomega,@gtna
+```
+
+(`build/reports/site/site.json`, `build/multiblock_shapes.json`, `build/reports/recipes/`), plus the lang files of every
+mod; tooltips keep their colours and the TypeOmega Lib icon font.
 
 ## Credits
 
