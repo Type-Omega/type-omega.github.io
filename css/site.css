@@ -194,3 +194,6 @@ body.thumb .detail{display:block;padding:0}body.thumb .stage.big{position:fixed;
 .vcard .recipes{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .vcards.organs{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 .vcards.organs .recipe{padding:6px}.vcards.organs .slot{width:34px;height:34px}.vcards.organs .slot img{width:26px;height:26px}
+.card .pic .viewer{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.card .pic.live .viewer{opacity:1}.card .pic.live img{opacity:0;transition:opacity .6s}
+.card .pic{height:220px;background:radial-gradient(ellipse at 50% 45%,#16203a 0%,#06080d 75%)}

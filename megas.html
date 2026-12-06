@@ -24,6 +24,7 @@
 <footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Megastructure shapes after
   Gigastructural Engineering &amp; More and Sparble's Stellar Hyperconstructs (Stellaris mods), used with credit.</footer>
 <script type="module">
+import { mountViewer } from './js/viewer.js';
 import { i18n, lang, onLang } from './js/i18n.js';
 i18n();
 const ERA = {
@@ -39,12 +40,36 @@ const draw = () => {
     const items = list.filter((m) => m.era === e);
     if (!items.length) return '';
     return `<h3 class="era era-${e === 'Ω' ? 'o' : e}">${esc(ERA[l][e])}</h3><div class="grid">` + items.map((m) =>
-      `<a class="card" href="mega.html?id=${encodeURIComponent(m.id)}"><div class="pic"><img loading="lazy" src="data/megas/thumbs/${esc(m.id)}.webp" alt=""></div>
+      `<a class="card" href="mega.html?id=${encodeURIComponent(m.id)}"><div class="pic" data-id="${esc(m.id)}"><img loading="lazy" src="data/megas/thumbs/${esc(m.id)}.webp" alt=""><div class="viewer"></div></div>
        <div class="meta"><b>${esc(m.name[l] || m.name.en)}</b><span>${esc(m.code)} · ${m.blocks.toLocaleString()} ${BLOCKS[l]}</span></div></a>`).join('') + '</div>';
   }).join('');
 };
-draw();
-onLang(draw);
+// Cards spin in 3D while on screen, like the home hero; a few at a time keeps WebGL contexts in budget.
+const MAX_LIVE = 8;
+const live = new Map();
+const observer = new IntersectionObserver((entries) => {
+  for (const en of entries) {
+    const pic = en.target;
+    if (en.isIntersecting && !live.has(pic)) {
+      if (live.size >= MAX_LIVE) {
+        const [old, v] = live.entries().next().value;
+        v.then((x) => x?.dispose()); live.delete(old); old.classList.remove('live');
+      }
+      const v = mountViewer(pic.querySelector('.viewer'), { id: pic.dataset.id, spin: true }).then((x) => { pic.classList.add('live'); return x; }).catch(() => null);
+      live.set(pic, v);
+    } else if (!en.isIntersecting && live.has(pic)) {
+      live.get(pic).then((x) => x?.dispose()); live.delete(pic); pic.classList.remove('live');
+    }
+  }
+}, { threshold: 0.4 });
+const redraw = () => {
+  for (const [pic, v] of live) v.then((x) => x?.dispose());
+  live.clear();
+  draw();
+  document.querySelectorAll('.pic[data-id]').forEach((p) => observer.observe(p));
+};
+redraw();
+onLang(redraw);
 </script>
 </body>
 </html>
