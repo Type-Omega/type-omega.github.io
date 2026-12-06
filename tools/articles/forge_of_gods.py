@@ -177,7 +177,7 @@ FORMULAS = {
     "heat": "H = 12601 + 1000 \\cdot \\log_{1.5} f",
     "ndpe": "H_{OC} = 30000 + (H - 30000)^{e}",
     "par": "P = P_0 \\cdot 2_{CTCDD} \\cdot \\left(1 + \\tfrac{f_{eff}}{15}\\right) \\cdot \\left(1 + \\tfrac{H}{15000}\\right) \\cdot \\left(1 + \\tfrac{u}{5}\\right)",
-    "speed": "m = H^{-0.01} \;/\; P^{k}",
+    "speed": r"m = H^{-0.01} \;/\; P^{k}",
     "energy": "d_{REC} = 1 - \\frac{1 - 1.05^{-0.05 B}}{20}, \\qquad d_{IMKG} = 1 - (0.15 - 0.6\\,\\varphi^2)",
 }
 
