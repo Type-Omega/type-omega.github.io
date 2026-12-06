@@ -42,14 +42,14 @@ T = {
         "heat": "Each module's heat grows with the logarithm of the fuel factor (log base 1.5; with **SEFCP** 1.12 for the "
                 "Power Forge and 1.18 for the others):",
         "heat_oc": "Heat above a recipe's requirement gives EBF-style bonuses, but only up to **15,000 K** (30,000 K with "
-                   "**CNTI**). With **NDPE** the bonus keeps growing past 30,000 K with diminishing returns:",
+                   "**CNTI**). With **NDPE** the bonus keeps growing past 30,000 K with diminishing returns (e = 0.85 for the Power Forge, 0.8 for the others):",
         "par_h": "Parallels",
         "par": "Base parallels: Power Forge 1,024, Melting Core and Plasma Fabricator 512, Exoticizer 64. The upgrades multiply them:",
         "par_terms": "**CTCDD** ×2; **SA** fuel term (×3 for molten, ×2 otherwise with **TCT**); **EPEC** heat term (15,000 for "
                      "molten, 25,000 otherwise); **POS** term from the number of upgrades *u* (/5 molten, /8 otherwise). The "
                      "Exoticizer takes the square root of the total, and only with **PA**.",
         "speed_h": "Speed and voltage",
-        "speed": "With **IGCC** recipes run faster as heat rises, and **DOR** adds a term from the module's parallels:",
+        "speed": "With **IGCC** recipes run faster as heat rises, and **DOR** adds a term from the module's parallels (k = 0.02 for plasma, 0.012 for the others):",
         "volt": "Every module processes at 2·10⁹ EU/t; **GISS** adds 10⁸ per effective fuel factor and **NGMS** multiplies "
                 "by 4 per ring. **TBF** lets each module set its own voltage.",
         "energy_h": "Energy discount",
@@ -95,14 +95,14 @@ T = {
         "heat": "O calor de cada módulo cresce com o logaritmo do fator de combustível (base 1,5; com **SEFCP**, 1,12 na Forja "
                 "de Energia e 1,18 nos demais):",
         "heat_oc": "Calor acima do pedido pela receita dá bônus no estilo do EBF, mas só até **15.000 K** (30.000 K com **CNTI**). "
-                   "Com **NDPE** o bônus continua acima de 30.000 K, com retorno decrescente:",
+                   "Com **NDPE** o bônus continua acima de 30.000 K, com retorno decrescente (e = 0,85 na Forja de Energia, 0,8 nos demais):",
         "par_h": "Paralelos",
         "par": "Paralelos base: Forja de Energia 1.024, Núcleo de Fusão e Fabricador de Plasma 512, Exotizador 64. As melhorias multiplicam:",
         "par_terms": "**CTCDD** ×2; termo de combustível de **SA** (×3 nos fundidos, ×2 nos demais com **TCT**); termo de calor "
                      "de **EPEC** (15.000 nos fundidos, 25.000 nos demais); termo de **POS** pelo número de melhorias *u* (/5 "
                      "nos fundidos, /8 nos demais). O Exotizador usa a raiz quadrada do total, e só com **PA**.",
         "speed_h": "Velocidade e voltagem",
-        "speed": "Com **IGCC** as receitas ficam mais rápidas conforme o calor sobe, e **DOR** acrescenta um termo pelos paralelos do módulo:",
+        "speed": "Com **IGCC** as receitas ficam mais rápidas conforme o calor sobe, e **DOR** acrescenta um termo pelos paralelos do módulo (k = 0,02 no plasma, 0,012 nos demais):",
         "volt": "Todo módulo processa a 2·10⁹ EU/t; **GISS** soma 10⁸ por fator efetivo e **NGMS** multiplica por 4 a cada "
                 "anel. **TBF** deixa cada módulo escolher a própria voltagem.",
         "energy_h": "Desconto de energia",
@@ -142,13 +142,13 @@ T = {
         "heat_h": "热量",
         "heat": "每个模块的热量随燃料系数的对数增长（底数 1.5；有 **SEFCP** 时能量锻炉为 1.12，其余为 1.18）：",
         "heat_oc": "超过配方需求的热量提供类似 EBF 的加成，但最多到 **15,000 K**（**CNTI** 时 30,000 K）。有 **NDPE** 时超过 30,000 K "
-                   "仍有加成，但收益递减：",
+                   "仍有加成，但收益递减（能量锻炉 e = 0.85，其余 0.8）：",
         "par_h": "并行",
         "par": "基础并行：能量锻炉 1,024，融化核心与等离子制造机 512，异化器 64。升级按以下方式相乘：",
         "par_terms": "**CTCDD** ×2；**SA** 燃料项（有 **TCT** 时熔融 ×3、其余 ×2）；**EPEC** 热量项（熔融 15,000，其余 25,000）；"
                      "**POS** 按升级数量 *u* 计（熔融 /5，其余 /8）。异化器取总量的平方根，且仅在有 **PA** 时生效。",
         "speed_h": "速度与电压",
-        "speed": "有 **IGCC** 时热量越高配方越快，**DOR** 再加入一个与模块并行相关的项：",
+        "speed": "有 **IGCC** 时热量越高配方越快，**DOR** 再加入一个与模块并行相关的项（等离子 k = 0.02，其余 0.012）：",
         "volt": "每个模块以 2·10⁹ EU/t 处理；**GISS** 每个有效燃料系数增加 10⁸，**NGMS** 每个环乘以 4。**TBF** 允许每个模块自行设定电压。",
         "energy_h": "能耗折扣",
         "energy": "**REC** 按内部电池容量 *B* 给出折扣，**IMKG** 再按充满程度给出折扣（φ = 电量/B − 0.5），对等离子更强：",
@@ -175,9 +175,9 @@ FORMULAS = {
     "eff": "f_{eff} = 43 + \\lfloor (f - 43)^{0.4} \\rfloor \\quad (f > 43)",
     "startup": "n = \\max(1,\\; f \\cdot 25 \\cdot 1.2^{f})",
     "heat": "H = 12601 + 1000 \\cdot \\log_{1.5} f",
-    "ndpe": "H_{OC} = 30000 + (H - 30000)^{e}, \\quad e = 0.85 \\;(0.85)\\; | \\;0.8",
+    "ndpe": "H_{OC} = 30000 + (H - 30000)^{e}",
     "par": "P = P_0 \\cdot 2_{CTCDD} \\cdot \\left(1 + \\tfrac{f_{eff}}{15}\\right) \\cdot \\left(1 + \\tfrac{H}{15000}\\right) \\cdot \\left(1 + \\tfrac{u}{5}\\right)",
-    "speed": "m = H^{-0.01} \\;/\\; P^{k}, \\quad k = 0.02 \\;(0.02)\\; | \\;0.012",
+    "speed": "m = H^{-0.01} \;/\; P^{k}",
     "energy": "d_{REC} = 1 - \\frac{1 - 1.05^{-0.05 B}}{20}, \\qquad d_{IMKG} = 1 - (0.15 - 0.6\\,\\varphi^2)",
 }
 

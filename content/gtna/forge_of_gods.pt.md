@@ -34,9 +34,9 @@ O calor de cada módulo cresce com o logaritmo do fator de combustível (base 1,
 
 $$H = 12601 + 1000 \cdot \log_{1.5} f$$
 
-Calor acima do pedido pela receita dá bônus no estilo do EBF, mas só até **15.000 K** (30.000 K com **CNTI**). Com **NDPE** o bônus continua acima de 30.000 K, com retorno decrescente:
+Calor acima do pedido pela receita dá bônus no estilo do EBF, mas só até **15.000 K** (30.000 K com **CNTI**). Com **NDPE** o bônus continua acima de 30.000 K, com retorno decrescente (e = 0,85 na Forja de Energia, 0,8 nos demais):
 
-$$H_{OC} = 30000 + (H - 30000)^{e}, \quad e = 0.85 \;(0.85)\; | \;0.8$$
+$$H_{OC} = 30000 + (H - 30000)^{e}$$
 
 ## Paralelos
 
@@ -48,9 +48,9 @@ $$P = P_0 \cdot 2_{CTCDD} \cdot \left(1 + \tfrac{f_{eff}}{15}\right) \cdot \left
 
 ## Velocidade e voltagem
 
-Com **IGCC** as receitas ficam mais rápidas conforme o calor sobe, e **DOR** acrescenta um termo pelos paralelos do módulo:
+Com **IGCC** as receitas ficam mais rápidas conforme o calor sobe, e **DOR** acrescenta um termo pelos paralelos do módulo (k = 0,02 no plasma, 0,012 nos demais):
 
-$$m = H^{-0.01} \;/\; P^{k}, \quad k = 0.02 \;(0.02)\; | \;0.012$$
+$$m = H^{-0.01} \;/\; P^{k}$$
 
 Todo módulo processa a 2·10⁹ EU/t; **GISS** soma 10⁸ por fator efetivo e **NGMS** multiplica por 4 a cada anel. **TBF** deixa cada módulo escolher a própria voltagem.
 

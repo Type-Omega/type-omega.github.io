@@ -34,9 +34,9 @@ Each module's heat grows with the logarithm of the fuel factor (log base 1.5; wi
 
 $$H = 12601 + 1000 \cdot \log_{1.5} f$$
 
-Heat above a recipe's requirement gives EBF-style bonuses, but only up to **15,000 K** (30,000 K with **CNTI**). With **NDPE** the bonus keeps growing past 30,000 K with diminishing returns:
+Heat above a recipe's requirement gives EBF-style bonuses, but only up to **15,000 K** (30,000 K with **CNTI**). With **NDPE** the bonus keeps growing past 30,000 K with diminishing returns (e = 0.85 for the Power Forge, 0.8 for the others):
 
-$$H_{OC} = 30000 + (H - 30000)^{e}, \quad e = 0.85 \;(0.85)\; | \;0.8$$
+$$H_{OC} = 30000 + (H - 30000)^{e}$$
 
 ## Parallels
 
@@ -48,9 +48,9 @@ $$P = P_0 \cdot 2_{CTCDD} \cdot \left(1 + \tfrac{f_{eff}}{15}\right) \cdot \left
 
 ## Speed and voltage
 
-With **IGCC** recipes run faster as heat rises, and **DOR** adds a term from the module's parallels:
+With **IGCC** recipes run faster as heat rises, and **DOR** adds a term from the module's parallels (k = 0.02 for plasma, 0.012 for the others):
 
-$$m = H^{-0.01} \;/\; P^{k}, \quad k = 0.02 \;(0.02)\; | \;0.012$$
+$$m = H^{-0.01} \;/\; P^{k}$$
 
 Every module processes at 2·10⁹ EU/t; **GISS** adds 10⁸ per effective fuel factor and **NGMS** multiplies by 4 per ring. **TBF** lets each module set its own voltage.
 
