@@ -13,11 +13,19 @@
 <header class="top">
   <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
   <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
-    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides" class="on">Guides</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides" class="on">Guides</a><a href="docs.html" data-i18n="nav.docs">Docs</a><a href="changelog.html" data-i18n="nav.changelog">Changelog</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="credits.html" data-i18n="nav.credits">Credits</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
   <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
 </header>
-<section class="band guidepage">
-  <aside class="chapters" id="chapters"></aside>
+<section class="band hub" id="hub" hidden>
+  <h1 class="etitle" data-i18n="guides.title">Guides</h1>
+  <p class="lead" data-i18n="guides.lead">The quest book chapter by chapter, the long wiki articles and the megastructure guides, sorted by tier.</p>
+  <div class="chips" id="groups"></div>
+  <div class="chips tiers" id="gtiers"></div>
+  <p class="count" id="gcount"></p>
+  <div class="hcards" id="gcards"></div>
+</section>
+<section class="band guidepage" id="reader" hidden>
+  <aside class="chapters"><a href="guides.html" class="back" data-i18n="guides.all">← All guides</a><div id="chapters"></div></aside>
   <article id="chapter"></article>
 </section>
 <footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Generated from the game's own data.</footer>
@@ -28,7 +36,30 @@ i18n();
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const L = (o) => (o && (o[lang()] || o.en)) || '';
 const index = await (await fetch('data/guides.json')).json();
-let cid = new URLSearchParams(location.search).get('c') || index[0].id;
+let cid = new URLSearchParams(location.search).get('c');
+const TIERC = { Stone: '#a8a29e', Steam: '#c8a165', ULV: '#c8c8c8', LV: '#dcdcdc', MV: '#ff6400', HV: '#ffff1e', EV: '#a0a0a0', IV: '#f0f0f5', LuV: '#e99797', ZPM: '#7ec3c4', UV: '#7ebd57' };
+const ORDER = ['Stone', 'Steam', 'ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'Type I', 'Type II', 'Type III', 'Type Ω'];
+const GROUP = { en: { all: 'All', 'Type 0': 'Quest book', Wiki: 'Wiki articles', Megastructures: 'Megastructures', any: 'All tiers', guides: 'guides', quests: 'quests' },
+  pt: { all: 'Tudo', 'Type 0': 'Livro de quests', Wiki: 'Artigos da wiki', Megastructures: 'Megaestruturas', any: 'Todos os tiers', guides: 'guias', quests: 'quests' },
+  zh: { all: '全部', 'Type 0': '任务书', Wiki: '百科文章', Megastructures: '巨构', any: '全部等级', guides: '篇指南', quests: '个任务' } };
+const hub = await (await fetch('data/hub/guides.json')).json();
+let group = 'all', tier = '';
+function drawHub() {
+  const l = lang(), G = GROUP[l];
+  const groups = ['all', ...new Set(hub.map((c) => c.group))];
+  document.getElementById('groups').innerHTML = groups.map((g) => `<button data-g="${g}" class="${g === group ? 'on' : ''}">${G[g] || g}</button>`).join('');
+  document.querySelectorAll('#groups button').forEach((b) => b.onclick = () => { group = b.dataset.g; tier = ''; drawHub(); });
+  let rows = hub.filter((c) => group === 'all' || c.group === group);
+  const tiers = ORDER.filter((t) => rows.some((c) => c.tier === t));
+  document.getElementById('gtiers').innerHTML = tiers.length > 1 ? [`<button data-t="" class="${tier === '' ? 'on' : ''}">${G.any}</button>`].concat(tiers.map((t) =>
+    `<button data-t="${t}" class="${t === tier ? 'on' : ''}" style="--tc:${TIERC[t] || '#9fb4ff'}">${t}</button>`)).join('') : '';
+  document.querySelectorAll('#gtiers button').forEach((b) => b.onclick = () => { tier = b.dataset.t; drawHub(); });
+  if (tier) rows = rows.filter((c) => c.tier === tier);
+  document.getElementById('gcount').textContent = `${rows.length} ${G.guides}`;
+  document.getElementById('gcards').innerHTML = rows.map((c) => `<a class="hcard" href="${esc(c.href)}"><div class="hcover ${c.kind}">${c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : ''}</div>
+    <div class="hbody">${c.tier ? `<span class="tchip" style="--tc:${TIERC[c.tier] || '#9fb4ff'}">${esc(c.tier)}</span>` : ''} <small>${G[c.group] || c.group}</small>
+    <h3>${esc(L(c.title))}</h3><p>${esc(L(c.excerpt))}</p>${c.count ? `<small>${c.count} ${G.quests}</small>` : ''}</div></a>`).join('');
+}
 const cache = {};
 const T = { en: { tasks: 'Bring', open: 'Open in the wiki', side: 'optional' }, pt: { tasks: 'Entregar', open: 'Abrir na wiki', side: 'opcional' }, zh: { tasks: '提交', open: '在百科中打开', side: '可选' } };
 async function draw() {
@@ -43,7 +74,8 @@ async function draw() {
     ${q.text && L(q.text) ? `<p>${L(q.text)}</p>` : ''}
     ${q.tasks.length ? `<div class="gtasks">${t.tasks}: ${q.tasks.map((x) => `<a class="slot" ${x.wiki ? `href="entry.html?id=${encodeURIComponent(x.id)}"` : ''} title="${esc(x.id)}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : '<i></i>'}${x.n > 1 ? `<b>${x.n}</b>` : ''}</a>`).join('')}</div>` : ''}</div></section>`).join('');
 }
-draw(); onLang(draw);
+if (cid) { document.getElementById('reader').hidden = false; draw(); onLang(draw); }
+else { document.getElementById('hub').hidden = false; drawHub(); onLang(drawHub); }
 </script>
 </body>
 </html>

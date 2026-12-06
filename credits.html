@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credits — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides">Guides</a><a href="docs.html" data-i18n="nav.docs">Docs</a><a href="changelog.html" data-i18n="nav.changelog">Changelog</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="credits.html" class="on" data-i18n="nav.credits">Credits</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="band hub credits">
+  <h1 class="etitle" data-i18n="cr.title">Credits</h1>
+  <p class="lead" data-i18n="cr.lead">Who made Type Omega, the projects it builds on and every mod in the pack.</p>
+  <div class="mosaic" id="mosaic"></div>
+  <div id="body"></div>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script type="module">
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const L = (o) => (o && (o[lang()] || o.en)) || '';
+const c = await (await fetch('data/hub/credits.json')).json();
+const T = { en: { makers: 'Makers', refs: 'Built on and inspired by', mods: 'Mods in the pack', commits: 'commits', author: 'author', note: 'Collected from the GitHub contributors of the org repositories each time the site is built. Missing someone? Open an issue.' },
+  pt: { makers: 'Quem fez', refs: 'Base e inspiração', mods: 'Mods do pack', commits: 'commits', author: 'autor', note: 'Lista tirada dos contribuidores no GitHub dos repositórios da org a cada build do site. Faltou alguém? Abra uma issue.' },
+  zh: { makers: '制作者', refs: '依托与灵感', mods: '整合包模组', commits: '次提交', author: '作者', note: '每次构建网站时从组织仓库的 GitHub 贡献者中收集。如有遗漏，请提交 issue。' } };
+function draw() {
+  const t = T[lang()];
+  document.getElementById('mosaic').innerHTML = c.people.map((p) => `<a href="${esc(p.url)}" title="${esc(p.login)}"><img src="${esc(p.avatar)}&s=128" alt="${esc(p.login)}"></a>`).join('');
+  document.getElementById('body').innerHTML = `<h2>${t.makers} <small class="count">${c.people.length}</small></h2><ul>` +
+    c.people.map((p, i) => `<li><a href="${esc(p.url)}">${esc(p.login)}</a>${i === 0 ? `<span class="badge">${t.author}</span>` : ''} <small>${p.commits.toLocaleString()} ${t.commits} · ${p.repos.map(esc).join(', ')}</small></li>`).join('') +
+    `</ul><p class="count">${t.note}</p><h2>${t.refs}</h2><ul>` +
+    c.references.map((r) => `<li>${r.url ? `<a href="${esc(r.url)}">${esc(r.name)}</a>` : esc(r.name)} <small>— ${esc(r.what)}</small></li>`).join('') +
+    `</ul><h2>${t.mods} <small class="count">${c.mods.length}</small></h2><div class="modgrid">` +
+    c.mods.map((m) => `<a href="${esc(m.url || '#')}"><span>${esc(m.id)}</span><small>${esc(m.host)}</small></a>`).join('') + '</div>';
+}
+draw(); onLang(draw);
+</script>
+</body>
+</html>

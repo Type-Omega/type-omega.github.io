@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides">Guides</a><a href="docs.html" data-i18n="nav.docs">Docs</a><a href="changelog.html" class="on" data-i18n="nav.changelog">Changelog</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="credits.html" data-i18n="nav.credits">Credits</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="band hub">
+  <h1 class="etitle" data-i18n="cl.title">Changelog</h1>
+  <p class="lead" data-i18n="cl.lead">Every version of the modpack and of the org's mods, newest first.</p>
+  <div class="chips" id="projects"></div>
+  <div id="months"></div>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script type="module">
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const L = (o) => (o && (o[lang()] || o.en)) || '';
+const rel = await (await fetch('data/hub/changelog.json')).json();
+const T = { en: { all: 'All', notes: 'Release notes', pre: 'pre-release' }, pt: { all: 'Tudo', notes: 'Notas da versão', pre: 'pré-lançamento' }, zh: { all: '全部', notes: '发布说明', pre: '预发布' } };
+let project = 'all';
+function draw() {
+  const l = lang(), t = T[l];
+  const loc = l === 'pt' ? 'pt-BR' : l === 'zh' ? 'zh-CN' : 'en';
+  const projects = ['all', ...new Set(rel.map((r) => r.project))];
+  document.getElementById('projects').innerHTML = projects.map((p) => `<button data-p="${p}" class="${p === project ? 'on' : ''}">${p === 'all' ? t.all : esc(p)} <small>${p === 'all' ? rel.length : rel.filter((r) => r.project === p).length}</small></button>`).join('');
+  document.querySelectorAll('#projects button').forEach((b) => b.onclick = () => { project = b.dataset.p; draw(); });
+  const rows = rel.filter((r) => project === 'all' || r.project === project);
+  const months = new Map();
+  for (const r of rows) { const k = r.date.slice(0, 7); if (!months.has(k)) months.set(k, []); months.get(k).push(r); }
+  document.getElementById('months').innerHTML = [...months].map(([k, rs]) => `<h2 class="month">${new Date(k + '-01T12:00:00Z').toLocaleDateString(loc, { month: 'long', year: 'numeric' })}</h2>` +
+    rs.map((r) => `<div class="rel"><div class="day">${new Date(r.date).getUTCDate()}</div><div>
+      <span class="ptag">${esc(r.project)}</span><span class="tag ${r.pre ? 'pre' : ''}">${esc(r.tag)}${r.pre ? ' · ' + t.pre : ''}</span>
+      <h3><a href="${esc(r.url)}">${esc(r.name)}</a></h3><p>${esc(r.excerpt)}</p>
+      ${r.body ? `<details><summary>${t.notes}</summary><div class="md">${marked.parse(r.body)}</div></details>` : ''}</div></div>`).join('')).join('');
+}
+draw(); onLang(draw);
+</script>
+</body>
+</html>

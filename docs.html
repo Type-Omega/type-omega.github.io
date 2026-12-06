@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs — Type Omega</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
+  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides">Guides</a><a href="docs.html" class="on" data-i18n="nav.docs">Docs</a><a href="changelog.html" data-i18n="nav.changelog">Changelog</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="credits.html" data-i18n="nav.credits">Credits</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
+  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+</header>
+<section class="band hub">
+  <div id="list"><h1 class="etitle" data-i18n="docs.title">Documentation</h1>
+  <p class="lead" data-i18n="docs.lead">Installing, memory, Android, the pack's systems and how to contribute. Texts in English, from the README and the Dev-Doc.</p>
+  <div class="hcards" id="cards"></div></div>
+  <article class="docread md" id="read" hidden></article>
+</section>
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script type="module">
+import { i18n, lang, onLang } from './js/i18n.js';
+i18n();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const L = (o) => (o && (o[lang()] || o.en)) || '';
+const docs = await (await fetch('data/hub/docs.json')).json();
+const T = { en: { back: '← All docs', src: 'Source' }, pt: { back: '← Toda a documentação', src: 'Fonte' }, zh: { back: '← 全部文档', src: '来源' } };
+const d = new URLSearchParams(location.search).get('d');
+function draw() {
+  const t = T[lang()];
+  const doc = docs.find((x) => x.id === d);
+  document.getElementById('list').hidden = !!doc;
+  document.getElementById('read').hidden = !doc;
+  if (doc) {
+    document.title = `${L(doc.title)} — Type Omega`;
+    document.getElementById('read').innerHTML = `<p><a href="docs.html">${t.back}</a></p><h1 class="etitle">${esc(L(doc.title))}</h1>` +
+      marked.parse(L(doc.body)) + `<p class="count">${t.src}: <a href="${esc(doc.source)}">${esc(doc.source)}</a></p>`;
+    return;
+  }
+  const list = [...docs].sort((a, b) => b.pinned - a.pinned);
+  document.getElementById('cards').innerHTML = list.map((x) => `<a class="hcard" href="?d=${esc(x.id)}"><div class="hbody">
+    <h3>${esc(L(x.title))}${x.pinned ? '<span class="pinned">★</span>' : ''}</h3><p>${esc(L(x.excerpt))}</p></div></a>`).join('');
+}
+draw(); onLang(draw);
+</script>
+</body>
+</html>
