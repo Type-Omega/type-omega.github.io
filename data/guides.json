@@ -183,8 +183,8 @@
    "pt": "0,4 · Média Voltagem",
    "zh": "0.4 · 中压"
   },
-  "icon": "img/icons/gtceu/mv_machine_casing.png",
-  "count": 56,
+  "icon": "img/icons/gtceu/mv_machine_hull.png",
+  "count": 100,
   "entry": {
    "title": {
     "en": "Medium Voltage",
@@ -203,65 +203,6 @@
     "en": "Needed for: Reading 0.4, MV Versions, Magnetic Steel Rod and MV Electrolyzer.",
     "pt": "Serve para: Leitura 0,4, Versões MV, Haste de Aço Magnética e Eletrolisador MV.",
     "zh": "用于：读数 0.4、MV 版机器、磁化钢杆、MV 电解机。"
-   },
-   "tasks": []
-  },
-  "exit": {
-   "title": {
-    "en": "Kanthal Coil",
-    "pt": "Bobina de Kanthal",
-    "zh": "坎塔尔合金线圈"
-   },
-   "subtitle": {
-    "en": "Chapter exit",
-    "pt": "Saída do capítulo",
-    "zh": "章节出口"
-   },
-   "icon": "img/icons/gtceu/kanthal_coil_block.png",
-   "icon_id": "gtceu:kanthal_coil_block",
-   "role": "main",
-   "text": {
-    "en": "Finishes this chapter and opens 0.5 · End of MV.</p><p>Needed for: Kanthal in the Blast Furnace.",
-    "pt": "Finishes this chapter and opens 0.5 · End of MV.</p><p>Needed for: Kanthal in the Blast Furnace.",
-    "zh": "Finishes this chapter and opens 0.5 · End of MV.</p><p>Needed for: Kanthal in the Blast Furnace."
-   },
-   "tasks": [
-    {
-     "id": "gtceu:kanthal_coil_block",
-     "n": 1,
-     "icon": "img/icons/gtceu/kanthal_coil_block.png",
-     "wiki": false
-    }
-   ]
-  }
- },
- {
-  "id": "type0_5_end_of_mv",
-  "title": {
-   "en": "0.5 · End of MV",
-   "pt": "0,5 · Fim do MV",
-   "zh": "0.5 · 中压末期"
-  },
-  "icon": "img/icons/gtceu/kanthal_coil_block.png",
-  "count": 44,
-  "entry": {
-   "title": {
-    "en": "Kanthal in the Blast Furnace",
-    "pt": "Kanthal no Alto-Forno",
-    "zh": "高炉中的坎塔尔线圈"
-   },
-   "subtitle": {
-    "en": "Chapter start",
-    "pt": "Início do capítulo",
-    "zh": "章节开始"
-   },
-   "icon": "img/icons/gtceu/kanthal_coil_block.png",
-   "icon_id": "gtceu:kanthal_coil_block",
-   "role": "main",
-   "text": {
-    "en": "Needed for: Reading 0.5, Pyrolyse Oven and Phosphorus-Doped Boule.",
-    "pt": "Serve para: Leitura 0,5, Forno de Pirólise e Boule Dopada com Fósforo.",
-    "zh": "用于：读数 0.5、热解炉、掺磷单晶硅锭。"
    },
    "tasks": []
   },
@@ -460,9 +401,9 @@
  {
   "id": "type0_chem",
   "title": {
-   "en": "0 · Chemistry",
-   "pt": "0 · Química",
-   "zh": "0 · 化学"
+   "en": "Chemistry · Type 0",
+   "pt": "Química · Tipo 0",
+   "zh": "化学 · 0 型"
   },
   "icon": "img/icons/gtceu/sulfuric_acid_bucket.png",
   "count": 130,
