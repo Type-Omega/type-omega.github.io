@@ -260,3 +260,26 @@ body.thumb .detail{display:block;padding:0}body.thumb .stage.big{position:fixed;
 @keyframes rfill-du { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .rfill { animation: none; clip-path: none; } }
 .gtr .btn.copy, .craft .btn.copy { color: #e8e9ee; }
+/* Phones: one row for logo and language, the menu as a sideways strip under it; nothing wider than the screen. */
+html,body{overflow-x:clip}
+img,video,canvas,svg{max-width:100%}
+table{max-width:100%}
+.scrollx,pre{overflow-x:auto}
+@media(max-width:760px){
+  .top{flex-wrap:wrap;gap:8px 12px;padding:10px 14px}
+  .top .brand{order:1}
+  .lang{order:2;margin-left:auto}
+  .lang button{min-height:34px;min-width:38px;padding:4px 8px}
+  .top nav{order:3;flex-basis:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-bottom:4px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{flex:none;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:14px;scroll-snap-align:start}
+  .top nav a.on{border-color:var(--gold);color:var(--gold)}
+  .hero{min-height:auto;padding-bottom:24px}
+  .hero h1{font-size:clamp(32px,9vw,44px)}
+  .stage{height:52vh}
+  .search input{font-size:16px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .cta .btn{flex:1 1 140px;text-align:center}
+  .foot{font-size:13px;padding:18px 14px}
+}
