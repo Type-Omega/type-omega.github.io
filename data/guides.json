@@ -27,14 +27,7 @@
     "pt": "Serve para: Mapa (Xaero), Sua Base (FTB Chunks), EMI: Receitas e Usos, Ultimine e Pilão de Pederneira.",
     "zh": "用于：地图（Xaero）、你的基地（FTB Chunks）、EMI：配方与用途、连锁挖掘、燧石研钵。"
    },
-   "tasks": [
-    {
-     "id": "minecraft:campfire",
-     "n": 1,
-     "icon": null,
-     "wiki": false
-    }
-   ]
+   "tasks": []
   },
   "exit": {
    "title": {
@@ -127,12 +120,12 @@
  {
   "id": "type0_2_electricity",
   "title": {
-   "en": "0.2 · Electricity",
-   "pt": "0,2 · Eletricidade",
-   "zh": "0.2 · 电力"
+   "en": "0.2 · Low Voltage",
+   "pt": "0,2 · Baixa Voltagem",
+   "zh": "0.2 · 低压"
   },
-  "icon": "img/icons/gtceu/lv_steam_turbine.png",
-  "count": 69,
+  "icon": "img/icons/gtceu/lv_machine_hull.png",
+  "count": 116,
   "entry": {
    "title": {
     "en": "Electricity",
@@ -152,80 +145,7 @@
     "pt": "Serve para: Leitura 0,2, Como a Eletricidade Trabalha, Haste Magnética e Eletrolisador LV.",
     "zh": "用于：读数 0.2、电力如何工作、磁化铁杆、LV 电解机。"
    },
-   "tasks": [
-    {
-     "id": "gtceu:lv_steam_turbine",
-     "n": 1,
-     "icon": "img/icons/gtceu/lv_steam_turbine.png",
-     "wiki": false
-    }
-   ]
-  },
-  "exit": {
-   "title": {
-    "en": "LV Assembler",
-    "pt": "Montadora LV",
-    "zh": "LV 组装机"
-   },
-   "subtitle": {
-    "en": "Chapter exit",
-    "pt": "Saída do capítulo",
-    "zh": "章节出口"
-   },
-   "icon": "img/icons/gtceu/lv_assembler.png",
-   "icon_id": "gtceu:lv_assembler",
-   "role": "main",
-   "text": {
-    "en": "Finishes this chapter and opens 0.3 · Blast Furnace.</p><p>Needed for: ME Controller and Blast Furnace.",
-    "pt": "Finishes this chapter and opens 0.3 · Blast Furnace.</p><p>Needed for: ME Controller and Blast Furnace.",
-    "zh": "Finishes this chapter and opens 0.3 · Blast Furnace.</p><p>Needed for: ME Controller and Blast Furnace."
-   },
-   "tasks": [
-    {
-     "id": "gtceu:lv_assembler",
-     "n": 1,
-     "icon": "img/icons/gtceu/lv_assembler.png",
-     "wiki": false
-    }
-   ]
-  }
- },
- {
-  "id": "type0_3_blast_furnace",
-  "title": {
-   "en": "0.3 · Blast Furnace",
-   "pt": "0,3 · Alto-Forno",
-   "zh": "0.3 · 高炉"
-  },
-  "icon": "img/icons/gtceu/electric_blast_furnace.png",
-  "count": 47,
-  "entry": {
-   "title": {
-    "en": "Blast Furnace",
-    "pt": "Alto-Forno",
-    "zh": "高炉"
-   },
-   "subtitle": {
-    "en": "Chapter start",
-    "pt": "Início do capítulo",
-    "zh": "章节开始"
-   },
-   "icon": "img/icons/gtceu/electric_blast_furnace.png",
-   "icon_id": "gtceu:electric_blast_furnace",
-   "role": "main",
-   "text": {
-    "en": "Needed for: Reading 0.3, LV Voltage Coil, Cupronickel, Invar Plates and Frame, Maintenance Hatch, LV Buses and Hatches and 5 more.",
-    "pt": "Serve para: Leitura 0,3, Bobina de Tensão LV, Cuproníquel, Placas e Moldura de Invar, Hatch de Manutenção, Barramentos e Hatches LV e mais 5.",
-    "zh": "用于：读数 0.3、LV 电压线圈、白铜、殷钢板与框架、维护仓、LV 总线与仓室等 11 项。"
-   },
-   "tasks": [
-    {
-     "id": "gtceu:electric_blast_furnace",
-     "n": 1,
-     "icon": "img/icons/gtceu/electric_blast_furnace.png",
-     "wiki": false
-    }
-   ]
+   "tasks": []
   },
   "exit": {
    "title": {
@@ -284,14 +204,7 @@
     "pt": "Serve para: Leitura 0,4, Versões MV, Haste de Aço Magnética e Eletrolisador MV.",
     "zh": "用于：读数 0.4、MV 版机器、磁化钢杆、MV 电解机。"
    },
-   "tasks": [
-    {
-     "id": "gtceu:mv_machine_casing",
-     "n": 1,
-     "icon": "img/icons/gtceu/mv_machine_casing.png",
-     "wiki": false
-    }
-   ]
+   "tasks": []
   },
   "exit": {
    "title": {
@@ -350,14 +263,7 @@
     "pt": "Serve para: Leitura 0,5, Forno de Pirólise e Boule Dopada com Fósforo.",
     "zh": "用于：读数 0.5、热解炉、掺磷单晶硅锭。"
    },
-   "tasks": [
-    {
-     "id": "gtceu:kanthal_coil_block",
-     "n": 1,
-     "icon": "img/icons/gtceu/kanthal_coil_block.png",
-     "wiki": false
-    }
-   ]
+   "tasks": []
   },
   "exit": {
    "title": {
@@ -416,14 +322,7 @@
     "pt": "Serve para: Leitura 0,6, Motor HV, Olho do Ender, Baterias HV, Casco de Filtro e Suporte de Rotor HV.",
     "zh": "用于：读数 0.6、HV 电动马达、末影之眼、HV 电池、过滤器外壳、HV 转子支架。"
    },
-   "tasks": [
-    {
-     "id": "gtceu:hv_machine_hull",
-     "n": 1,
-     "icon": "img/icons/gtceu/hv_machine_hull.png",
-     "wiki": false
-    }
-   ]
+   "tasks": []
   },
   "exit": {
    "title": {
@@ -462,7 +361,7 @@
    "zh": "0.7 · 月球"
   },
   "icon": null,
-  "count": 63,
+  "count": 52,
   "entry": {
    "title": {
     "en": "To the Moon",
@@ -482,14 +381,7 @@
     "pt": "Serve para: Leitura 0,7, Casco de Montagem de Foguetes, Plataforma de Lançamento, Gravador a Laser HV, Ogiva, Aletas e mais 2.",
     "zh": "用于：读数 0.7、火箭装配外壳、发射台、HV 激光蚀刻机、火箭鼻锥、尾翼等 8 项。"
    },
-   "tasks": [
-    {
-     "id": "typeomega:national_dispatch_center",
-     "n": 1,
-     "icon": "img/icons/typeomega/national_dispatch_center.png",
-     "wiki": true
-    }
-   ]
+   "tasks": []
   },
   "exit": {
    "title": {
@@ -506,9 +398,9 @@
    "icon_id": "ad_astra:moon_globe",
    "role": "main",
    "text": {
-    "en": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ice, Lunar Ores and 3 more.",
-    "pt": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ice, Lunar Ores and 3 more.",
-    "zh": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ice, Lunar Ores and 3 more."
+    "en": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ores, Desh and 2 more.",
+    "pt": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ores, Desh and 2 more.",
+    "zh": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ores, Desh and 2 more."
    },
    "tasks": []
   }
@@ -521,7 +413,7 @@
    "zh": "0.8 · 聚变"
   },
   "icon": "img/icons/gtceu/helium_3_bucket.png",
-  "count": 71,
+  "count": 69,
   "entry": {
    "title": {
     "en": "A Star on Earth",
@@ -561,6 +453,58 @@
     "en": "Needed for: Type I · Mars.",
     "pt": "Serve para: Tipo I · Marte.",
     "zh": "用于：I 型 · 火星。"
+   },
+   "tasks": []
+  }
+ },
+ {
+  "id": "type0_chem",
+  "title": {
+   "en": "0 · Chemistry",
+   "pt": "0 · Química",
+   "zh": "0 · 化学"
+  },
+  "icon": "img/icons/gtceu/sulfuric_acid_bucket.png",
+  "count": 130,
+  "entry": {
+   "title": {
+    "en": "Chemistry · Type 0",
+    "pt": "Química · Tipo 0",
+    "zh": "化学 · 0 型"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/sulfuric_acid_bucket.png",
+   "icon_id": "gtceu:sulfuric_acid_bucket",
+   "role": "main",
+   "text": {
+    "en": "Every chemical of Type 0 in one place, line by line: wood and steam, electrolysis and gases, sulfur and acids, nitrogen, organics and plastics, oil, aluminium and silicon, titanium and platinum, boron and Zip-D, and fusion fuels. Each quest opens with the Type 0 chapter that brings its machine.",
+    "pt": "Toda a química do Tipo 0 num lugar só, linha por linha: madeira e vapor, eletrólise e gases, enxofre e ácidos, nitrogênio, orgânicos e plásticos, petróleo, alumínio e silício, titânio e platina, boro e Zip-D, e combustíveis de fusão. Cada quest abre com o capítulo do Tipo 0 que traz a máquina dela.",
+    "zh": "0 型的全部化学集中在一处，按产线排列：木材与蒸汽、电解与气体、硫与酸、氮、有机物与塑料、石油、铝与硅、钛与铂、硼与 Zip-D、聚变燃料。每个任务随带来其机器的 0 型章节开放。"
+   },
+   "tasks": []
+  },
+  "exit": {
+   "title": {
+    "en": "Type 0 Chemist",
+    "pt": "Químico do Tipo 0",
+    "zh": "0 型化学家"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/typeomega/zip_d_rocket_fuel_bucket.png",
+   "icon_id": "typeomega:zip_d_rocket_fuel_bucket",
+   "role": "main",
+   "text": {
+    "en": "Zip-D, PTFE, epoxy, titanium, platinum, aluminium, silicone and diesel: the chemistry Type 0 asks for is in your hands.",
+    "pt": "Zip-D, PTFE, epóxi, titânio, platina, alumínio, silicone e diesel: a química que o Tipo 0 pede está nas suas mãos.",
+    "zh": "Zip-D、PTFE、环氧树脂、钛、铂、铝、硅橡胶和柴油：0 型所需的化学已尽在掌握。"
    },
    "tasks": []
   }
