@@ -151,26 +151,39 @@ const side = (xs, items, fluids, l) => {
   const cells = (arr, n, f) => Array.from({ length: n }, (_, i) => gslot(arr[i], f, l)).join('');
   return `<div class="gside">${ni ? `<div class="ggrid" style="--cols:${cols}">${cells(it, ni, false)}</div>` : ''}${nf ? `<div class="ggrid" style="--cols:${Math.max(cols, Math.min(nf, 3))}">${cells(fl, nf, true)}</div>` : ''}</div>`;
 };
+const slotInner = (x, fluid, l) => x ? link(x, `<span class="rslot" title="${esc((x.name?.[l] || x.id) + (fluid ? ' · ' + amount(x) : ''))}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : fluid ? '<i class="fluid"></i>' : ''}<b>${fluid ? amount(x) : x.n > 1 ? x.n : ''}</b>${x.chance < 10000 ? `<em>${+(x.chance / 100).toFixed(2)}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`) : '';
 const alRecipe = (r, l, t) => {
-  const secs = Math.min(Math.max(r.t / 20, 0.5), 8);
+  const S = 2, secs = Math.min(Math.max(r.t / 20, 0.5), 8);
   const it = r.in.filter((x) => x.cap !== 'fluid'), fl = r.in.filter((x) => x.cap === 'fluid');
   const outIt = r.out.filter((x) => x.cap !== 'fluid');
-  const cells = (arr, n, f) => Array.from({ length: n }, (_, i) => gslot(arr[i], f, l)).join('');
-  return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel gal">
-    <div class="gside">
-      <div class="ggrid" style="--cols:4">${cells(it, 16, false)}</div>
-      <div class="ggrid" style="--cols:4">${cells(fl, 4, true)}</div>
-    </div>
-    <span class="gbar gwide" style="background-image:url(textures/gtgui/progress_bar_assembly_line.png)"><i style="background-image:url(textures/gtgui/progress_bar_assembly_line.png);animation-duration:${secs}s"></i></span>
-    <span class="gbar gal-arrow" style="background-image:url(textures/gtgui/progress_bar_assembly_line_arrow.png)"><i style="background-image:url(textures/gtgui/progress_bar_assembly_line_arrow.png);animation-duration:${secs}s"></i></span>
-    <div class="gside"><div class="ggrid" style="--cols:1">${cells(outIt, Math.max(outIt.length, 1), false)}</div></div>
-  </div>
+  const rw = (x, y, w, h, content, cls = '', extra = '') => `<span class="rw${cls ? ' ' + cls : ''}" style="left:${x * S}px;top:${y * S}px;width:${w * S}px;height:${h * S}px${extra}">${content}</span>`;
+  const parts = [];
+  for (let i = 0; i < 16; i++) {
+    const col = i % 4, row = (i / 4) | 0;
+    parts.push(rw(4 + col * 18, 4 + row * 18, 18, 18, tex({ img: 'textures/gtgui/slot.png', u: 0, v: 0, uw: 1, vh: 1 }, 18 * S, 18 * S) + slotInner(it[i], false, l)));
+  }
+  parts.push(rw(76, 10, 54, 72, tex({
+    emptyBarArea: { img: 'textures/gtgui/progress_bar_assembly_line.png', u: 0, v: 0, uw: 1, vh: 0.5 },
+    filledBarArea: { img: 'textures/gtgui/progress_bar_assembly_line.png', u: 0, v: 0.5, uw: 1, vh: 0.5 },
+    fillDirection: 'LEFT_TO_RIGHT'
+  }, 54 * S, 72 * S), 'rprog', `;--dur:${secs}s`));
+  for (let row = 0; row < 4; row++) {
+    parts.push(rw(94, 15 + row * 18, 18, 18, tex({ img: 'textures/gtgui/fluid_slot.png', u: 0, v: 0, uw: 1, vh: 1 }, 18 * S, 18 * S) + slotInner(fl[row], true, l)));
+  }
+  parts.push(rw(130, 10, 18, 18, tex({ img: 'textures/gtgui/slot.png', u: 0, v: 0, uw: 1, vh: 1 }, 18 * S, 18 * S) + slotInner(outIt[0], false, l)));
+  parts.push(rw(134, 28, 10, 18, tex({
+    emptyBarArea: { img: 'textures/gtgui/progress_bar_assembly_line_arrow.png', u: 0, v: 0, uw: 1, vh: 0.5 },
+    filledBarArea: { img: 'textures/gtgui/progress_bar_assembly_line_arrow.png', u: 0, v: 0.5, uw: 1, vh: 0.5 },
+    fillDirection: 'DOWN_TO_UP'
+  }, 10 * S, 18 * S), 'rprog', `;--dur:${secs}s`));
+  parts.push(rw(130, 46, 18, 18, tex({ img: 'textures/gtgui/slot.png', u: 0, v: 0, uw: 1, vh: 1 }, 18 * S, 18 * S)));
+  return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel rui" style="width:${152 * S}px;height:${91 * S}px">${parts.join('')}</div>
   <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`;
 };
 const gtRecipe = (r, l, t) => {
-  if (r.type === 'gtceu:assembly_line') return alRecipe(r, l, t);
+  if (r.type === 'gtceu:assembly_line' || r.type === 'gtna:assembler_module') return alRecipe(r, l, t);
   if (UI && UI[r.type]) return uiRecipe(r, l, t);
-  const [ii, fi, io, fo] = r.lay || [0, 0, 0, 0], b = bar(r.type), secs = Math.min(Math.max(r.t / 20, 0.5), 8);
+  const [ii0, fi, io, fo] = r.lay || [0, 0, 0, 0], ii = r.type === 'minecraft:crafting' ? Math.max(ii0, 9) : ii0, b = bar(r.type), secs = Math.min(Math.max(r.t / 20, 0.5), 8);
   return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel">
   ${side(r.in, ii, fi, l)}<span class="gbar${b === 'assembly_line' ? ' gwide' : ''}" style="background-image:url(textures/gtgui/progress_bar_${b}.png)"><i style="background-image:url(textures/gtgui/progress_bar_${b}.png);animation-duration:${secs}s"></i></span>${side(r.out, io, fo, l)}</div>
   <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`;

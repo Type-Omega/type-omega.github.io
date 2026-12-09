@@ -1045,8 +1045,6 @@ table { max-width: 100%; }
 .gslot em { position: absolute; left: 1px; top: 0; font: 600 10px/1 var(--font-sans); font-style: normal; color: #ffd54f; text-shadow: 1px 1px 0 #3f3f3f; }
 .gbar { position: relative; width: 40px; height: 40px; background-size: 40px 80px; background-position: 0 0; image-rendering: pixelated; flex: none; }
 .gbar.gwide { width: 108px; height: 144px; background-size: 108px 288px; }
-.gbar.gal-arrow { width: 20px; height: 36px; background-size: 20px 72px; }
-.gpanel.gal { gap: 10px; }
 .gbar i {
   position: absolute; left: 0; top: 0; height: 100%; width: 0;
   background-size: inherit; background-position: 0 100%; background-repeat: no-repeat;
@@ -1060,13 +1058,14 @@ table { max-width: 100%; }
 .rtx { position: absolute; inset: 0; background-repeat: no-repeat; image-rendering: pixelated; }
 .rslot { position: absolute; inset: 0; display: block; }
 .rslot img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); image-rendering: pixelated; }
+.rslot i.fluid { position: absolute; inset: 2px; background: linear-gradient(#4a7fd0, #2b4f8c); opacity: 0.85; }
 .rslot b { position: absolute; right: 1px; bottom: 0; white-space: nowrap; font: 600 11px/1 var(--font-sans); color: #fff; text-shadow: 1px 1px 0 #3f3f3f; }
 .rslot em { position: absolute; left: 1px; top: 0; font: 600 10px/1 var(--font-sans); font-style: normal; color: #ffd54f; text-shadow: 1px 1px 0 #3f3f3f; }
 .rfill { position: absolute; inset: 0; overflow: hidden; animation: rfill var(--dur, 3s) linear infinite; }
 .rfill.LEFT_TO_RIGHT { clip-path: inset(0 100% 0 0); animation-name: rfill-lr; }
 .rfill.RIGHT_TO_LEFT { animation-name: rfill-rl; }
 .rfill.UP_TO_DOWN { animation-name: rfill-ud; }
-.rfill.DOWN_TO_UP { animation-name: rfill-du; }
+.rfill.DOWN_TO_UP { clip-path: inset(100% 0 0 0); animation-name: rfill-du; }
 @keyframes rfill-lr { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes rfill-rl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
 @keyframes rfill-ud { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
