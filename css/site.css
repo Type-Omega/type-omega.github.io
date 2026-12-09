@@ -1045,6 +1045,8 @@ table { max-width: 100%; }
 .gslot em { position: absolute; left: 1px; top: 0; font: 600 10px/1 var(--font-sans); font-style: normal; color: #ffd54f; text-shadow: 1px 1px 0 #3f3f3f; }
 .gbar { position: relative; width: 40px; height: 40px; background-size: 40px 80px; background-position: 0 0; image-rendering: pixelated; flex: none; }
 .gbar.gwide { width: 108px; height: 144px; background-size: 108px 288px; }
+.gbar.gal-arrow { width: 20px; height: 36px; background-size: 20px 72px; }
+.gpanel.gal { gap: 10px; }
 .gbar i {
   position: absolute; left: 0; top: 0; height: 100%; width: 0;
   background-size: inherit; background-position: 0 100%; background-repeat: no-repeat;

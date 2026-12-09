@@ -151,7 +151,24 @@ const side = (xs, items, fluids, l) => {
   const cells = (arr, n, f) => Array.from({ length: n }, (_, i) => gslot(arr[i], f, l)).join('');
   return `<div class="gside">${ni ? `<div class="ggrid" style="--cols:${cols}">${cells(it, ni, false)}</div>` : ''}${nf ? `<div class="ggrid" style="--cols:${Math.max(cols, Math.min(nf, 3))}">${cells(fl, nf, true)}</div>` : ''}</div>`;
 };
+const alRecipe = (r, l, t) => {
+  const secs = Math.min(Math.max(r.t / 20, 0.5), 8);
+  const it = r.in.filter((x) => x.cap !== 'fluid'), fl = r.in.filter((x) => x.cap === 'fluid');
+  const outIt = r.out.filter((x) => x.cap !== 'fluid');
+  const cells = (arr, n, f) => Array.from({ length: n }, (_, i) => gslot(arr[i], f, l)).join('');
+  return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel gal">
+    <div class="gside">
+      <div class="ggrid" style="--cols:4">${cells(it, 16, false)}</div>
+      <div class="ggrid" style="--cols:4">${cells(fl, 4, true)}</div>
+    </div>
+    <span class="gbar gwide" style="background-image:url(textures/gtgui/progress_bar_assembly_line.png)"><i style="background-image:url(textures/gtgui/progress_bar_assembly_line.png);animation-duration:${secs}s"></i></span>
+    <span class="gbar gal-arrow" style="background-image:url(textures/gtgui/progress_bar_assembly_line_arrow.png)"><i style="background-image:url(textures/gtgui/progress_bar_assembly_line_arrow.png);animation-duration:${secs}s"></i></span>
+    <div class="gside"><div class="ggrid" style="--cols:1">${cells(outIt, Math.max(outIt.length, 1), false)}</div></div>
+  </div>
+  <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`;
+};
 const gtRecipe = (r, l, t) => {
+  if (r.type === 'gtceu:assembly_line') return alRecipe(r, l, t);
   if (UI && UI[r.type]) return uiRecipe(r, l, t);
   const [ii, fi, io, fo] = r.lay || [0, 0, 0, 0], b = bar(r.type), secs = Math.min(Math.max(r.t / 20, 0.5), 8);
   return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel">
