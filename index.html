@@ -2,42 +2,195 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Type Omega — GregTech megafactories</title>
+<title>Type Omega — GregTech megafactories &amp; Wiki</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('to-theme')||'dark';}catch{}</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
-  <nav><a class="on" href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
-    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides">Guides</a><a href="docs.html" data-i18n="nav.docs">Docs</a><a href="changelog.html" data-i18n="nav.changelog">Changelog</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="credits.html" data-i18n="nav.credits">Credits</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
-  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"><span>TYPE OMEGA</span></a>
+  <nav>
+    <a class="on" href="./" data-i18n="nav.home">Home</a>
+    <a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a>
+    <a href="progression.html" data-i18n="nav.prog">Progression</a>
+    <a href="guides.html" data-i18n="nav.guides">Guides</a>
+    <a href="docs.html" data-i18n="nav.docs">Docs</a>
+    <a href="changelog.html" data-i18n="nav.changelog">Changelog</a>
+    <a href="modpack.html" data-i18n="nav.pack">Modpack</a>
+    <a href="credits.html" data-i18n="nav.credits">Credits</a>
+    <a href="https://github.com/Type-Omega" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <div class="header-controls">
+    <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Atelier</span></button>
+    <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+  </div>
 </header>
-<section class="hero">
-  <div>
-    <h1 data-i18n-html="hero.title">From a steam boiler<br>to <em>lifting a star.</em></h1>
-    <p data-i18n="hero.lead">Type Omega is a GregTech modpack about megafactories: real chemistry, long production lines and
-      megastructures you build block by block, from Type 0 to a star-harvesting civilisation.</p>
-    <form class="search" action="wiki.html"><input name="q" data-i18n-ph="hero.search" placeholder="Search machines, items, megastructures…"></form>
-    <div class="cta"><a class="btn gold" href="https://github.com/Type-Omega/TypeOmega/releases" data-i18n="hero.get">Get the modpack</a>
-      <a class="btn" href="megas.html" data-i18n="hero.megas">Explore megastructures</a></div>
-  </div>
-  <div class="stage">
-    <div class="viewer" id="hero3d"></div>
-    <a class="tag" href="mega.html?id=star_lifter">OC-II-SLF · STAR LIFTER ↗</a>
-    <div class="hint" data-i18n="hero.hint">Drag to orbit · scroll to zoom</div>
-  </div>
-</section>
-<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Megastructure shapes after
-  Gigastructural Engineering &amp; More and Sparble's Stellar Hyperconstructs (Stellaris mods), used with credit.</footer>
+
+<main>
+  <section class="star-hero">
+    <div>
+      <div class="star-mast"><span class="dot" aria-hidden="true"></span><span>TYPE OMEGA · KARDASHEV WIKI</span></div>
+      <h1 data-i18n-html="hero.title">From a steam boiler<br>to <em>lifting a star.</em></h1>
+      <p class="lead" data-i18n="hero.lead">Type Omega is a GregTech modpack about megafactories: real chemistry, long production lines and megastructures you build block by block, from Type 0 to a star-harvesting civilisation.</p>
+      <form class="search" action="wiki.html">
+        <input name="q" data-i18n-ph="hero.search" placeholder="Search machines, items, megastructures…">
+        <button type="submit">→</button>
+      </form>
+      <div class="cta">
+        <a class="btn gold" href="https://github.com/Type-Omega/TypeOmega/releases" data-i18n="hero.get">Get the modpack</a>
+        <a class="btn" href="wiki.html" data-i18n="hero.wiki">Browse Wiki</a>
+        <a class="btn" href="megas.html" data-i18n="hero.megas">Explore megastructures</a>
+      </div>
+      <div class="hero-meta" id="hero-meta">
+        <div><span>PLATFORM</span><b>MC 1.20.1 · GTCEu</b></div>
+        <div><span>WIKI ENTRIES</span><b id="meta-entries">—</b></div>
+        <div><span>MEGASTRUCTURES</span><b id="meta-megas">—</b></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="orbital" aria-hidden="true"></div>
+      <div class="orbital orbital-two" aria-hidden="true"></div>
+      <div class="art-caption"><span>KARDASHEV TYPE II</span><b>STAR LIFTER</b></div>
+      <div class="viewer" id="hero3d"></div>
+      <a class="tag" href="mega.html?id=star_lifter">OC-II-SLF · STAR LIFTER ↗</a>
+      <div class="hint" data-i18n="hero.hint">Drag to orbit · scroll to zoom</div>
+    </div>
+  </section>
+
+  <section class="home-reading-sheet">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow" data-i18n="home.mods.eyebrow">Modpack ecosystem</p>
+        <h2 data-i18n="home.mods.title">From steam boilers to stellar megastructures.</h2>
+      </div>
+      <p data-i18n="home.mods.lead">Pick a module to open its encyclopedia entries, recipe screens, and progression guides.</p>
+    </div>
+
+    <div class="mod-grid" id="mod-grid"></div>
+
+    <div class="browse-types">
+      <p class="eyebrow" data-i18n="home.types.eyebrow">Browse by category</p>
+      <h2 data-i18n="home.types.title">Quick encyclopedia index</h2>
+      <div class="type-links" id="type-links"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Megastructure shapes after Gigastructural Engineering &amp; More and Sparble's Stellar Hyperconstructs (Stellaris mods), used with credit.</footer>
+
 <script type="module">
 import { mountViewer } from './js/viewer.js';
-import { i18n } from './js/i18n.js';
+import { i18n, lang, onLang } from './js/i18n.js';
+import { initTheme, applyTheme, currentTheme } from './js/theme.js';
 i18n();
+initTheme();
+onLang(() => { applyTheme(currentTheme()); drawHome(); });
 mountViewer(document.getElementById('hero3d'), { id: 'star_lifter' });
+
+const mods = await (await fetch('data/wiki/mods.json')).json();
+const megas = await (await fetch('data/megas/index.json')).json();
+
+const sumCounts = (m) => Object.values(m.counts || {}).reduce((a, b) => a + b, 0);
+const totalEntries = mods.filter((m) => m.content).reduce((a, m) => a + sumCounts(m), 0);
+document.getElementById('meta-entries').textContent = totalEntries.toLocaleString();
+document.getElementById('meta-megas').textContent = megas.length.toLocaleString();
+
+const LABELS = {
+  en: {
+    multiblock: 'Multiblocks', machine: 'Machines', part: 'Hatches & buses', ae2: 'AE2', block: 'Blocks', item: 'Items',
+    guide: 'Open guide →', browse: 'entries ↗', explore: 'Explore →',
+    coreDesc: 'Real industrial chemistry, primitive steam multiblocks, and Type 0–Ω megastructures.',
+    gtnaDesc: 'Endgame multiblocks, wireless steam, ME pattern buffers, and modular GT ports.',
+    megaDesc: 'Block-by-block planetary, stellar, and galactic structures rendered in 3D.',
+    progDesc: 'Quest book chapters, tier progression from Stone to Fusion, and modpack docs.'
+  },
+  pt: {
+    multiblock: 'Multiblocos', machine: 'Máquinas', part: 'Hatches e barramentos', ae2: 'AE2', block: 'Blocos', item: 'Itens',
+    guide: 'Ver guia →', browse: 'verbetes ↗', explore: 'Explorar →',
+    coreDesc: 'Química industrial real, multiblocos a vapor e megaestruturas do Tipo 0 ao Ω.',
+    gtnaDesc: 'Multiblocos de fim de jogo, vapor sem fio, buffers ME e ports modulares.',
+    megaDesc: 'Estruturas planetárias, estelares e galácticas bloco a bloco em 3D.',
+    progDesc: 'Capítulos do livro de quests, progressão por tier e documentação do pack.'
+  },
+  zh: {
+    multiblock: '多方块', machine: '机器', part: '仓室与总线', ae2: 'AE2', block: '方块', item: '物品',
+    guide: '查看指南 →', browse: '条词条 ↗', explore: '浏览 →',
+    coreDesc: '真实工业化学、蒸汽多方块，以及从 0 型到 Ω 型的巨型结构。',
+    gtnaDesc: '终局多方块、无线蒸汽网络、ME 样板总成与模块化仓室。',
+    megaDesc: '逐块建造的行星级、恒星级与星系级 3D 巨构展示。',
+    progDesc: '任务书章节、从石器到聚变的阶段路线图与整合包文档。'
+  }
+};
+
+function drawHome() {
+  const l = lang(), L = LABELS[l] || LABELS.en;
+  const core = mods.find((m) => m.id === 'typeomega') || { counts: {} };
+  const gtna = mods.find((m) => m.id === 'gtna') || { counts: {} };
+
+  const cards = [
+    {
+      num: '01', code: 'TYPEOMEGA', title: 'TypeOmega Core', href: 'wiki.html?mod=typeomega',
+      guideHref: 'wiki.html?mod=typeomega&kind=about', icon: 'img/icons/typeomega/assembly_yard.png',
+      desc: L.coreDesc, counts: core.counts, total: sumCounts(core)
+    },
+    {
+      num: '02', code: 'GTNA', title: 'GregTech: Nexus Addon', href: 'wiki.html?mod=gtna',
+      guideHref: 'wiki.html?mod=gtna&kind=about', icon: 'img/icons/gtna/chemical_plant.png',
+      desc: L.gtnaDesc, counts: gtna.counts, total: sumCounts(gtna)
+    },
+    {
+      num: '03', code: 'MEGAS', title: 'Megastructures', href: 'megas.html',
+      guideHref: 'progression.html', icon: 'img/icons/typeomega/birch_world.png',
+      desc: L.megaDesc, counts: {}, total: megas.length, customLink: L.explore
+    },
+    {
+      num: '04', code: 'GUIDES', title: 'Quest Book & Guides', href: 'guides.html',
+      guideHref: 'modpack.html', icon: 'assets/favicon.png',
+      desc: L.progDesc, counts: {}, total: null, customLink: L.guide
+    }
+  ];
+
+  document.getElementById('mod-grid').innerHTML = cards.map((c) => {
+    const tags = Object.entries(c.counts || {}).slice(0, 4).map(([k, v]) => `<span>${L[k] || k} ${v}</span>`).join('');
+    return `<article class="mod-card">
+      <a class="mod-art" href="${c.href}">
+        <span class="project-index">${c.num}</span>
+        <span class="home-mod-code">${c.code}</span>
+        <img src="${c.icon}" alt="${c.title}" onerror="this.style.display='none'">
+      </a>
+      <div class="mod-info">
+        <p class="home-release"><span>${c.code}</span><b>${c.total !== null ? `${c.total} ${c.customLink ? '' : L.browse.replace(' ↗','')}` : 'Docs'}</b></p>
+        <h3><a href="${c.href}">${c.title} ↗</a></h3>
+        <p>${c.desc}</p>
+        ${tags ? `<div class="mod-type-counts">${tags}</div>` : ''}
+        <div class="card-bottom">
+          <a href="${c.guideHref}">${L.guide}</a>
+          <a href="${c.href}">${c.total !== null ? `${c.total} ${L.browse}` : L.explore}</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  const catTotals = {};
+  for (const m of mods.filter((x) => x.content)) {
+    for (const [k, v] of Object.entries(m.counts || {})) catTotals[k] = (catTotals[k] || 0) + v;
+  }
+  const cats = ['multiblock', 'machine', 'part', 'ae2', 'block', 'item'];
+  document.getElementById('type-links').innerHTML = cats
+    .filter((k) => catTotals[k])
+    .map((k) => `<a href="wiki.html?kind=${k}"><span>${L[k] || k}</span><b>${catTotals[k].toLocaleString()}</b></a>`)
+    .concat([
+      `<a href="megas.html"><span>Megastructures</span><b>${megas.length}</b></a>`,
+      `<a href="guides.html"><span>Quest Book</span><b>→</b></a>`
+    ]).join('');
+}
+
+drawHome();
 </script>
 </body>
 </html>

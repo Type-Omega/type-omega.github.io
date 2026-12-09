@@ -9,85 +9,131 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('to-theme')||'dark';}catch{}</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
-  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
-    <a href="wiki.html" data-i18n="nav.wiki" class="on">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides">Guides</a><a href="docs.html" data-i18n="nav.docs">Docs</a><a href="changelog.html" data-i18n="nav.changelog">Changelog</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="credits.html" data-i18n="nav.credits">Credits</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
-  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
-</header>
-<section class="entrypage">
-  <p class="crumb"><a href="wiki.html" data-i18n="nav.wiki">Wiki</a> / <a id="modlink"></a> / <a id="kindlink"></a> / <span id="crumbname"></span></p>
-  <div class="ehero">
-    <div class="ehtext">
-      <span class="ekind" id="kind"></span>
-      <h1 id="name" class="etitle"></h1>
-      <p class="esub" id="sub"></p>
-      <div class="etiers" id="etiers"></div>
-    </div>
-    <a class="ehpic" id="heropic"><img id="icon" alt=""></a>
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"><span>TYPE OMEGA</span></a>
+  <nav>
+    <a href="./" data-i18n="nav.home">Home</a>
+    <a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a class="on" href="wiki.html" data-i18n="nav.wiki">Wiki</a>
+    <a href="progression.html" data-i18n="nav.prog">Progression</a>
+    <a href="guides.html" data-i18n="nav.guides">Guides</a>
+    <a href="docs.html" data-i18n="nav.docs">Docs</a>
+    <a href="changelog.html" data-i18n="nav.changelog">Changelog</a>
+    <a href="modpack.html" data-i18n="nav.pack">Modpack</a>
+    <a href="credits.html" data-i18n="nav.credits">Credits</a>
+    <a href="https://github.com/Type-Omega" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <div class="header-controls">
+    <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Atelier</span></button>
+    <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
   </div>
-  <nav class="anchors" id="anchors"></nav>
-  <article class="earticle">
-    <section id="s-intro" class="md"></section>
-    <section id="s-params" hidden><h2 data-t="params"></h2><table class="ptable" id="params"></table></section>
-    <section id="s-guide" class="md"></section>
-    <section id="s-tooltip" hidden><h2 data-t="tooltip"></h2>
-      <div class="ttswitch"><button data-mode="short" class="on" data-t="ttshort"></button><button data-mode="full" data-t="ttfull"></button></div>
-      <div class="mc-tooltip" id="tooltip"></div></section>
-    <section id="s-tiers" hidden><h2 data-t="tiers"></h2><div id="tiers"></div></section>
-    <section id="s-craft" hidden><h2 data-t="craft"></h2><div id="craft"></div></section>
-    <section id="s-uses" hidden><h2 data-t="used"></h2><div class="recipes" id="uses"></div></section>
-    <section id="s-data"><h2 data-t="data"></h2><dl class="edata" id="data"></dl></section>
-    <section id="s-structure" hidden><h2 data-t="structure"></h2>
-      <a class="render" id="renderlink"><img id="render" alt=""></a><p class="caption" data-t="renderNote"></p></section>
-  </article>
-</section>
-<div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
+</header>
+
+<main class="encyclopedia-entry">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="wiki.html" data-i18n="nav.wiki">Wiki</a> / <a id="modlink"></a> / <a id="kindlink"></a> / <span id="crumbname"></span>
+  </nav>
+
+  <div class="entry-layout-grid">
+    <div class="entry-content">
+      <div class="entry-title-row">
+        <a class="entry-title-icon" id="heropic"><img id="icon" alt=""></a>
+        <div>
+          <span class="ekind" id="kind"></span>
+          <h1 id="name"></h1>
+          <p class="entry-english" id="sub"></p>
+          <div class="etiers" id="etiers"></div>
+        </div>
+      </div>
+
+      <details class="entry-toc" id="toc-box" open>
+        <summary><b id="toc-title">Contents</b><span id="toc-toggle">hide / show</span></summary>
+        <ol class="toc-list" id="anchors"></ol>
+      </details>
+
+      <article class="earticle prose">
+        <section id="s-intro" class="md"></section>
+        <section id="s-params" hidden><h2 data-t="params"></h2><table class="ptable" id="params"></table></section>
+        <section id="s-guide" class="md"></section>
+        <section id="s-tooltip" hidden><h2 data-t="tooltip"></h2>
+          <div class="ttswitch"><button type="button" data-mode="short" class="on" data-t="ttshort"></button><button type="button" data-mode="full" data-t="ttfull"></button></div>
+          <div class="mc-tooltip" id="tooltip"></div>
+        </section>
+        <section id="s-tiers" hidden><h2 data-t="tiers"></h2><div id="tiers"></div></section>
+        <section id="s-craft" hidden><h2 data-t="craft"></h2><div id="craft"></div></section>
+        <section id="s-uses" hidden><h2 data-t="used"></h2><div class="recipes" id="uses"></div></section>
+        <section id="s-structure" hidden><h2 data-t="structure"></h2>
+          <a class="render" id="renderlink"><img id="render" alt=""></a>
+          <p class="caption" data-t="renderNote"></p>
+        </section>
+      </article>
+    </div>
+
+    <aside class="entry-identity" aria-label="Entry Infobox">
+      <h2 id="infotitle"></h2>
+      <div class="identity-structure" id="ident-media">
+        <a id="ident-zoom"><img id="ident-img" alt=""></a>
+        <div class="identity-caption"><span id="ident-cap"></span><span id="ident-hint"></span></div>
+      </div>
+      <dl class="fact-table" id="data"></dl>
+    </aside>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""><button type="button" aria-label="Close">×</button></div>
 <footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Generated from the game's own data.</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script type="module">
 import { i18n, lang, onLang } from './js/i18n.js';
+import { initTheme, applyTheme, currentTheme } from './js/theme.js';
 i18n();
+initTheme();
+onLang(() => { applyTheme(currentTheme()); draw(); });
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const TIER = ['ULV','LV','MV','HV','EV','IV','LuV','ZPM','UV','UHV','UEV','UIV','UXV','OpV','MAX'];
 const TIERC = ['#c8c8c8','#dcdcdc','#ff6400','#ffff1e','#808080','#f0f0f5','#e99797','#7ec3c4','#7ebd57','#4e1a7e','#a32f2f','#2d8f2d','#d8b81f','#2659d8','#cc3333'];
 const VOLT = [8,32,128,512,2048,8192,32768,131072,524288,2097152,8388608,33554432,134217728,536870912,2147483648];
 const MOD = { typeomega: 'TypeOmega Core', gtna: 'GregTech: Nexus Addon' };
 const T = {
-  en: { structure: 'Structure preview', mechanics: 'Mechanics', made: 'Made by', used: 'Used in', multiblock: 'Multiblock', machine: 'Machine', part: 'Hatch / bus', ae2: 'AE2', item: 'Item', block: 'Block',
-    intro: 'Intro', params: 'Parameters', guide: 'Guide', tooltip: 'Tooltip', tiers: 'Tiers', craft: 'Crafting', data: 'Data', ttshort: 'Default', ttfull: 'Shift (full)',
-    source: 'Mod', type: 'Recipe types', tier: 'Tier', size: 'Structure size', blocks: 'Blocks', id: 'Registry name', recipes: 'Recipes', recipesNote: 'see them in game (EMI/JEI)',
+  en: { toc: 'Contents', structure: 'Structure preview', mechanics: 'Mechanics', made: 'Made by', used: 'Used in', multiblock: 'Multiblock', machine: 'Machine', part: 'Hatch / bus', ae2: 'AE2', item: 'Item', block: 'Block',
+    intro: 'Overview', params: 'Parameters', guide: 'Guide & Mechanics', tooltip: 'In-game Tooltip', tiers: 'Tiers & Variants', craft: 'Crafting', data: 'Technical Data', ttshort: 'Default', ttfull: 'Shift (full)',
+    source: 'Mod', type: 'Recipe types', tier: 'Tier', size: 'Structure size', blocks: 'Blocks', id: 'Registry ID', recipes: 'Recipes', recipesNote: 'see in game (EMI/JEI)',
     voltage: 'Voltage', kindL: 'Category', variants: 'Versions', organTier: 'Tier', duration: 'Duration', eut: 'Energy', total: 'Total', copy: 'Copy materials', copied: 'Copied',
-    renderNote: 'Rendered by the game itself (Omega-QA bench); click to enlarge.' },
-  pt: { structure: 'Vista da estrutura', mechanics: 'Mecânicas', made: 'Feito em', used: 'Usado em', multiblock: 'Multibloco', machine: 'Máquina', part: 'Hatch / barramento', ae2: 'AE2', item: 'Item', block: 'Bloco',
-    intro: 'Introdução', params: 'Parâmetros', guide: 'Guia', tooltip: 'Tooltip', tiers: 'Tiers', craft: 'Fabricação', data: 'Dados', ttshort: 'Padrão', ttfull: 'Shift (completa)',
-    source: 'Mod', type: 'Tipos de receita', tier: 'Tier', size: 'Tamanho da estrutura', blocks: 'Blocos', id: 'Nome de registro', recipes: 'Receitas', recipesNote: 'veja no jogo (EMI/JEI)',
+    renderNote: 'Rendered by the game itself (Omega-QA bench); click to enlarge.', zoomHint: 'Click to enlarge' },
+  pt: { toc: 'Índice', structure: 'Vista da estrutura', mechanics: 'Mecânicas', made: 'Feito em', used: 'Usado em', multiblock: 'Multibloco', machine: 'Máquina', part: 'Hatch / barramento', ae2: 'AE2', item: 'Item', block: 'Bloco',
+    intro: 'Visão geral', params: 'Parâmetros', guide: 'Guia e Mecânicas', tooltip: 'Tooltip do jogo', tiers: 'Tiers e Variantes', craft: 'Fabricação', data: 'Dados Técnicos', ttshort: 'Padrão', ttfull: 'Shift (completa)',
+    source: 'Mod', type: 'Tipos de receita', tier: 'Tier', size: 'Tamanho', blocks: 'Blocos', id: 'ID de registro', recipes: 'Receitas', recipesNote: 'veja no jogo (EMI/JEI)',
     voltage: 'Voltagem', kindL: 'Categoria', variants: 'Versões', organTier: 'Tier', duration: 'Duração', eut: 'Energia', total: 'Total', copy: 'Copiar materiais', copied: 'Copiado',
-    renderNote: 'Desenhada pelo próprio jogo (bancada do Omega-QA); clique para ampliar.' },
-  zh: { structure: '结构预览', mechanics: '机制', made: '制作方式', used: '用途', multiblock: '多方块', machine: '机器', part: '仓室 / 总线', ae2: 'AE2', item: '物品', block: '方块',
-    intro: '简介', params: '参数', guide: '指南', tooltip: '提示信息', tiers: '等级', craft: '合成', data: '数据', ttshort: '默认', ttfull: 'Shift（完整）',
-    source: '模组', type: '配方类型', tier: '等级', size: '结构尺寸', blocks: '方块数', id: '注册名', recipes: '配方', recipesNote: '请在游戏中（EMI/JEI）查看',
+    renderNote: 'Desenhada pelo próprio jogo (bancada do Omega-QA); clique para ampliar.', zoomHint: 'Clique para ampliar' },
+  zh: { toc: '目录', structure: '结构预览', mechanics: '机制', made: '制作方式', used: '用途', multiblock: '多方块', machine: '机器', part: '仓室 / 总线', ae2: 'AE2', item: '物品', block: '方块',
+    intro: '概述', params: '参数', guide: '指南与机制', tooltip: '游戏内提示', tiers: '等级与变体', craft: '合成配方', data: '技术数据', ttshort: '默认', ttfull: 'Shift（完整）',
+    source: '模组', type: '配方类型', tier: '等级', size: '结构尺寸', blocks: '方块数', id: '注册名', recipes: '配方数', recipesNote: '请在游戏中（EMI/JEI）查看',
     voltage: '电压', kindL: '类别', variants: '版本', organTier: '等级', duration: '耗时', eut: '能量', total: '总计', copy: '复制材料', copied: '已复制',
-    renderNote: '由游戏本身渲染（Omega-QA 测试台）；点击放大。' } };
+    renderNote: '由游戏本身渲染（Omega-QA 测试台）；点击放大。', zoomHint: '点击放大' }
+};
+
 let id = new URLSearchParams(location.search).get('id') || 'gtna:large_chemical_reactor';
 const load = async (x) => { const [n, p] = x.split(':'); return (await fetch(`data/wiki/e/${n}/${p}.json`)).json(); };
 let e = await load(id), anchor = null;
 if (e.redirect) { anchor = e.anchor; id = e.redirect; e = await load(id); history.replaceState(null, '', `?id=${encodeURIComponent(id)}#${anchor.replace(':', '-')}`); }
+
 const tierOf = (eut) => { let t = 0; while (t < 14 && VOLT[t] < eut) t++; return t; };
 const tchip = (t, label) => `<span class="tchip" style="--tc:${TIERC[Math.min(t, 14)]}">${label ?? TIER[Math.min(t, 14)]}</span>`;
-const md = (text) => { const tex = []; const cut = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => { tex.push(x); return `@@TEX${tex.length - 1}@@`; });
-  return marked.parse(cut).replace(/@@TEX(\d+)@@/g, (_, i) => katex.renderToString(tex[+i], { displayMode: true, throwOnError: false })); };
+const md = (text) => {
+  const tex = [];
+  const cut = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, x) => { tex.push(x); return `@@TEX${tex.length - 1}@@`; });
+  return marked.parse(cut).replace(/@@TEX(\d+)@@/g, (_, i) => katex.renderToString(tex[+i], { displayMode: true, throwOnError: false }));
+};
 const amount = (x) => x.cap === 'fluid' ? (x.n >= 1000 ? +(x.n / 1000).toFixed(x.n >= 100000 ? 0 : 1) + 'B' : x.n + 'mB') : (x.n > 1 ? x.n : '');
 const link = (x, inner) => /^(typeomega|gtna):/.test(x.id) ? `<a href="entry.html?id=${encodeURIComponent(x.id)}">${inner}</a>` : inner;
-const slot = (x, l) => link(x, `<span class="slot" title="${esc(x.name?.[l] || x.id)}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : `<i class="${x.cap === 'fluid' ? 'fluid' : ''}"></i>`}
-  <b>${amount(x)}</b>${x.chance < 10000 ? `<em>${x.chance / 100}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`);
 const rtype = (r) => r.type.split(':')[1].replace(/_/g, ' ');
-// EN: Recipes drawn like the GT recipe screen (after miaokatze): the type's slot grid, GTCEu textures, its progress bar.
-// PT: Receitas desenhadas como a tela de receita do GT (como no miaokatze): grade de slots do tipo, texturas do GTCEu e a barra dele.
-// ZH: 配方按 GT 配方界面绘制（参照 miaokatze）：该类型的槽位网格、GTCEu 贴图及其进度条。
+
 const BARS = [['assembly_line', 'assembly_line'], ['circuit_assembler', 'circuit_assembler'], ['assembler', 'assembler'], ['macerat', 'macerate'],
   ['crusher', 'macerate'], ['chemical_bath', 'bath'], ['bath', 'bath'], ['bender', 'bending'], ['bending', 'bending'], ['canner', 'canner'], ['compressor', 'compress'],
   ['crack', 'cracking'], ['autoclave', 'crystallization'], ['distill', 'distillation_tower'], ['extractor', 'extract'], ['extruder', 'extruder'],
@@ -96,11 +142,8 @@ const BARS = [['assembly_line', 'assembly_line'], ['circuit_assembler', 'circuit
   ['polarizer', 'magnet'], ['electromagnetic', 'magnet'], ['coke_oven', 'coke_oven'], ['mass_fab', 'mass_fab'], ['replicator', 'replicator'],
   ['recycler', 'recycler'], ['centrifuge', 'arrow_multiple'], ['electrolyzer', 'arrow_multiple'], ['chemical_reactor', 'arrow_multiple']];
 const bar = (type) => (BARS.find(([k]) => type.includes(k)) || [0, 'arrow'])[1];
-// GTCEu RecipeTypeUI.determineSlotsGrid.
-const grid = (n) => { if (n <= 0) return [0, 0]; const q = Math.sqrt(n); if (q % 1 === 0) return [q, q]; if (n === 3) return [3, 1];
-  const w = Math.ceil(q); return [w, n > w * (w - 1) ? w : w - 1]; };
-const gslot = (x, fluid, l) => x ? link(x, `<span class="gslot${fluid ? ' gfluid' : ''}" title="${esc((x.name?.[l] || x.id) + (fluid ? ' · ' + amount(x) : ''))}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : fluid ? '<i></i>' : ''}<b>${fluid ? amount(x) : x.n > 1 ? x.n : ''}</b>${x.chance < 10000 ? `<em>${+(x.chance / 100).toFixed(2)}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`)
-  : `<span class="gslot${fluid ? ' gfluid' : ''}"></span>`;
+const grid = (n) => { if (n <= 0) return [0, 0]; const q = Math.sqrt(n); if (q % 1 === 0) return [q, q]; if (n === 3) return [3, 1]; const w = Math.ceil(q); return [w, n > w * (w - 1) ? w : w - 1]; };
+const gslot = (x, fluid, l) => x ? link(x, `<span class="gslot${fluid ? ' gfluid' : ''}" title="${esc((x.name?.[l] || x.id) + (fluid ? ' · ' + amount(x) : ''))}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : fluid ? '<i></i>' : ''}<b>${fluid ? amount(x) : x.n > 1 ? x.n : ''}</b>${x.chance < 10000 ? `<em>${+(x.chance / 100).toFixed(2)}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`) : `<span class="gslot${fluid ? ' gfluid' : ''}"></span>`;
 const side = (xs, items, fluids, l) => {
   const it = xs.filter((x) => x.cap !== 'fluid'), fl = xs.filter((x) => x.cap === 'fluid');
   const ni = Math.max(items, it.length), nf = Math.max(fluids, fl.length), [w] = grid(ni);
@@ -108,40 +151,43 @@ const side = (xs, items, fluids, l) => {
   const cells = (arr, n, f) => Array.from({ length: n }, (_, i) => gslot(arr[i], f, l)).join('');
   return `<div class="gside">${ni ? `<div class="ggrid" style="--cols:${cols}">${cells(it, ni, false)}</div>` : ''}${nf ? `<div class="ggrid" style="--cols:${Math.max(cols, Math.min(nf, 3))}">${cells(fl, nf, true)}</div>` : ''}</div>`;
 };
-const gtRecipe = (r, l, t) => { if (UI && UI[r.type]) return uiRecipe(r, l, t);
+const gtRecipe = (r, l, t) => {
+  if (UI && UI[r.type]) return uiRecipe(r, l, t);
   const [ii, fi, io, fo] = r.lay || [0, 0, 0, 0], b = bar(r.type), secs = Math.min(Math.max(r.t / 20, 0.5), 8);
   return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel">
   ${side(r.in, ii, fi, l)}<span class="gbar${b === 'assembly_line' ? ' gwide' : ''}" style="background-image:url(textures/gtgui/progress_bar_${b}.png)"><i style="background-image:url(textures/gtgui/progress_bar_${b}.png);animation-duration:${secs}s"></i></span>${side(r.out, io, fo, l)}</div>
-  <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`; };
-// EN: The GTCEu recipe screen of the type (core GameTest recipeUiDump): every widget at its place, scale 2.
-// PT: A tela de receita do GTCEu do tipo (GameTest recipeUiDump do core): cada widget no lugar dele, escala 2.
-// ZH: 该类型的 GTCEu 配方界面（核心 GameTest recipeUiDump）：每个控件按原位置绘制，放大 2 倍。
+  <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`;
+};
 let UI = null;
-try { UI = await (await fetch('data/wiki/recipe_ui.json')).json(); } catch (err) { UI = null; }
+try { UI = await (await fetch('data/wiki/recipe_ui.json')).json(); } catch { UI = null; }
 const tex = (t, w, h, extra = '') => {
   if (!t) return '';
-  if (t.img) { const W = w / (t.uw || 1), H = h / (t.vh || 1);
-    return `<i class="rtx" style="background-image:url(${esc(t.img)});background-size:${W}px ${H}px;background-position:${-t.u * W}px ${-t.v * H}px;${extra}"></i>`; }
+  if (t.img) { const W = w / (t.uw || 1), H = h / (t.vh || 1); return `<i class="rtx" style="background-image:url(${esc(t.img)});background-size:${W}px ${H}px;background-position:${-t.u * W}px ${-t.v * H}px;${extra}"></i>`; }
   if (t.emptyBarArea || t.filledBarArea) return tex(t.emptyBarArea, w, h) + `<b class="rfill ${esc(t.fillDirection || 'LEFT_TO_RIGHT')}">${tex(t.filledBarArea, w, h)}</b>`;
   return (t.textures || []).map((x) => tex(x, w, h)).join('');
 };
-const uiRecipe = (r, l, t) => { const u = UI[r.type], S = 2, secs = Math.min(Math.max(r.t / 20, 0.5), 8);
-  const pools = { item_in: r.in.filter((x) => x.cap !== 'fluid'), fluid_in: r.in.filter((x) => x.cap === 'fluid'),
-    item_out: r.out.filter((x) => x.cap !== 'fluid'), fluid_out: r.out.filter((x) => x.cap === 'fluid') };
-  const body = u.widgets.map((w) => { const st = `left:${w.x * S}px;top:${w.y * S}px;width:${w.w * S}px;height:${w.h * S}px`;
+const uiRecipe = (r, l, t) => {
+  const u = UI[r.type], S = 2, secs = Math.min(Math.max(r.t / 20, 0.5), 8);
+  const pools = { item_in: r.in.filter((x) => x.cap !== 'fluid'), fluid_in: r.in.filter((x) => x.cap === 'fluid'), item_out: r.out.filter((x) => x.cap !== 'fluid'), fluid_out: r.out.filter((x) => x.cap === 'fluid') };
+  const body = u.widgets.map((w) => {
+    const st = `left:${w.x * S}px;top:${w.y * S}px;width:${w.w * S}px;height:${w.h * S}px`;
     if (w.cls === 'ProgressWidget') return `<span class="rw rprog" style="${st};--dur:${secs}s">${tex(w.progressTexture, w.w * S, w.h * S)}</span>`;
     const m = /^(item|fluid)_(in|out)_(\d+)$/.exec(w.id || ''); if (!m) return '';
     const x = pools[`${m[1]}_${m[2]}`][+m[3]], fluid = m[1] === 'fluid';
     const inner = x ? link(x, `<span class="rslot" title="${esc((x.name?.[l] || x.id) + (fluid ? ' · ' + amount(x) : ''))}">${x.icon ? `<img src="${esc(x.icon)}" alt="">` : ''}<b>${fluid ? amount(x) : x.n > 1 ? x.n : ''}</b>${x.chance < 10000 ? `<em>${+(x.chance / 100).toFixed(2)}%</em>` : ''}${x.nc ? '<em>NC</em>' : ''}</span>`) : '';
-    return `<span class="rw" style="${st}">${tex(w.backgroundTexture, w.w * S, w.h * S)}${inner}</span>`; }).join('');
+    return `<span class="rw" style="${st}">${tex(w.backgroundTexture, w.w * S, w.h * S)}${inner}</span>`;
+  }).join('');
   return `<div class="gtr"><div class="rtype">${esc(rtype(r))}</div><div class="gpanel rui" style="width:${u.w * S}px;height:${u.h * S}px">${body}</div>
-  <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`; };
+  <div class="ginfo">${r.t ? `<div>${t.duration}: ${(r.t / 20).toLocaleString()} s (${r.t.toLocaleString()} t)</div>` : ''}${r.eut ? `<div>${t.eut}: ${r.eut.toLocaleString()} EU/t ${tchip(tierOf(r.eut))}</div><div>${t.total}: ${(r.eut * r.t).toLocaleString()} EU</div>` : ''}</div></div>`;
+};
 const recipe = (r, l) => gtRecipe(r, l, T[l]);
 const craft = (r, l, t) => `<div class="craft gcraft">${gtRecipe(r, l, t)}
-  <button class="btn copy" data-copy="${esc(r.in.map((x) => `${x.name?.[l] || x.id} × ${x.cap === 'fluid' ? amount(x) : x.n}`).join('\n'))}">${t.copy}</button></div>`;
+  <button type="button" class="btn copy" data-copy="${esc(r.in.map((x) => `${x.name?.[l] || x.id} × ${x.cap === 'fluid' ? amount(x) : x.n}`).join('\n'))}">${t.copy}</button></div>`;
+
 function lightbox(src) { const lb = document.getElementById('lightbox'); lb.querySelector('img').src = src; lb.hidden = false; }
 document.getElementById('lightbox').onclick = (ev) => { if (ev.target.tagName !== 'IMG') ev.currentTarget.hidden = true; };
 addEventListener('keydown', (ev) => { if (ev.key === 'Escape') document.getElementById('lightbox').hidden = true; });
+
 let ttMode = 'short';
 function variants(l, t) {
   const v = e.variants || [];
@@ -162,26 +208,48 @@ function variants(l, t) {
   }
   return out;
 }
+
 function draw() {
   const l = lang(), t = T[l], name = e.name[l] || e.name.en, cat = e.category || e.kind;
   document.querySelectorAll('[data-t]').forEach((x) => x.textContent = t[x.dataset.t]);
+  document.getElementById('toc-title').textContent = t.toc;
   document.title = `${name} — Type Omega Wiki`;
   document.getElementById('name').textContent = name;
+  document.getElementById('infotitle').textContent = name;
   document.getElementById('crumbname').textContent = name;
   document.getElementById('kind').textContent = `${MOD[e.mod] || e.mod} · ${t[cat] || cat}`;
   document.getElementById('sub').textContent = l === 'en' ? e.id : `${e.name.en} · ${e.id}`;
+
   const tiers = e.tiers || (e.kind === 'machine' && e.tier > 0 ? [e.tier] : []);
   document.getElementById('etiers').innerHTML = e.sections === 'tier' ? '' : tiers.map((x) => tchip(x)).join('');
   const icon = document.getElementById('icon'); if (e.icon) icon.src = e.icon; else icon.hidden = true;
-  document.getElementById('heropic').onclick = () => e.icon && lightbox(e.render || e.icon);
+  document.getElementById('heropic').onclick = () => (e.render || e.icon) && lightbox(e.render || e.icon);
+
   const ml = document.getElementById('modlink'); ml.textContent = MOD[e.mod] || e.mod; ml.href = `wiki.html?mod=${e.mod}`;
   const kl = document.getElementById('kindlink'); kl.textContent = t[cat] || cat; kl.href = `wiki.html?mod=${e.mod}&kind=${cat}`;
-  // Article: the lead is the intro, the rest is the guide.
+
+  // Infobox media (structure render if present, else pixel icon)
+  const identImg = document.getElementById('ident-img');
+  const identSrc = e.render || e.icon;
+  if (identSrc) {
+    identImg.src = identSrc;
+    identImg.alt = name;
+    identImg.className = e.render ? '' : 'pixel';
+    document.getElementById('ident-cap').textContent = e.render ? t.structure : (t[cat] || cat);
+    document.getElementById('ident-hint').textContent = t.zoomHint;
+    document.getElementById('ident-zoom').onclick = () => lightbox(identSrc);
+    document.getElementById('ident-media').hidden = false;
+  } else {
+    document.getElementById('ident-media').hidden = true;
+  }
+
+  // Article
   const art = e.article?.[l] || e.article?.en || '';
   const cut = art.search(/^## /m);
   document.getElementById('s-intro').innerHTML = md(cut > 0 ? art.slice(0, cut) : art);
   document.getElementById('s-guide').innerHTML = cut > 0 ? md(art.slice(cut)) : '';
-  // Parameters.
+
+  // Parameters
   const types = (e.types || []).filter((x) => !x.endsWith(':dummy'));
   const rows = [];
   if (tiers.length && e.sections !== 'tier') rows.push([t.tier, tiers.map((x) => tchip(x)).join(' ')]);
@@ -192,12 +260,15 @@ function draw() {
   if (e.size) rows.push([t.size, `${e.size.join(' × ')} · ${(e.blocks || 0).toLocaleString()} ${t.blocks.toLowerCase()}`]);
   document.getElementById('s-params').hidden = !rows.length;
   document.getElementById('params').innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
-  // Tooltip: default view shows the first lines, Shift the whole text.
+
+  // Tooltip
   const tt = e.tooltip?.[l] || [];
   document.getElementById('s-tooltip').hidden = !tt.length;
   const shown = ttMode === 'short' && tt.length > 6 ? tt.slice(0, 5).concat(['<span class="dim">Shift…</span>']) : tt;
   document.getElementById('tooltip').innerHTML = `<div class="tname">${esc(name)}</div>` + shown.map((x) => `<div>${x || '&nbsp;'}</div>`).join('') + `<div class="tmod">${esc(MOD[e.mod] || e.mod)}</div>`;
   document.querySelectorAll('.ttswitch button').forEach((b) => { b.classList.toggle('on', b.dataset.mode === ttMode); b.onclick = () => { ttMode = b.dataset.mode; draw(); }; });
+
+  // Variants, Craft, Uses
   document.getElementById('s-tiers').hidden = !e.variants;
   if (e.variants) document.getElementById('tiers').innerHTML = variants(l, t);
   const made = e.made_by || [];
@@ -206,23 +277,35 @@ function draw() {
   document.querySelectorAll('.copy').forEach((b) => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy); b.textContent = t.copied; });
   document.getElementById('s-uses').hidden = !e.used_in?.length;
   document.getElementById('uses').innerHTML = (e.used_in || []).map((r) => recipe(r, l)).join('');
-  const data = [[t.source, `<a href="wiki.html?mod=${e.mod}">${esc(MOD[e.mod] || e.mod)}</a>`], [t.kindL, `<span class="tchip" style="--tc:var(--gold)">${t[cat] || cat}</span>`],
-    [t.id, `<code>${esc(e.id)}</code>`]];
-  if (e.size) data.push([t.size, e.size.join(' × ')]);
+
+  // Infobox Fact Table (GTNH PortableInfobox style)
+  const data = [
+    [t.source, `<a href="wiki.html?mod=${e.mod}">${esc(MOD[e.mod] || e.mod)}</a>`],
+    [t.kindL, `<span class="tchip" style="--tc:var(--gold)">${t[cat] || cat}</span>`],
+  ];
+  if (tiers.length && e.sections !== 'tier') data.push([t.tier, tiers.map((x) => tchip(x)).join(' ')]);
+  if (types.length) data.push([t.type, types.map((x) => esc(rtype({ type: x }))).join(', ')]);
+  if (e.recipe_count) data.push([t.recipes, e.recipe_count.toLocaleString()]);
+  if (e.size) data.push([t.size, `${e.size.join(' × ')} (${(e.blocks || 0).toLocaleString()} ${t.blocks.toLowerCase()})`]);
+  data.push([t.id, `<code>${esc(e.id)}</code>`]);
   document.getElementById('data').innerHTML = data.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+
+  // Structure preview section
   if (e.render) {
     document.getElementById('s-structure').hidden = false;
     document.getElementById('render').src = e.render;
     document.getElementById('render').alt = name;
     document.getElementById('renderlink').onclick = () => lightbox(e.render);
   }
-  // Anchor bar: the sections this entry has.
-  const secs = [['s-intro', 'intro'], ['s-params', 'params'], ['s-guide', 'guide'], ['s-tooltip', 'tooltip'], ['s-tiers', 'tiers'], ['s-craft', 'craft'], ['s-uses', 'used'], ['s-data', 'data'], ['s-structure', 'structure']];
-  document.getElementById('anchors').innerHTML = secs.filter(([s]) => { const x = document.getElementById(s); return !x.hidden && x.innerHTML.trim(); })
-    .map(([s, k]) => `<a href="#${s}">${t[k]}</a>`).join('');
+
+  // GTNH-style numbered Table of Contents
+  const secs = [['s-intro', 'intro'], ['s-params', 'params'], ['s-guide', 'guide'], ['s-tooltip', 'tooltip'], ['s-tiers', 'tiers'], ['s-craft', 'craft'], ['s-uses', 'used'], ['s-structure', 'structure']];
+  const visible = secs.filter(([s]) => { const x = document.getElementById(s); return !x.hidden && x.innerHTML.trim(); });
+  document.getElementById('toc-box').hidden = visible.length < 2;
+  document.getElementById('anchors').innerHTML = visible.map(([s, k], i) => `<li><a href="#${s}"><span class="toc-num">${i + 1}</span><span>${t[k]}</span></a></li>`).join('');
 }
+
 draw();
-onLang(draw);
 if (anchor) setTimeout(() => { const x = document.getElementById(anchor.replace(':', '-')); if (x) { x.open = true; x.scrollIntoView({ block: 'center' }); x.classList.add('flash'); } }, 50);
 </script>
 </body>

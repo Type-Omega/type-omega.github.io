@@ -7,87 +7,259 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('to-theme')||'dark';}catch{}</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
-  <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
-    <a href="wiki.html" data-i18n="nav.wiki" class="on">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides">Guides</a><a href="docs.html" data-i18n="nav.docs">Docs</a><a href="changelog.html" data-i18n="nav.changelog">Changelog</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="credits.html" data-i18n="nav.credits">Credits</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
-  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"><span>TYPE OMEGA</span></a>
+  <nav>
+    <a href="./" data-i18n="nav.home">Home</a>
+    <a href="megas.html" data-i18n="nav.megas">Megastructures</a>
+    <a class="on" href="wiki.html" data-i18n="nav.wiki">Wiki</a>
+    <a href="progression.html" data-i18n="nav.prog">Progression</a>
+    <a href="guides.html" data-i18n="nav.guides">Guides</a>
+    <a href="docs.html" data-i18n="nav.docs">Docs</a>
+    <a href="changelog.html" data-i18n="nav.changelog">Changelog</a>
+    <a href="modpack.html" data-i18n="nav.pack">Modpack</a>
+    <a href="credits.html" data-i18n="nav.credits">Credits</a>
+    <a href="https://github.com/Type-Omega" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <div class="header-controls">
+    <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Atelier</span></button>
+    <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+  </div>
 </header>
-<section class="wikihub">
-  <div class="wh-hero"><h1 id="mname"></h1><p id="mtag" class="lead"></p></div>
-  <div class="chips" id="mods"></div>
-  <div class="chips" id="kinds"></div>
-  <div class="chips tiers" id="tiers"></div>
-  <div class="search wide"><input id="q" data-i18n-ph="wiki.search" placeholder="Search name or id…"></div>
-  <div id="body"></div>
-</section>
+
+<main class="wiki-shell">
+  <section class="wiki-intro">
+    <p class="eyebrow" id="wiki-eyebrow">MODPACK ENCYCLOPEDIA</p>
+    <h1>Type Omega Wiki<span>.</span></h1>
+    <p class="wiki-prose" id="wiki-lead">Machines, multiblocks, hatches, AE2 parts, and items — generated directly from the game's own data.</p>
+  </section>
+
+  <section class="encyclopedia-layout">
+    <aside aria-label="Wiki navigation">
+      <h3 class="side-heading" id="lbl-mods">Mods</h3>
+      <div id="mods"></div>
+      <h3 class="side-heading spaced" id="lbl-cats">Categories</h3>
+      <div id="kinds"></div>
+    </aside>
+
+    <div>
+      <div class="mod-summary" id="mod-summary"></div>
+
+      <div class="catalog-toolbar">
+        <div class="search">
+          <input id="q" data-i18n-ph="wiki.search" placeholder="Search name or id…">
+        </div>
+        <div class="view-switch" id="view-switch">
+          <button type="button" data-v="cards" class="on" id="btn-cards">Cards</button>
+          <button type="button" data-v="index" id="btn-index">Index</button>
+        </div>
+      </div>
+
+      <div class="chips tiers" id="tiers"></div>
+      <div id="body"></div>
+    </div>
+  </section>
+</main>
+
+<div id="miao-item-tooltip" class="tooltip-popover mc-tooltip" hidden role="dialog" aria-label="Item tooltip"></div>
+
 <footer class="foot">Type Omega · <a href="https://github.com/Type-Omega">Type-Omega</a> · Generated from the game's own data.</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script type="module">
 import { i18n, lang, onLang } from './js/i18n.js';
+import { initTheme, applyTheme, currentTheme } from './js/theme.js';
 i18n();
+initTheme();
+onLang(() => { applyTheme(currentTheme()); draw(); });
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const KIND = { en: { multiblock: 'Multiblocks', machine: 'Machines', part: 'Hatches & buses', ae2: 'AE2', block: 'Blocks', item: 'Items', all: 'All', about: 'About', anyTier: 'All tiers', prev: 'Previous', next: 'Next', results: 'results' },
-  pt: { multiblock: 'Multiblocos', machine: 'Máquinas', part: 'Hatches e barramentos', ae2: 'AE2', block: 'Blocos', item: 'Itens', all: 'Tudo', about: 'Sobre', anyTier: 'Todos os tiers', prev: 'Anterior', next: 'Próxima', results: 'resultados' },
-  zh: { multiblock: '多方块', machine: '机器', part: '仓室与总线', ae2: 'AE2', block: '方块', item: '物品', all: '全部', about: '简介', anyTier: '全部等级', prev: '上一页', next: '下一页', results: '条' } };
+const KIND = {
+  en: {
+    eyebrow: 'MODPACK ENCYCLOPEDIA', lead: 'Machines, multiblocks, hatches, AE2 parts, and items — generated directly from the game\'s own data.',
+    modsH: 'Mods', catsH: 'Categories', allMods: 'All Mods', cards: 'Cards', index: 'Index',
+    multiblock: 'Multiblocks', machine: 'Machines', part: 'Hatches & buses', ae2: 'AE2', block: 'Blocks', item: 'Items',
+    all: 'All', about: 'About', anyTier: 'All tiers', prev: 'Previous', next: 'Next', results: 'results', repo: 'Repository ↗', loading: 'Loading tooltip…'
+  },
+  pt: {
+    eyebrow: 'ENCICLOPÉDIA DO MODPACK', lead: 'Máquinas, multiblocos, hatches, peças AE2 e itens — gerados diretamente dos dados reais do jogo.',
+    modsH: 'Mods', catsH: 'Categorias', allMods: 'Todos os mods', cards: 'Cards', index: 'Índice',
+    multiblock: 'Multiblocos', machine: 'Máquinas', part: 'Hatches e barramentos', ae2: 'AE2', block: 'Blocos', item: 'Itens',
+    all: 'Tudo', about: 'Sobre', anyTier: 'Todos os tiers', prev: 'Anterior', next: 'Próxima', results: 'resultados', repo: 'Repositório ↗', loading: 'Carregando tooltip…'
+  },
+  zh: {
+    eyebrow: '整合包百科全书', lead: '机器、多方块、仓室、AE2 组件与物品 — 直接由游戏真实数据生成。',
+    modsH: '模组', catsH: '分类', allMods: '全部模组', cards: '卡片视图', index: '索引表',
+    multiblock: '多方块', machine: '机器', part: '仓室与总线', ae2: 'AE2', block: '方块', item: '物品',
+    all: '全部', about: '简介', anyTier: '全部等级', prev: '上一页', next: '下一页', results: '条词条', repo: '代码仓库 ↗', loading: '加载提示中…'
+  }
+};
 const TIER = ['ULV','LV','MV','HV','EV','IV','LuV','ZPM','UV','UHV','UEV','UIV','UXV','OpV','MAX'];
 const TIERC = ['#c8c8c8','#dcdcdc','#ff6400','#ffff1e','#808080','#f0f0f5','#e99797','#7ec3c4','#7ebd57','#4e1a7e','#a32f2f','#2d8f2d','#d8b81f','#2659d8','#cc3333'];
-const TAG = { typeomega: { en: 'The pack’s own machines, megastructures and items.', pt: 'Máquinas, megaestruturas e itens do próprio pack.', zh: '整合包自有的机器、巨构与物品。' },
-  gtna: { en: 'Endgame multiblocks, ME hatches and GT ports for GTCEu Modern.', pt: 'Multiblocos de fim de jogo, hatches ME e ports do GT para o GTCEu Modern.', zh: '为 GTCEu Modern 提供的终局多方块、ME 仓室与 GT 移植。' } };
+const TAG = {
+  all: { en: 'All indexed mods across the Type Omega ecosystem.', pt: 'Todos os mods indexados no ecossistema Type Omega.', zh: 'Type Omega 生态中已收录的全部模组词条。' },
+  typeomega: { en: 'The pack’s own machines, megastructures and items.', pt: 'Máquinas, megaestruturas e itens do próprio pack.', zh: '整合包自有的机器、巨构与物品。' },
+  gtna: { en: 'Endgame multiblocks, ME hatches and GT ports for GTCEu Modern.', pt: 'Multiblocos de fim de jogo, hatches ME e ports do GT para o GTCEu Modern.', zh: '为 GTCEu Modern 提供的终局多方块、ME 仓室与 GT 移植。' }
+};
 const PAGE = 48;
 const params = new URLSearchParams(location.search);
 const mods = await (await fetch('data/wiki/mods.json')).json();
-let mod = params.get('mod') || 'typeomega', kind = params.get('kind') || 'all', tier = params.get('tier') ?? '', page = +(params.get('page') || 1);
+let mod = params.get('mod') || 'typeomega', kind = params.get('kind') || 'all', tier = params.get('tier') ?? '', page = +(params.get('page') || 1), view = params.get('view') || 'cards';
 const qBox = document.getElementById('q');
 qBox.value = params.get('q') || '';
 const cache = {};
+const entryCache = {};
 const list = async (m) => cache[m] ??= (await (await fetch(`data/wiki/${m}.json`)).json());
 const tierText = (ts) => !ts?.length ? '' : ts.length === 1 ? TIER[Math.min(ts[0], 14)] : `${TIER[Math.min(ts[0], 14)]}–${TIER[Math.min(ts[ts.length - 1], 14)]}`;
+
+const pop = document.getElementById('miao-item-tooltip');
+document.addEventListener('click', (ev) => {
+  if (!pop.hidden && !ev.target.closest('#miao-item-tooltip') && !ev.target.closest('[data-tooltip-button]')) {
+    pop.hidden = true;
+  }
+});
+
+async function showTooltip(btn, id, name, modName) {
+  const l = lang(), K = KIND[l];
+  const r = btn.getBoundingClientRect();
+  pop.style.left = `${Math.min(r.left, window.innerWidth - 460)}px`;
+  pop.style.top = `${Math.min(r.bottom + 8, window.innerHeight - 240)}px`;
+  pop.innerHTML = `<div class="tname">${esc(name)}</div><div class="dim">${K.loading}</div>`;
+  pop.hidden = false;
+  if (!entryCache[id]) {
+    const [n, p] = id.split(':');
+    entryCache[id] = await (await fetch(`data/wiki/e/${n}/${p}.json`)).json();
+  }
+  const e = entryCache[id];
+  const tt = e.tooltip?.[l] || e.tooltip?.en || [];
+  pop.innerHTML = `<div class="tname">${esc(e.name?.[l] || e.name?.en || name)}</div>` +
+    (tt.length ? tt.slice(0, 8).map((x) => `<div>${x || '&nbsp;'}</div>`).join('') : `<div class="dim">${esc(id)}</div>`) +
+    `<div class="tmod">${esc(modName)}</div>`;
+}
+
 async function draw() {
   const l = lang(), K = KIND[l];
-  const m = mods.find((x) => x.id === mod) || mods[0];
-  document.getElementById('mname').textContent = m.name;
-  document.getElementById('mtag').textContent = TAG[m.id]?.[l] || '';
-  document.getElementById('mods').innerHTML = mods.map((x) => `<button data-mod="${x.id}" class="${x.id === mod ? 'on' : ''}">${esc(x.name)}${x.content ? ` <small>${Object.values(x.counts).reduce((a, b) => a + b, 0).toLocaleString()}</small>` : ''}</button>`).join('');
+  document.getElementById('wiki-eyebrow').textContent = K.eyebrow;
+  document.getElementById('wiki-lead').textContent = K.lead;
+  document.getElementById('lbl-mods').textContent = K.modsH;
+  document.getElementById('lbl-cats').textContent = K.catsH;
+  document.getElementById('btn-cards').textContent = K.cards;
+  document.getElementById('btn-index').textContent = K.index;
+  document.querySelectorAll('#view-switch button').forEach((b) => {
+    b.classList.toggle('on', b.dataset.v === view);
+    b.onclick = () => { view = b.dataset.v; go(); };
+  });
+
+  const contentMods = mods.filter((x) => x.content);
+  const allTotal = contentMods.reduce((acc, x) => acc + Object.values(x.counts || {}).reduce((a, b) => a + b, 0), 0);
+  const m = mod === 'all' ? { id: 'all', name: K.allMods, content: true, counts: {} } : (mods.find((x) => x.id === mod) || contentMods[0]);
+  if (mod === 'all') {
+    for (const cm of contentMods) {
+      for (const [k, v] of Object.entries(cm.counts || {})) m.counts[k] = (m.counts[k] || 0) + v;
+    }
+  }
+
+  // Sidebar: Mods (separated per mod, Miaokatze style)
+  document.getElementById('mods').innerHTML = mods.map((x) => {
+    const cnt = Object.values(x.counts || {}).reduce((a, b) => a + b, 0);
+    return `<button type="button" data-mod="${x.id}" class="side-link ${x.id === mod ? 'active' : ''}"><span>${esc(x.name)}</span>${x.content ? `<small>${cnt.toLocaleString()}</small>` : ''}</button>`;
+  }).concat([
+    `<button type="button" data-mod="all" class="side-link ${mod === 'all' ? 'active' : ''}"><span>${esc(K.allMods)}</span><small>${allTotal.toLocaleString()}</small></button>`
+  ]).join('');
   document.querySelectorAll('#mods button').forEach((b) => b.onclick = () => { mod = b.dataset.mod; kind = 'all'; tier = ''; page = 1; go(); });
+
+  // Sidebar: Categories
   const q = qBox.value.trim().toLowerCase();
-  const kinds = m.content ? ['about', 'all', 'multiblock', 'machine', 'part', 'ae2', 'block', 'item'] : ['about'];
+  const kinds = m.content ? (mod === 'all' ? ['all', 'multiblock', 'machine', 'part', 'ae2', 'block', 'item'] : ['about', 'all', 'multiblock', 'machine', 'part', 'ae2', 'block', 'item']) : ['about'];
   if (!m.content) kind = 'about';
-  const total = Object.values(m.counts || {}).reduce((a, b) => a + b, 0);
-  document.getElementById('kinds').innerHTML = kinds.filter((k) => k === 'about' || k === 'all' || m.counts[k]).map((k) => `<button data-k="${k}" class="${k === kind ? 'on' : ''}">${K[k]}${k === 'all' ? ` <small>${total}</small>` : m.counts[k] ? ` <small>${m.counts[k]}</small>` : ''}</button>`).join('');
+  const modTotal = Object.values(m.counts || {}).reduce((a, b) => a + b, 0);
+  document.getElementById('kinds').innerHTML = kinds
+    .filter((k) => k === 'about' || k === 'all' || m.counts[k])
+    .map((k) => `<button type="button" data-k="${k}" class="taxonomy-link ${k === kind ? 'active' : ''}"><span>${K[k]}</span>${k === 'all' ? `<small>${modTotal.toLocaleString()}</small>` : m.counts[k] ? `<small>${m.counts[k].toLocaleString()}</small>` : ''}</button>`)
+    .join('');
   document.querySelectorAll('#kinds button').forEach((b) => b.onclick = () => { kind = b.dataset.k; page = 1; go(); });
+
+  // Mod summary banner
+  const repoLink = m.repo ? `<a href="https://github.com/${esc(m.repo)}" target="_blank" rel="noopener">${K.repo}</a>` : '';
+  document.getElementById('mod-summary').innerHTML = `<div><h2>${esc(m.name)}</h2><p>${esc(TAG[m.id]?.[l] || TAG.all[l])}</p></div>${repoLink}`;
+
   const body = document.getElementById('body'), tiersBox = document.getElementById('tiers');
-  if (kind === 'about' && !q) {
+  if (kind === 'about' && !q && mod !== 'all') {
     tiersBox.innerHTML = '';
-    body.innerHTML = `<div class="md readme">${marked.parse(m.readme || '')}</div><p><a class="btn" href="https://github.com/${esc(m.repo)}">GitHub ↗</a></p>`;
+    body.innerHTML = `<div class="prose md">${marked.parse(m.readme || '')}</div>`;
     return;
   }
-  const searchMods = q ? mods.filter((x) => x.content) : [m];
+
+  const searchMods = (q || mod === 'all') ? contentMods : [m];
   let rows = [];
   for (const sm of searchMods) rows = rows.concat((await list(sm.id)).map((e) => ({ ...e, mod: sm.id })));
   rows = rows.filter((e) => (kind === 'all' || kind === 'about' || e.cat === kind) &&
-    (!q || e.id.includes(q) || Object.values(e.name).some((n) => String(n).toLowerCase().includes(q))));
-  // Tier chips: only the tiers that the current rows have.
+    (!q || e.id.toLowerCase().includes(q) || Object.values(e.name).some((n) => String(n).toLowerCase().includes(q))));
+
   const have = [...new Set(rows.flatMap((e) => e.tiers || []))].sort((a, b) => a - b);
-  tiersBox.innerHTML = have.length > 1 ? [`<button data-t="" class="${tier === '' ? 'on' : ''}">${K.anyTier}</button>`].concat(have.map((t) =>
-    `<button data-t="${t}" class="${String(t) === tier ? 'on' : ''}" style="--tc:${TIERC[Math.min(t, 14)]}">${TIER[Math.min(t, 14)]}</button>`)).join('') : '';
+  tiersBox.innerHTML = have.length > 1 ? [`<button type="button" data-t="" class="${tier === '' ? 'on' : ''}">${K.anyTier}</button>`].concat(have.map((t) =>
+    `<button type="button" data-t="${t}" class="${String(t) === tier ? 'on' : ''}" style="--tc:${TIERC[Math.min(t, 14)]}">${TIER[Math.min(t, 14)]}</button>`)).join('') : '';
   tiersBox.querySelectorAll('button').forEach((b) => b.onclick = () => { tier = b.dataset.t; page = 1; go(); });
   if (tier !== '') rows = rows.filter((e) => (e.tiers || []).includes(+tier));
+
+  if (view === 'index') {
+    const groups = new Map();
+    for (const e of rows) {
+      if (!groups.has(e.cat)) groups.set(e.cat, []);
+      groups.get(e.cat).push(e);
+    }
+    let html = `<p class="count">${rows.length.toLocaleString()} ${K.results}</p>`;
+    for (const [cat, items] of groups) {
+      const byMod = new Map();
+      for (const it of items) {
+        if (!byMod.has(it.mod)) byMod.set(it.mod, []);
+        byMod.get(it.mod).push(it);
+      }
+      html += `<div class="index-group"><h3>${esc(K[cat] || cat)}<span>${items.length.toLocaleString()}</span></h3><table class="mc-index"><tbody>`;
+      for (const [mid, listItems] of byMod) {
+        const mName = mods.find((x) => x.id === mid)?.name || mid;
+        html += `<tr><th>${esc(mName)}</th><td>` + listItems.map((e) =>
+          `<a class="index-entry" href="entry.html?id=${encodeURIComponent(e.id)}">${e.icon ? `<img src="${esc(e.icon)}" alt="" loading="lazy">` : ''}<span>${esc(e.name[l] || e.name.en)}</span></a>`
+        ).join('<span class="index-dot">·</span>') + `</td></tr>`;
+      }
+      html += `</tbody></table></div>`;
+    }
+    body.innerHTML = html;
+    return;
+  }
+
   const pages = Math.max(1, Math.ceil(rows.length / PAGE));
   page = Math.min(page, pages);
   const shown = rows.slice((page - 1) * PAGE, page * PAGE);
-  const pager = pages > 1 ? `<nav class="pager"><button data-p="${page - 1}" ${page <= 1 ? 'disabled' : ''}>← ${K.prev}</button><span>${page} / ${pages}</span><button data-p="${page + 1}" ${page >= pages ? 'disabled' : ''}>${K.next} →</button></nav>` : '';
-  body.innerHTML = `<p class="count">${rows.length.toLocaleString()} ${K.results}</p><div class="wcards">` + shown.map((e) =>
-    `<a class="wcard" href="entry.html?id=${encodeURIComponent(e.id)}"><div class="wpic">${e.icon ? `<img src="${esc(e.icon)}" alt="" loading="lazy">` : '<i></i>'}</div>
-     <div class="wmeta"><small class="kick">${q ? esc(mods.find((x) => x.id === e.mod)?.name || e.mod) + ' · ' : ''}${K[e.cat] || e.cat}${e.tiers?.length ? ` · <b style="color:${TIERC[Math.min(e.tiers[0], 14)]}">${tierText(e.tiers)}</b>` : ''}</small>
-     <h3>${esc(e.name[l] || e.name.en)}</h3><small class="rid">${esc(e.id)}</small></div></a>`).join('') + '</div>' + pager;
+  const pager = pages > 1 ? `<nav class="pager"><button type="button" data-p="${page - 1}" ${page <= 1 ? 'disabled' : ''}>← ${K.prev}</button><span>${page} / ${pages}</span><button type="button" data-p="${page + 1}" ${page >= pages ? 'disabled' : ''}>${K.next} →</button></nav>` : '';
+
+  body.innerHTML = `<p class="count">${rows.length.toLocaleString()} ${K.results}</p><div class="catalog-grid">` + shown.map((e) => {
+    const mName = mods.find((x) => x.id === e.mod)?.name || e.mod;
+    return `<div class="wiki-tooltip-card">
+      <a class="catalog-card" href="entry.html?id=${encodeURIComponent(e.id)}">
+        <div class="entry-thumb">${e.icon ? `<img src="${esc(e.icon)}" alt="" loading="lazy">` : '<i></i>'}</div>
+        <div class="entry-card-info">
+          <span class="entry-label">${esc(e.mod.toUpperCase())} · ${esc(K[e.cat] || e.cat)}${e.tiers?.length ? ` · <b style="color:${TIERC[Math.min(e.tiers[0], 14)]}">${tierText(e.tiers)}</b>` : ''}</span>
+          <h3>${esc(e.name[l] || e.name.en)}</h3>
+          <p>${esc(e.id)}</p>
+        </div>
+      </a>
+      <button type="button" class="wiki-tooltip-button" data-tooltip-button data-id="${esc(e.id)}" data-name="${esc(e.name[l] || e.name.en)}" data-mod="${esc(mName)}" aria-label="Tooltip">ⓘ</button>
+    </div>`;
+  }).join('') + '</div>' + pager;
+
   body.querySelectorAll('.pager button').forEach((b) => b.onclick = () => { page = +b.dataset.p; go(); scrollTo(0, 0); });
+  body.querySelectorAll('[data-tooltip-button]').forEach((b) => b.onclick = (ev) => {
+    ev.stopPropagation();
+    showTooltip(b, b.dataset.id, b.dataset.name, b.dataset.mod);
+  });
 }
+
 function go() {
-  const p = new URLSearchParams({ mod, kind });
+  const p = new URLSearchParams({ mod, kind, view });
   if (tier !== '') p.set('tier', tier);
   if (page > 1) p.set('page', page);
   if (qBox.value) p.set('q', qBox.value);
@@ -95,7 +267,6 @@ function go() {
   draw();
 }
 qBox.oninput = () => { if (kind === 'about') kind = 'all'; page = 1; go(); };
-onLang(draw);
 draw();
 </script>
 </body>

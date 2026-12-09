@@ -8,13 +8,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('to-theme')||'dark';}catch{}</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"></a>
+  <a class="brand" href="./"><img src="assets/logo.png" alt="Type Omega"><span>TYPE OMEGA</span></a>
   <nav><a href="./" data-i18n="nav.home">Home</a><a href="megas.html" data-i18n="nav.megas">Megastructures</a>
     <a href="wiki.html" data-i18n="nav.wiki">Wiki</a><a href="progression.html" data-i18n="nav.prog">Progression</a><a href="guides.html" data-i18n="nav.guides" class="on">Guides</a><a href="docs.html" data-i18n="nav.docs">Docs</a><a href="changelog.html" data-i18n="nav.changelog">Changelog</a><a href="modpack.html" data-i18n="nav.pack">Modpack</a><a href="credits.html" data-i18n="nav.credits">Credits</a><a href="https://github.com/Type-Omega">GitHub ↗</a></nav>
-  <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+  <div class="header-controls">
+    <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-dot" aria-hidden="true"></span><span data-theme-label>Atelier</span></button>
+    <div class="lang"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="zh">中</button></div>
+  </div>
 </header>
 <section class="band hub" id="hub" hidden>
   <h1 class="etitle" data-i18n="guides.title">Guides</h1>
@@ -32,7 +36,10 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script type="module">
 import { i18n, lang, onLang } from './js/i18n.js';
+import { initTheme, applyTheme, currentTheme } from './js/theme.js';
 i18n();
+initTheme();
+onLang(() => applyTheme(currentTheme()));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const L = (o) => (o && (o[lang()] || o.en)) || '';
 const index = await (await fetch('data/guides.json')).json();
