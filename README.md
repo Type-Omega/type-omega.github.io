@@ -1,5 +1,7 @@
 # type-omega.github.io
 
+**English** · [Português](README.pt-BR.md) · [中文](README.zh-CN.md)
+
 The Type Omega website: the modpack, its mods, a 3D gallery of the megastructures and the wiki. Every page is built
 from game data, so it follows each release.
 
