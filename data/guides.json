@@ -103,9 +103,9 @@
    "icon_id": "gtceu:lv_machine_hull",
    "role": "main",
    "text": {
-    "en": "Finishes this chapter and opens 0.2 · Electricity.</p><p>The Type Omega rewards the end of the Steam Age with a <span style=\"color:#FF55FF\">Vajra</span>.</p><p>The <span style=\"color:#FFFF55\">LV Machine Hull</span>. Steam had a good run. Electricity is waiting, and it does not accept coal.",
-    "pt": "Finishes this chapter and opens 0.2 · Electricity.</p><p>The Type Omega rewards the end of the Steam Age with a <span style=\"color:#FF55FF\">Vajra</span>.</p><p>The <span style=\"color:#FFFF55\">LV Machine Hull</span>. Steam had a good run. Electricity is waiting, and it does not accept coal.",
-    "zh": "Finishes this chapter and opens 0.2 · Electricity.</p><p>The Type Omega rewards the end of the Steam Age with a <span style=\"color:#FF55FF\">Vajra</span>.</p><p>The <span style=\"color:#FFFF55\">LV Machine Hull</span>. Steam had a good run. Electricity is waiting, and it does not accept coal."
+    "en": "Finishes this chapter and opens 0.2 · Electricity.</p><p>The Type Omega rewards the end of the Steam Age with an <span style=\"color:#FF55FF\">Arc Lance</span>.</p><p>The <span style=\"color:#FFFF55\">LV Machine Hull</span>. Steam had a good run. Electricity is waiting, and it does not accept coal.",
+    "pt": "Finishes this chapter and opens 0.2 · Electricity.</p><p>The Type Omega rewards the end of the Steam Age with an <span style=\"color:#FF55FF\">Arc Lance</span>.</p><p>The <span style=\"color:#FFFF55\">LV Machine Hull</span>. Steam had a good run. Electricity is waiting, and it does not accept coal.",
+    "zh": "Finishes this chapter and opens 0.2 · Electricity.</p><p>The Type Omega rewards the end of the Steam Age with an <span style=\"color:#FF55FF\">Arc Lance</span>.</p><p>The <span style=\"color:#FFFF55\">LV Machine Hull</span>. Steam had a good run. Electricity is waiting, and it does not accept coal."
    },
    "tasks": [
     {
@@ -120,12 +120,12 @@
  {
   "id": "type0_2_electricity",
   "title": {
-   "en": "0.2 · Low Voltage",
-   "pt": "0,2 · Baixa Voltagem",
-   "zh": "0.2 · 低压"
+   "en": "0.2 · Electricity",
+   "pt": "0,2 · Eletricidade",
+   "zh": "0.2 · 电力"
   },
-  "icon": "img/icons/gtceu/lv_machine_hull.png",
-  "count": 116,
+  "icon": "img/icons/gtceu/lv_steam_turbine.png",
+  "count": 70,
   "entry": {
    "title": {
     "en": "Electricity",
@@ -141,9 +141,74 @@
    "icon_id": "gtceu:lv_steam_turbine",
    "role": "main",
    "text": {
-    "en": "Needed for: Reading 0.2, How Electricity Works, Magnetic Rod and LV Electrolyzer.",
-    "pt": "Serve para: Leitura 0,2, Como a Eletricidade Trabalha, Haste Magnética e Eletrolisador LV.",
-    "zh": "用于：读数 0.2、电力如何工作、磁化铁杆、LV 电解机。"
+    "en": "Steam made your first parts; now they make power.</p><p><span style=\"color:#FFAA00\">Route:</span> hand-craft a <span style=\"color:#FFFF55\">Magnetic Iron Rod</span> -&gt; two <span style=\"color:#FFFF55\">LV Electric Motors</span> in the <span style=\"color:#FFAA00\">Steam Manufacturer</span> -&gt; an <span style=\"color:#FFFF55\">LV Steam Turbine</span> making <span style=\"color:#FFFF55\">32 EU/t</span> -&gt; the <span style=\"color:#FFFF55\">LV Precision Hull</span> -&gt; the <span style=\"color:#FFAA00\">LV Assembler</span>.",
+    "pt": "Steam made your first parts; now they make power.</p><p><span style=\"color:#FFAA00\">Route:</span> hand-craft a <span style=\"color:#FFFF55\">Magnetic Iron Rod</span> -&gt; two <span style=\"color:#FFFF55\">LV Electric Motors</span> in the <span style=\"color:#FFAA00\">Steam Manufacturer</span> -&gt; an <span style=\"color:#FFFF55\">LV Steam Turbine</span> making <span style=\"color:#FFFF55\">32 EU/t</span> -&gt; the <span style=\"color:#FFFF55\">LV Precision Hull</span> -&gt; the <span style=\"color:#FFAA00\">LV Assembler</span>.",
+    "zh": "Steam made your first parts; now they make power.</p><p><span style=\"color:#FFAA00\">Route:</span> hand-craft a <span style=\"color:#FFFF55\">Magnetic Iron Rod</span> -&gt; two <span style=\"color:#FFFF55\">LV Electric Motors</span> in the <span style=\"color:#FFAA00\">Steam Manufacturer</span> -&gt; an <span style=\"color:#FFFF55\">LV Steam Turbine</span> making <span style=\"color:#FFFF55\">32 EU/t</span> -&gt; the <span style=\"color:#FFFF55\">LV Precision Hull</span> -&gt; the <span style=\"color:#FFAA00\">LV Assembler</span>."
+   },
+   "tasks": []
+  },
+  "exit": {
+   "title": {
+    "en": "LV Turbine and LV Assembler",
+    "pt": "Turbina LV e Montadora LV",
+    "zh": "LV 涡轮与 LV 组装机"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/gtceu/lv_assembler.png",
+   "icon_id": "gtceu:lv_assembler",
+   "role": "main",
+   "text": {
+    "en": "<span style=\"color:#FFAA00\">Prove it:</span> an <span style=\"color:#FFFF55\">LV Steam Turbine</span> and an <span style=\"color:#FFFF55\">LV Assembler</span> (the Precision Hull in a Stonecutter), the Assembler wired to the turbine.</p><p>The Assembler makes the coils, hatches and buses of the Electric Blast Furnace. Finishes this chapter and opens 0.3 · Blast Furnace.",
+    "pt": "<span style=\"color:#FFAA00\">Prove it:</span> an <span style=\"color:#FFFF55\">LV Steam Turbine</span> and an <span style=\"color:#FFFF55\">LV Assembler</span> (the Precision Hull in a Stonecutter), the Assembler wired to the turbine.</p><p>The Assembler makes the coils, hatches and buses of the Electric Blast Furnace. Finishes this chapter and opens 0.3 · Blast Furnace.",
+    "zh": "<span style=\"color:#FFAA00\">Prove it:</span> an <span style=\"color:#FFFF55\">LV Steam Turbine</span> and an <span style=\"color:#FFFF55\">LV Assembler</span> (the Precision Hull in a Stonecutter), the Assembler wired to the turbine.</p><p>The Assembler makes the coils, hatches and buses of the Electric Blast Furnace. Finishes this chapter and opens 0.3 · Blast Furnace."
+   },
+   "tasks": [
+    {
+     "id": "gtceu:lv_steam_turbine",
+     "n": 1,
+     "icon": "img/icons/gtceu/lv_steam_turbine.png",
+     "wiki": false
+    },
+    {
+     "id": "gtceu:lv_assembler",
+     "n": 1,
+     "icon": "img/icons/gtceu/lv_assembler.png",
+     "wiki": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "type0_3_blast_furnace",
+  "title": {
+   "en": "0.3 · Blast Furnace",
+   "pt": "0,3 · Alto-Forno",
+   "zh": "0.3 · 高炉"
+  },
+  "icon": "img/icons/gtceu/electric_blast_furnace.png",
+  "count": 51,
+  "entry": {
+   "title": {
+    "en": "Blast Furnace",
+    "pt": "Alto-Forno",
+    "zh": "高炉"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/electric_blast_furnace.png",
+   "icon_id": "gtceu:electric_blast_furnace",
+   "role": "main",
+   "text": {
+    "en": "The LV Assembler now runs on turbine power. Build the <span style=\"color:#FFAA00\">Electric Blast Furnace</span> and melt your first <span style=\"color:#FFFF55\">Aluminium</span>.</p><p><span style=\"color:#FFAA00\">Route:</span> 16 <span style=\"color:#FFFF55\">Cupronickel Coils</span> + hatches and casings -&gt; <span style=\"color:#FFAA00\">EBF</span> on two <span style=\"color:#FFFF55\">LV Energy Hatches</span> -&gt; <span style=\"color:#FFFF55\">Aluminium</span> at <span style=\"color:#FFFF55\">120 EU/t</span> + the <span style=\"color:#FFFF55\">Good Circuit</span> -&gt; <span style=\"color:#FFAA00\">MV Machine Hull</span>.",
+    "pt": "The LV Assembler now runs on turbine power. Build the <span style=\"color:#FFAA00\">Electric Blast Furnace</span> and melt your first <span style=\"color:#FFFF55\">Aluminium</span>.</p><p><span style=\"color:#FFAA00\">Route:</span> 16 <span style=\"color:#FFFF55\">Cupronickel Coils</span> + hatches and casings -&gt; <span style=\"color:#FFAA00\">EBF</span> on two <span style=\"color:#FFFF55\">LV Energy Hatches</span> -&gt; <span style=\"color:#FFFF55\">Aluminium</span> at <span style=\"color:#FFFF55\">120 EU/t</span> + the <span style=\"color:#FFFF55\">Good Circuit</span> -&gt; <span style=\"color:#FFAA00\">MV Machine Hull</span>.",
+    "zh": "The LV Assembler now runs on turbine power. Build the <span style=\"color:#FFAA00\">Electric Blast Furnace</span> and melt your first <span style=\"color:#FFFF55\">Aluminium</span>.</p><p><span style=\"color:#FFAA00\">Route:</span> 16 <span style=\"color:#FFFF55\">Cupronickel Coils</span> + hatches and casings -&gt; <span style=\"color:#FFAA00\">EBF</span> on two <span style=\"color:#FFFF55\">LV Energy Hatches</span> -&gt; <span style=\"color:#FFFF55\">Aluminium</span> at <span style=\"color:#FFFF55\">120 EU/t</span> + the <span style=\"color:#FFFF55\">Good Circuit</span> -&gt; <span style=\"color:#FFAA00\">MV Machine Hull</span>."
    },
    "tasks": []
   },
@@ -162,9 +227,9 @@
    "icon_id": "gtceu:mv_machine_hull",
    "role": "main",
    "text": {
-    "en": "Finishes this chapter and opens 0.4 · Medium Voltage.</p><p>Needed for: Medium Voltage.",
-    "pt": "Finishes this chapter and opens 0.4 · Medium Voltage.</p><p>Needed for: Medium Voltage.",
-    "zh": "Finishes this chapter and opens 0.4 · Medium Voltage.</p><p>Needed for: Medium Voltage."
+    "en": "<span style=\"color:#FFAA00\">Input:</span> MV Machine Casing (Aluminium Plates), 2 Wrought Iron Plates, an Aluminium Plate and 2 Copper Cables (crafting table), or the Assembler route with Polyethylene later.</p><p><span style=\"color:#FFAA00\">Prove it:</span> hold the <span style=\"color:#FFFF55\">MV Machine Hull</span>.</p><p>Finishes this chapter and opens 0.4 · Medium Voltage.",
+    "pt": "<span style=\"color:#FFAA00\">Input:</span> MV Machine Casing (Aluminium Plates), 2 Wrought Iron Plates, an Aluminium Plate and 2 Copper Cables (crafting table), or the Assembler route with Polyethylene later.</p><p><span style=\"color:#FFAA00\">Prove it:</span> hold the <span style=\"color:#FFFF55\">MV Machine Hull</span>.</p><p>Finishes this chapter and opens 0.4 · Medium Voltage.",
+    "zh": "<span style=\"color:#FFAA00\">Input:</span> MV Machine Casing (Aluminium Plates), 2 Wrought Iron Plates, an Aluminium Plate and 2 Copper Cables (crafting table), or the Assembler route with Polyethylene later.</p><p><span style=\"color:#FFAA00\">Prove it:</span> hold the <span style=\"color:#FFFF55\">MV Machine Hull</span>.</p><p>Finishes this chapter and opens 0.4 · Medium Voltage."
    },
    "tasks": [
     {
@@ -183,8 +248,8 @@
    "pt": "0,4 · Média Voltagem",
    "zh": "0.4 · 中压"
   },
-  "icon": "img/icons/gtceu/mv_machine_hull.png",
-  "count": 100,
+  "icon": "img/icons/gtceu/mv_machine_casing.png",
+  "count": 61,
   "entry": {
    "title": {
     "en": "Medium Voltage",
@@ -200,9 +265,68 @@
    "icon_id": "gtceu:mv_machine_casing",
    "role": "main",
    "text": {
-    "en": "Needed for: Reading 0.4, MV Versions, Magnetic Steel Rod and MV Electrolyzer.",
-    "pt": "Serve para: Leitura 0,4, Versões MV, Haste de Aço Magnética e Eletrolisador MV.",
-    "zh": "用于：读数 0.4、MV 版机器、磁化钢杆、MV 电解机。"
+    "en": "Welcome to <span style=\"color:#FFFF55\">Medium Voltage (120 EU/t)</span>. First build your <span style=\"color:#FFAA00\">MV power &amp; Assembler</span>, then unlock <span style=\"color:#FFAA00\">Silicon &amp; Lenses</span>, and finish with <span style=\"color:#FFAA00\">Kanthal Coils</span> for the Blast Furnace.</p><p>Needed for: Magnetic Steel Rod, Reading 0.4, Blister Copper and AE2 Autocrafting.",
+    "pt": "Welcome to <span style=\"color:#FFFF55\">Medium Voltage (120 EU/t)</span>. First build your <span style=\"color:#FFAA00\">MV power &amp; Assembler</span>, then unlock <span style=\"color:#FFAA00\">Silicon &amp; Lenses</span>, and finish with <span style=\"color:#FFAA00\">Kanthal Coils</span> for the Blast Furnace.</p><p>Needed for: Magnetic Steel Rod, Reading 0.4, Blister Copper and AE2 Autocrafting.",
+    "zh": "Welcome to <span style=\"color:#FFFF55\">Medium Voltage (120 EU/t)</span>. First build your <span style=\"color:#FFAA00\">MV power &amp; Assembler</span>, then unlock <span style=\"color:#FFAA00\">Silicon &amp; Lenses</span>, and finish with <span style=\"color:#FFAA00\">Kanthal Coils</span> for the Blast Furnace.</p><p>Needed for: Magnetic Steel Rod, Reading 0.4, Blister Copper and AE2 Autocrafting."
+   },
+   "tasks": []
+  },
+  "exit": {
+   "title": {
+    "en": "Kanthal Coil",
+    "pt": "Bobina de Kanthal",
+    "zh": "坎塔尔合金线圈"
+   },
+   "subtitle": {
+    "en": "Chapter exit",
+    "pt": "Saída do capítulo",
+    "zh": "章节出口"
+   },
+   "icon": "img/icons/gtceu/kanthal_coil_block.png",
+   "icon_id": "gtceu:kanthal_coil_block",
+   "role": "main",
+   "text": {
+    "en": "Assemble <span style=\"color:#FFFF55\">16x Kanthal Coil Blocks</span> in the <span style=\"color:#FFAA00\">Assembler (MV, 120 EU/t)</span> from <span style=\"color:#FFFF55\">Kanthal 2x Wire</span>, <span style=\"color:#FFFF55\">Aluminium Foil</span>, and <span style=\"color:#FFFF55\">Molten Copper</span>. Upgrading your EBF opens <span style=\"color:#FFFF55\">0.5 · End of MV</span>.",
+    "pt": "Monte <span style=\"color:#FFFF55\">16x Bobinas de Kanthal</span> na <span style=\"color:#FFAA00\">Montadora (MV, 120 EU/t)</span> com <span style=\"color:#FFFF55\">Fio Duplo de Kanthal</span>, <span style=\"color:#FFFF55\">Folha de Alumínio</span> e <span style=\"color:#FFFF55\">Cobre Derretido</span>. Atualizar o EBF abre <span style=\"color:#FFFF55\">0.5 · Fim do MV</span>.",
+    "zh": "在<span style=\"color:#FFAA00\">组装机（MV，120 EU/t）</span>中用<span style=\"color:#FFFF55\">康铝 2x 导线</span>、<span style=\"color:#FFFF55\">铝箔</span>和<span style=\"color:#FFFF55\">熔融铜</span>组装 <span style=\"color:#FFFF55\">16 个康铝线圈方块</span>。升级 EBF 将开启 <span style=\"color:#FFFF55\">0.5 · MV 终章</span>。"
+   },
+   "tasks": [
+    {
+     "id": "gtceu:kanthal_coil_block",
+     "n": 1,
+     "icon": "img/icons/gtceu/kanthal_coil_block.png",
+     "wiki": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "type0_5_end_of_mv",
+  "title": {
+   "en": "0.5 · End of MV",
+   "pt": "0,5 · Fim do MV",
+   "zh": "0.5 · 中压末期"
+  },
+  "icon": "img/icons/gtceu/kanthal_coil_block.png",
+  "count": 44,
+  "entry": {
+   "title": {
+    "en": "Kanthal in the Blast Furnace",
+    "pt": "Kanthal no Alto-Forno",
+    "zh": "高炉中的坎塔尔线圈"
+   },
+   "subtitle": {
+    "en": "Chapter start",
+    "pt": "Início do capítulo",
+    "zh": "章节开始"
+   },
+   "icon": "img/icons/gtceu/kanthal_coil_block.png",
+   "icon_id": "gtceu:kanthal_coil_block",
+   "role": "main",
+   "text": {
+    "en": "With <span style=\"color:#FFFF55\">Kanthal Coils</span> installed, your EBF reaches <span style=\"color:#FFFF55\">2700 K</span>. Prioritize <span style=\"color:#FFAA00\">HV Circuits &amp; HV Machine Hull</span> down the center, with <span style=\"color:#FFAA00\">Autocrafting</span> on the left and <span style=\"color:#FFAA00\">Scale Multiblocks &amp; Power</span> on the right.</p><p>Needed for: Emerald Lens, Diamond Lens, Electrum, Scale Multiblocks, and MV Power.",
+    "pt": "With <span style=\"color:#FFFF55\">Kanthal Coils</span> installed, your EBF reaches <span style=\"color:#FFFF55\">2700 K</span>. Prioritize <span style=\"color:#FFAA00\">HV Circuits &amp; HV Machine Hull</span> down the center, with <span style=\"color:#FFAA00\">Autocrafting</span> on the left and <span style=\"color:#FFAA00\">Scale Multiblocks &amp; Power</span> on the right.</p><p>Needed for: Emerald Lens, Diamond Lens, Electrum, Scale Multiblocks, and MV Power.",
+    "zh": "With <span style=\"color:#FFFF55\">Kanthal Coils</span> installed, your EBF reaches <span style=\"color:#FFFF55\">2700 K</span>. Prioritize <span style=\"color:#FFAA00\">HV Circuits &amp; HV Machine Hull</span> down the center, with <span style=\"color:#FFAA00\">Autocrafting</span> on the left and <span style=\"color:#FFAA00\">Scale Multiblocks &amp; Power</span> on the right.</p><p>Needed for: Emerald Lens, Diamond Lens, Electrum, Scale Multiblocks, and MV Power."
    },
    "tasks": []
   },
@@ -221,9 +345,9 @@
    "icon_id": "gtceu:hv_machine_hull",
    "role": "main",
    "text": {
-    "en": "Finishes this chapter and opens 0.6 · Power Grid.</p><p>Needed for: High Voltage.",
-    "pt": "Finishes this chapter and opens 0.6 · Power Grid.</p><p>Needed for: High Voltage.",
-    "zh": "Finishes this chapter and opens 0.6 · Power Grid.</p><p>Needed for: High Voltage."
+    "en": "Assemble your first <span style=\"color:#FFFF55\">HV Machine Hull</span> from <span style=\"color:#FFFF55\">HV Machine Casing</span>, <span style=\"color:#FFFF55\">Gold 1x Cable</span>, and <span style=\"color:#FFFF55\">Polyethylene</span>. Finishes <span style=\"color:#FFFF55\">0.5 · End of MV</span> and opens <span style=\"color:#FFFF55\">0.6 · Power Grid</span>.",
+    "pt": "Monte seu primeiro <span style=\"color:#FFFF55\">Casco de Máquina HV</span> com <span style=\"color:#FFFF55\">Revestimento HV</span>, <span style=\"color:#FFFF55\">Cabo de Ouro 1x</span> e <span style=\"color:#FFFF55\">Polietileno</span>. Conclui <span style=\"color:#FFFF55\">0.5 · Fim do MV</span> e abre <span style=\"color:#FFFF55\">0.6 · Rede Elétrica</span>.",
+    "zh": "用 <span style=\"color:#FFFF55\">HV 机械外壳</span>、<span style=\"color:#FFFF55\">金 1x 线缆</span>和<span style=\"color:#FFFF55\">聚乙烯</span>组装你的第一个 <span style=\"color:#FFFF55\">HV 机器外壳</span>。完成 <span style=\"color:#FFFF55\">0.5 · MV 终章</span>并打开 <span style=\"color:#FFFF55\">0.6 · 电网</span>。"
    },
    "tasks": [
     {
@@ -242,8 +366,8 @@
    "pt": "0,6 · Rede Elétrica",
    "zh": "0.6 · 电网"
   },
-  "icon": "img/icons/gtceu/hv_machine_hull.png",
-  "count": 63,
+  "icon": "img/icons/typeomega/national_dispatch_center.png",
+  "count": 71,
   "entry": {
    "title": {
     "en": "High Voltage",
@@ -259,9 +383,9 @@
    "icon_id": "gtceu:hv_machine_hull",
    "role": "main",
    "text": {
-    "en": "Needed for: Reading 0.6, HV Motor, Eye of Ender, HV Batteries, Filter Casing and HV Rotor Holder.",
-    "pt": "Serve para: Leitura 0,6, Motor HV, Olho do Ender, Baterias HV, Casco de Filtro e Suporte de Rotor HV.",
-    "zh": "用于：读数 0.6、HV 电动马达、末影之眼、HV 电池、过滤器外壳、HV 转子支架。"
+    "en": "Welcome to <span style=\"color:#FFFF55\">High Voltage (480 EU/t)</span>. Build your <span style=\"color:#FFAA00\">HV Motor &amp; Assembler</span> down the center, <span style=\"color:#FFAA00\">Cleanroom &amp; Electronics</span> on the right, and <span style=\"color:#FFAA00\">Utilities, Chemistry &amp; Argon</span> on the left, converging at the <span style=\"color:#FFAA00\">National Dispatch Center</span>.</p><p>Needed for: HV Motor, Cleanroom, Distillation Tower, Vacuum Freezer, and Stainless Steel AOD.",
+    "pt": "Welcome to <span style=\"color:#FFFF55\">High Voltage (480 EU/t)</span>. Build your <span style=\"color:#FFAA00\">HV Motor &amp; Assembler</span> down the center, <span style=\"color:#FFAA00\">Cleanroom &amp; Electronics</span> on the right, and <span style=\"color:#FFAA00\">Utilities, Chemistry &amp; Argon</span> on the left, converging at the <span style=\"color:#FFAA00\">National Dispatch Center</span>.</p><p>Needed for: HV Motor, Cleanroom, Distillation Tower, Vacuum Freezer, and Stainless Steel AOD.",
+    "zh": "Welcome to <span style=\"color:#FFFF55\">High Voltage (480 EU/t)</span>. Build your <span style=\"color:#FFAA00\">HV Motor &amp; Assembler</span> down the center, <span style=\"color:#FFAA00\">Cleanroom &amp; Electronics</span> on the right, and <span style=\"color:#FFAA00\">Utilities, Chemistry &amp; Argon</span> on the left, converging at the <span style=\"color:#FFAA00\">National Dispatch Center</span>.</p><p>Needed for: HV Motor, Cleanroom, Distillation Tower, Vacuum Freezer, and Stainless Steel AOD."
    },
    "tasks": []
   },
@@ -280,9 +404,9 @@
    "icon_id": "typeomega:national_dispatch_center",
    "role": "main",
    "text": {
-    "en": "Finishes this chapter and opens 0.7 · Moon.</p><p>Needed for: Ceiling 0.89, Team Network, HV Wireless Energy Hatch, HV Wireless Dynamo and To the Moon.",
-    "pt": "Finishes this chapter and opens 0.7 · Moon.</p><p>Needed for: Ceiling 0.89, Team Network, HV Wireless Energy Hatch, HV Wireless Dynamo and To the Moon.",
-    "zh": "Finishes this chapter and opens 0.7 · Moon.</p><p>Needed for: Ceiling 0.89, Team Network, HV Wireless Energy Hatch, HV Wireless Dynamo and To the Moon."
+    "en": "Assemble the <span style=\"color:#FFFF55\">National Dispatch Center</span> from <span style=\"color:#FFFF55\">HV Machine Hull</span>, <span style=\"color:#FFFF55\">4x HV Transformers</span>, <span style=\"color:#FFFF55\">4x HV Batteries</span>, <span style=\"color:#FFFF55\">HV Energy Hatch</span>, <span style=\"color:#FFFF55\">Aluminium Cable</span>, <span style=\"color:#FFFF55\">16x HV Circuits</span>, and <span style=\"color:#FFFF55\">MV Field Generator</span>. Unlocks your team&#x27;s wireless EU grid and opens <span style=\"color:#FFFF55\">0.7 · Moon</span>.",
+    "pt": "Monte o <span style=\"color:#FFFF55\">Centro de Despacho Nacional</span> com <span style=\"color:#FFFF55\">Casco HV</span>, <span style=\"color:#FFFF55\">4x Transformadores HV</span>, <span style=\"color:#FFFF55\">4x Baterias HV</span>, <span style=\"color:#FFFF55\">Hatch de Energia HV</span>, <span style=\"color:#FFFF55\">Cabo de Alumínio</span>, <span style=\"color:#FFFF55\">16x Circuitos HV</span> e <span style=\"color:#FFFF55\">Gerador de Campo MV</span>. Libera a rede sem fio de EU do time e abre <span style=\"color:#FFFF55\">0.7 · Lua</span>.",
+    "zh": "用 <span style=\"color:#FFFF55\">HV 机器外壳</span>、<span style=\"color:#FFFF55\">4 个 HV 变压器</span>、<span style=\"color:#FFFF55\">4 块 HV 电池</span>、<span style=\"color:#FFFF55\">HV 能源仓</span>、<span style=\"color:#FFFF55\">铝线缆</span>、<span style=\"color:#FFFF55\">16 个 HV 电路</span>和 <span style=\"color:#FFFF55\">MV 力场发生器</span>组装<span style=\"color:#FFFF55\">国家调度中心</span>。它开启团队的无线 EU 电网，并打开 <span style=\"color:#FFFF55\">0.7 · 月球</span>。"
    },
    "tasks": [
     {
@@ -302,7 +426,7 @@
    "zh": "0.7 · 月球"
   },
   "icon": null,
-  "count": 52,
+  "count": 57,
   "entry": {
    "title": {
     "en": "To the Moon",
@@ -315,12 +439,12 @@
     "zh": "章节开始"
    },
    "icon": null,
-   "icon_id": "ad_astra:earth_globe",
+   "icon_id": "ad_astra:tier_1_rocket",
    "role": "main",
    "text": {
-    "en": "Needed for: Reading 0.7, Rocket Assembly Casing, Launch Pad, HV Laser Engraver, Nose Cone, Fins and 2 more.",
-    "pt": "Serve para: Leitura 0,7, Casco de Montagem de Foguetes, Plataforma de Lançamento, Gravador a Laser HV, Ogiva, Aletas e mais 2.",
-    "zh": "用于：读数 0.7、火箭装配外壳、发射台、HV 激光蚀刻机、火箭鼻锥、尾翼等 8 项。"
+    "en": "Three parallel preparations lead to <span style=\"color:#FFFF55\">Moon Landing</span>: <span style=\"color:#FFAA00\">Cosmodrome &amp; Lunar Map</span> (left), <span style=\"color:#FFAA00\">Rocket Fuel</span> (center), and <span style=\"color:#FFAA00\">Tier 1 Rocket &amp; Space Suit</span> (right). Once on the Moon, gather <span style=\"color:#FFFF55\">Ilmenite, Magnesium, Desh, Helium-3, and Rare Earths</span>.</p><p>Needed for: Rocket Assembler, Cosmodrome, Rocket Fuel, and Space Suit.",
+    "pt": "Three parallel preparations lead to <span style=\"color:#FFFF55\">Moon Landing</span>: <span style=\"color:#FFAA00\">Cosmodrome &amp; Lunar Map</span> (left), <span style=\"color:#FFAA00\">Rocket Fuel</span> (center), and <span style=\"color:#FFAA00\">Tier 1 Rocket &amp; Space Suit</span> (right). Once on the Moon, gather <span style=\"color:#FFFF55\">Ilmenite, Magnesium, Desh, Helium-3, and Rare Earths</span>.</p><p>Needed for: Rocket Assembler, Cosmodrome, Rocket Fuel, and Space Suit.",
+    "zh": "Three parallel preparations lead to <span style=\"color:#FFFF55\">Moon Landing</span>: <span style=\"color:#FFAA00\">Cosmodrome &amp; Lunar Map</span> (left), <span style=\"color:#FFAA00\">Rocket Fuel</span> (center), and <span style=\"color:#FFAA00\">Tier 1 Rocket &amp; Space Suit</span> (right). Once on the Moon, gather <span style=\"color:#FFFF55\">Ilmenite, Magnesium, Desh, Helium-3, and Rare Earths</span>.</p><p>Needed for: Rocket Assembler, Cosmodrome, Rocket Fuel, and Space Suit."
    },
    "tasks": []
   },
@@ -336,12 +460,12 @@
     "zh": "章节出口"
    },
    "icon": null,
-   "icon_id": "ad_astra:moon_globe",
+   "icon_id": "ad_astra:moon_stone",
    "role": "main",
    "text": {
-    "en": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ores, Desh and 2 more.",
-    "pt": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ores, Desh and 2 more.",
-    "zh": "Finishes this chapter and opens 0.8 · Fusion.</p><p>Needed for: The Way Back, Lunar Samples, Lunar Ilmenite, Lunar Magnesium, Lunar Ores, Desh and 2 more."
+    "en": "Land on the <span style=\"color:#FFFF55\">Moon (ad_astra:moon)</span>! Opens lunar mining, <span style=\"color:#FFFF55\">Helium-3</span>, <span style=\"color:#FFFF55\">Titanium</span>, <span style=\"color:#FFFF55\">Desh</span>, and <span style=\"color:#FFFF55\">0.8 · Fusion</span>.",
+    "pt": "Pouse na <span style=\"color:#FFFF55\">Lua (ad_astra:moon)</span>! Abre a mineração lunar, <span style=\"color:#FFFF55\">Hélio-3</span>, <span style=\"color:#FFFF55\">Titânio</span>, <span style=\"color:#FFFF55\">Desh</span> e <span style=\"color:#FFFF55\">0.8 · Fusão</span>.",
+    "zh": "登陆<span style=\"color:#FFFF55\">月球（ad_astra:moon）</span>！开放月球采矿、<span style=\"color:#FFFF55\">氦-3</span>、<span style=\"color:#FFFF55\">钛</span>、<span style=\"color:#FFFF55\">戴斯</span>和 <span style=\"color:#FFFF55\">0.8 · 聚变</span>。"
    },
    "tasks": []
   }
@@ -354,7 +478,7 @@
    "zh": "0.8 · 聚变"
   },
   "icon": "img/icons/gtceu/helium_3_bucket.png",
-  "count": 69,
+  "count": 74,
   "entry": {
    "title": {
     "en": "A Star on Earth",
@@ -370,9 +494,9 @@
    "icon_id": "gtceu:helium_3_bucket",
    "role": "main",
    "text": {
-    "en": "Needed for: Reading 0.8, Titanium Tetrachloride, HV Polarizer, Boric Acid, Epoxy Plate, Carbon Fibers and 3 more.",
-    "pt": "Serve para: Leitura 0,8, Tetracloreto de Titânio, Polarizadora HV, Ácido Bórico, Placa de Epóxi, Fibras de Carbono e mais 3.",
-    "zh": "用于：读数 0.8、四氯化钛、HV 两极磁化机、硼酸、环氧树脂板、碳纤维等 9 项。"
+    "en": "Type 0 culminates in two parallel branches that converge on <span style=\"color:#FFFF55\">Mars</span>: <span style=\"color:#FFAA00\">D–T Fusion (left)</span> and the <span style=\"color:#FFAA00\">Tier 2 Rocket &amp; Zip-D (right)</span>, both built on <span style=\"color:#FFFF55\">Titanium &amp; EV Circuits</span> in the center.</p><p>Needed for: Titanium Tetrachloride, HV Polarizer, Heavy Water, Boric Acid, and Epoxy Plate.",
+    "pt": "Type 0 culminates in two parallel branches that converge on <span style=\"color:#FFFF55\">Mars</span>: <span style=\"color:#FFAA00\">D–T Fusion (left)</span> and the <span style=\"color:#FFAA00\">Tier 2 Rocket &amp; Zip-D (right)</span>, both built on <span style=\"color:#FFFF55\">Titanium &amp; EV Circuits</span> in the center.</p><p>Needed for: Titanium Tetrachloride, HV Polarizer, Heavy Water, Boric Acid, and Epoxy Plate.",
+    "zh": "Type 0 culminates in two parallel branches that converge on <span style=\"color:#FFFF55\">Mars</span>: <span style=\"color:#FFAA00\">D–T Fusion (left)</span> and the <span style=\"color:#FFAA00\">Tier 2 Rocket &amp; Zip-D (right)</span>, both built on <span style=\"color:#FFFF55\">Titanium &amp; EV Circuits</span> in the center.</p><p>Needed for: Titanium Tetrachloride, HV Polarizer, Heavy Water, Boric Acid, and Epoxy Plate."
    },
    "tasks": []
   },
@@ -388,64 +512,12 @@
     "zh": "章节出口"
    },
    "icon": null,
-   "icon_id": "ad_astra:mars_globe",
+   "icon_id": "ad_astra:mars_stone",
    "role": "main",
    "text": {
-    "en": "Needed for: Type I · Mars.",
-    "pt": "Serve para: Tipo I · Marte.",
-    "zh": "用于：I 型 · 火星。"
-   },
-   "tasks": []
-  }
- },
- {
-  "id": "type0_chem",
-  "title": {
-   "en": "Chemistry · Type 0",
-   "pt": "Química · Tipo 0",
-   "zh": "化学 · 0 型"
-  },
-  "icon": "img/icons/gtceu/sulfuric_acid_bucket.png",
-  "count": 130,
-  "entry": {
-   "title": {
-    "en": "Chemistry · Type 0",
-    "pt": "Química · Tipo 0",
-    "zh": "化学 · 0 型"
-   },
-   "subtitle": {
-    "en": "Chapter start",
-    "pt": "Início do capítulo",
-    "zh": "章节开始"
-   },
-   "icon": "img/icons/gtceu/sulfuric_acid_bucket.png",
-   "icon_id": "gtceu:sulfuric_acid_bucket",
-   "role": "main",
-   "text": {
-    "en": "Every chemical of Type 0 in one place, line by line: wood and steam, electrolysis and gases, sulfur and acids, nitrogen, organics and plastics, oil, aluminium and silicon, titanium and platinum, boron and Zip-D, and fusion fuels. Each quest opens with the Type 0 chapter that brings its machine.",
-    "pt": "Toda a química do Tipo 0 num lugar só, linha por linha: madeira e vapor, eletrólise e gases, enxofre e ácidos, nitrogênio, orgânicos e plásticos, petróleo, alumínio e silício, titânio e platina, boro e Zip-D, e combustíveis de fusão. Cada quest abre com o capítulo do Tipo 0 que traz a máquina dela.",
-    "zh": "0 型的全部化学集中在一处，按产线排列：木材与蒸汽、电解与气体、硫与酸、氮、有机物与塑料、石油、铝与硅、钛与铂、硼与 Zip-D、聚变燃料。每个任务随带来其机器的 0 型章节开放。"
-   },
-   "tasks": []
-  },
-  "exit": {
-   "title": {
-    "en": "Type 0 Chemist",
-    "pt": "Químico do Tipo 0",
-    "zh": "0 型化学家"
-   },
-   "subtitle": {
-    "en": "Chapter exit",
-    "pt": "Saída do capítulo",
-    "zh": "章节出口"
-   },
-   "icon": "img/icons/typeomega/zip_d_rocket_fuel_bucket.png",
-   "icon_id": "typeomega:zip_d_rocket_fuel_bucket",
-   "role": "main",
-   "text": {
-    "en": "Zip-D, PTFE, epoxy, titanium, platinum, aluminium, silicone and diesel: the chemistry Type 0 asks for is in your hands.",
-    "pt": "Zip-D, PTFE, epóxi, titânio, platina, alumínio, silicone e diesel: a química que o Tipo 0 pede está nas suas mãos.",
-    "zh": "Zip-D、PTFE、环氧树脂、钛、铂、铝、硅橡胶和柴油：0 型所需的化学已尽在掌握。"
+    "en": "Land on <span style=\"color:#FFFF55\">Mars (ad_astra:mars)</span> with <span style=\"color:#FFFF55\">D–T Fusion</span> running! Unlocks the Nether (D-453) and closes Type 0.",
+    "pt": "Pouse em <span style=\"color:#FFFF55\">Marte (ad_astra:mars)</span> com a <span style=\"color:#FFFF55\">Fusão D–T</span> operando! Libera o Nether (D-453) e encerra o Tipo 0.",
+    "zh": "在 <span style=\"color:#FFFF55\">D–T 聚变</span>运行的状态下登陆<span style=\"color:#FFFF55\">火星（ad_astra:mars）</span>！开放下界（D-453）并完成 Type 0。"
    },
    "tasks": []
   }
